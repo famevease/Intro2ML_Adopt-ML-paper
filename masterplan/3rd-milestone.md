@@ -112,43 +112,110 @@
 03/12 ── Chặng 3: Rà soát, README & Audit Nộp Bài (2 ngày) ─── 04/12 ── [05/12 DEADLINE]
 ```
 
+### Quy ước Lưu trữ Số liệu & Tài nguyên (Lab 2 → Poster)
+* Thư mục `poster/` nằm ở **ngoài cùng của repo** (tách biệt hoàn toàn với `src/` và `slides/assets/` của Gói 1):
+  * `W&B Public (Intro2ML-Group05, tag: lab2)`: Lưu log chạy thực tế & đồ thị mặc định của W&B làm **bằng chứng truy vết bắt buộc** cho Lab 2.
+  * `poster/results/*.json` & `poster/results/summary.md`: Lưu số liệu sạch đã chốt (2 chữ số thập phân + W&B Run ID/URL) để Hiên và Long dùng chung khi vẽ biểu đồ, điền `poster/notes.md` và cập nhật `README.md`.
+  * `poster/assets/*.png`: Lưu 100% biểu đồ mới của Lab 2 (300 DPI) và sơ đồ lý thuyết tự vẽ cho Poster A2.
+
 ### Chặng 1: Chốt Khung Phản biện M3 & Viết Mã nguồn Lab 2 (`25/11 – 28/11`)
+
 * **Ngày 25/11 (Thứ Tư) — Khởi động & Chốt thiết kế:**
   * [x] *Chung:* Thống nhất 2 cặp M3–Lab 2, xác nhận lại vị trí lưu `base_model.pth` (`7p556r1c`) trên Google Drive/Colab.
-  * [x] *Hiên:* Tạo nhánh/cấu trúc `poster/assets/` trong repo; bắt đầu phác thảo nội dung Tiếng Anh cho 3 Strengths, 2 Limitations, 2 Future Directions.
-  * [ ] *Long:* Kiểm tra lại `src/utils.py` và `src/eval_incremental.py` để tái sử dụng chuẩn xác trong script Lab 2.
+    * *Input:* `project-statement/4-critique.md`, `5-empirics.md`, `slides/notes.md`.
+    * *Output & Lưu trữ:* Tài liệu kế hoạch `masterplan/3rd-milestone.md`.
+  * [x] *Hiên:* Tạo cấu trúc `poster/assets/` ở thư mục gốc; bắt đầu phác thảo nội dung Tiếng Anh cho 3 Strengths, 2 Limitations, 2 Future Directions.
+    * *Input:* Paper PDF, `README.md`, `slides/notes.md`.
+    * *Output & Lưu trữ:* Thư mục `poster/assets/` và bản nháp `poster/notes.md`.
+  * [ ] *Long:* Kiểm tra lại `src/utils.py`, `src/calibration.py` và `src/eval_incremental.py` để thống nhất hàm dùng chung cho Lab 2.
+    * *Input:* `src/utils.py`, `src/calibration.py`, `src/eval_incremental.py`.
+    * *Output & Lưu trữ:* Ghi chú danh sách hàm tái sử dụng (`compute_fscil_metrics`, `calibrate_new_prototypes`, `seed_everything`) và chuẩn JSON output sẽ xuất vào `poster/results/`.
+
 * **Ngày 26/11 (Thứ Năm) — Viết Script Thực nghiệm 1 (OOD & Semantic Split):**
-  * [ ] *Long:* Viết `src/stress_test_ood.py` hỗ trợ nạp `base_model.pth`, chạy incremental với **SVHN** (`torchvision.datasets.SVHN`, 32×32) và **CIFAR-100 Semantic-Distance Split**, log W&B `tags=["lab2", "ood"]`. Commit lên GitHub.
-  * [ ] *Hiên:* Hoàn thành bản nháp văn bản M3 (đối chiếu kỹ từng phương trình Eq. 2–7 trong bài báo để bảo đảm không sai ký hiệu).
+  * [ ] *Long:* Viết `src/stress_test_ood.py` hỗ trợ nạp `base_model.pth`, chạy incremental với **SVHN** (`torchvision.datasets.SVHN`, 32×32) và **CIFAR-100 Semantic-Distance Split**, log W&B `tags=["lab2", "ood"]`.
+    * *Input:* `src/models.py`, `src/dataset.py`, `src/calibration.py`, `base_model.pth` (`7p556r1c`).
+    * *Output & Lưu trữ:* `src/stress_test_ood.py` (commit Git) + cấu hình xuất số liệu ra `poster/results/exp1_ood_svhn.json` và `poster/results/exp1_semantic_split.json`.
+    * *Bàn giao:* Script chạy được từ CLI với `--seed 2026`.
+  * [ ] *Hiên:* Hoàn thành rà soát bản nháp văn bản M3 (đối chiếu kỹ từng phương trình Eq. 2–7 trong paper và số liệu Lab 1).
+    * *Input:* Paper PDF, `slides/notes.md`, `README.md`.
+    * *Output & Lưu trữ:* `poster/notes.md` (hoàn chỉnh phần M3 + IEEE footnotes, gắn nhãn rõ các `[TEMPLATE: ...]`).
+
 * **Ngày 27/11 (Thứ Sáu) — Viết Script Thực nghiệm 2 (Trade-off & $K$-shot):**
-  * [ ] *Long:* Viết `src/analyze_tradeoff_shots.py` tính đầy đủ `FNR`, `FPR`, `TBR`, `TNR`, `UC`, `W→R`, `R→W` theo $\alpha$, và quét $K \in \{1, 3, 5, 10, 20, 50\}$, log W&B `tags=["lab2", "tradeoff-kshot"]`. Commit lên GitHub.
-  * [ ] *Hiên:* Thiết kế khung lưới (wireframe) Poster A2 dọc trên PowerPoint (`42.0 cm × 59.4 cm` Portrait), chia sẵn các ô 1-1 cho Cặp 1 và Cặp 2.
+  * [ ] *Long:* Viết `src/analyze_tradeoff_shots.py` tính đầy đủ `FNR`, `FPR`, `TBR`, `TNR`, `UC`, `W→R`, `R→W` theo $\alpha$, và quét $K \in \{1, 3, 5, 10, 20, 50\}$, log W&B `tags=["lab2", "tradeoff-kshot"]`.
+    * *Input:* `src/models.py`, `src/dataset.py`, `src/calibration.py`, `base_model.pth`.
+    * *Output & Lưu trữ:* `src/analyze_tradeoff_shots.py` (commit Git) + cấu hình xuất số liệu ra `poster/results/exp2_tradeoff_anatomy.json` và `poster/results/exp2_kshot_sweep.json`.
+    * *Bàn giao:* Script chạy được từ CLI với `--seed 2026`.
+  * [ ] *Hiên:* Thiết kế khung lưới (wireframe) Poster A2 dọc trên PowerPoint, chia sẵn các ô ghép cặp 1-1 cho Cặp 1 và Cặp 2.
+    * *Input:* Bố cục mục 4 trong `poster/notes.md`.
+    * *Output & Lưu trữ:* File khung `poster/poster_Group05_TEEN.pptx` (1 slide, kích thước A2 Portrait `42.0 cm × 59.4 cm`).
+
 * **Ngày 28/11 (Thứ Bảy) — Viết Adaptive Gate Baseline & Checkpoint Chặng 1:**
-  * [ ] *Hiên:* Viết `src/adaptive_calibration.py` cài đặt *Similarity-Gated Adaptive $\alpha_n$* (Exp 2C), tích hợp kiểm thử trên cả CIFAR-100 và SVHN OOD, log W&B `tags=["lab2", "adaptive-gate"]`. Commit lên GitHub.
-  * [ ] *Chung (Họp Checkpoint 1 — 30 phút):* Chạy thử toàn bộ 3 script trên Colab GPU để đảm bảo không lỗi đường dẫn/dataset trước khi quét chính thức.
+  * [ ] *Hiên:* Viết `src/adaptive_calibration.py` cài đặt *Similarity-Gated Adaptive $\alpha_n$* (Exp 2C), kiểm thử trên cả CIFAR-100 và SVHN OOD, log W&B `tags=["lab2", "adaptive-gate"]`.
+    * *Input:* `src/calibration.py`, `src/stress_test_ood.py`, `base_model.pth`.
+    * *Output & Lưu trữ:* `src/adaptive_calibration.py` (commit Git) + cấu hình xuất số liệu ra `poster/results/exp2_adaptive_gate.json`.
+  * [ ] *Chung (Họp Checkpoint 1 — 30 phút):* Chạy smoke-test cả 3 script trên Colab GPU để đảm bảo không lỗi đường dẫn/dataset/JSON trước khi chạy chính thức.
+    * *Input:* `src/stress_test_ood.py`, `src/analyze_tradeoff_shots.py`, `src/adaptive_calibration.py`.
+    * *Output & Lưu trữ:* Xác nhận 3 script chạy thông suốt và sinh đúng cấu trúc file trong `poster/results/`.
+
+---
 
 ### Chặng 2: Chạy Thực nghiệm Chính thức, Xuất Biểu đồ & Dựng Poster (`29/11 – 02/12`)
+
 * **Ngày 29/11 (Chủ Nhật) — Chạy W&B Thực nghiệm 1 & 2:**
-  * [ ] *Long:* Chạy chính thức `src/stress_test_ood.py` (Exp 1A, 1B) và `src/analyze_tradeoff_shots.py` (Exp 2A, 2B) với `seed=2026` (và có thể thêm 3 seeds cho SVHN 5-shot để vẽ error bar). Kiểm tra số liệu lưu sạch trên W&B.
-  * [ ] *Hiên:* Chạy chính thức `src/adaptive_calibration.py` (Exp 2C) với `seed=2026` trên cả CIFAR-100 và SVHN OOD; ghi nhận bảng so sánh với TEEN cố định và $\alpha=0.0$.
+  * [ ] *Long:* Chạy chính thức `src/stress_test_ood.py` (Exp 1A, 1B) và `src/analyze_tradeoff_shots.py` (Exp 2A, 2B) với `seed=2026` (thêm 3 seeds cho SVHN 5-shot nếu cần error bar).
+    * *Input:* `base_model.pth` (`7p556r1c`), các script đã smoke-test.
+    * *Output & Lưu trữ:* Run W&B công khai (`tags=["lab2", ...]`) + 4 file JSON (`exp1_ood_svhn.json`, `exp1_semantic_split.json`, `exp2_tradeoff_anatomy.json`, `exp2_kshot_sweep.json`) trong `poster/results/` (kèm Run ID & URL).
+    * *Bàn giao:* Push 4 file `.json` lên Git để Hiên lấy số liệu trực tiếp.
+  * [ ] *Hiên:* Chạy chính thức `src/adaptive_calibration.py` (Exp 2C) với `seed=2026` trên cả CIFAR-100 và SVHN OOD.
+    * *Input:* `base_model.pth`, `src/adaptive_calibration.py`.
+    * *Output & Lưu trữ:* Run W&B công khai (`tags=["lab2", "adaptive-gate"]`) + `poster/results/exp2_adaptive_gate.json`.
+
 * **Ngày 30/11 (Thứ Hai) — Xuất Bộ Biểu đồ & Tự vẽ Sơ đồ Lý thuyết:**
-  * [ ] *Long:* Viết script/notebook vẽ 4 biểu đồ chuẩn xuất bản (300 DPI, font chữ to rõ để đọc được trên A2, nền trắng, chú thích rõ Run ID W&B) lưu vào `poster/assets/`.
-  * [ ] *Hiên:* Tự vẽ 2 sơ đồ minh họa hình học (1: *OOD Vector Distortion under Sum-to-One Softmax*; 2: *Base–New Boundary Encroachment `R→W` vs `W→R`*) bằng Figma/Draw.io/PowerPoint lưu vào `poster/assets/`.
+  * [ ] *Long:* Viết script vẽ 4 biểu đồ chuẩn xuất bản (300 DPI, font chữ lớn dễ đọc trên A2, nền trắng, chú thích rõ W&B Run ID) từ JSON.
+    * *Input:* 4 file `.json` trong `poster/results/`.
+    * *Output & Lưu trữ:* `poster/assets/exp1a_svhn_ood.png`, `exp1b_semantic_quartiles.png`, `exp2a_tradeoff_rw_wr.png`, `exp2b_kshot_crossover.png` + tổng hợp số liệu sạch vào `poster/results/summary.md`.
+    * *Bàn giao:* Push `poster/assets/*.png` và `poster/results/summary.md` lên Git.
+  * [ ] *Hiên:* Tự vẽ 2 sơ đồ minh họa hình học (OOD Vector Distortion & Base–New Boundary Encroachment `R→W` vs `W→R`) + xuất biểu đồ/bảng Exp 2C.
+    * *Input:* `poster/notes.md`, `poster/results/exp2_adaptive_gate.json`.
+    * *Output & Lưu trữ:* `poster/assets/diagram_ood_distortion.png`, `poster/assets/diagram_boundary_encroachment.png`, `poster/assets/exp2c_adaptive_gate.png`.
+
 * **Ngày 01/12 (Thứ Ba) — Dựng Poster A2 Dọc Bản Nháp Hoàn chỉnh (v1):**
-  * [ ] *Hiên:* Lắp ráp toàn bộ nội dung M3, bảng số liệu, sơ đồ tự vẽ và biểu đồ Lab 2 vào `poster/poster_Group05_TEEN.pptx` (đúng 1 slide A2 Portrait, Tiếng Anh), gắn đầy đủ Run ID / Link W&B và QR Code dẫn tới Repo + W&B.
-  * [ ] *Long:* Cung cấp bảng số liệu tóm tắt chính xác đến 2 chữ số thập phân cho từng run Lab 2 và rà soát đối chiếu số liệu trên bản nháp poster.
+  * [ ] *Hiên:* Thay toàn bộ `[TEMPLATE: ...]` trong `poster/notes.md` bằng số liệu thật từ `poster/results/summary.md`, sau đó lắp ráp toàn bộ chữ, sơ đồ tự vẽ, biểu đồ và QR Code (GitHub + W&B) vào file `.pptx`.
+    * *Input:* `poster/notes.md`, `poster/results/summary.md`, toàn bộ ảnh trong `poster/assets/`.
+    * *Output & Lưu trữ:* `poster/notes.md` (đã điền đủ số thật + Run ID) và `poster/poster_Group05_TEEN.pptx` bản nháp v1.
+  * [ ] *Long:* Đối chiếu chéo 100% số liệu, Run ID W&B và công thức trên bản nháp v1 với `poster/results/summary.md`.
+    * *Input:* `poster/poster_Group05_TEEN.pptx` (v1), `poster/results/summary.md`.
+    * *Output & Lưu trữ:* Danh sách chỉnh sửa lỗi số liệu/nhãn trục (nếu có) gửi lại Hiên.
+
 * **Ngày 02/12 (Thứ Tư) — Checkpoint Chặng 2 (Review Thẩm mỹ & Độ đọc A2):**
-  * [ ] *Chung (Họp Checkpoint 2 — 45 phút):* Xuất thử Poster sang PDF và zoom đúng tỷ lệ A2 (hoặc in nháp/đọc trên màn hình lớn ở khoảng cách 1m) để kiểm tra cỡ chữ (tiêu đề ≥ 36–48pt, nội dung ≥ 18–24pt, chú thích ≥ 14pt), tránh chữ quá nhỏ hoặc nhồi nhét quá dày.
+  * [ ] *Chung (Họp Checkpoint 2 — 45 phút):* Xuất thử Poster sang PDF, zoom đúng tỷ lệ A2 (đọc ở khoảng cách ~1m) để kiểm tra cỡ chữ (tiêu đề ≥ 36–48pt, nội dung ≥ 18–24pt, chú thích ≥ 14pt) và độ thoáng bố cục.
+    * *Input:* `poster/poster_Group05_TEEN.pptx` (v1).
+    * *Output & Lưu trữ:* Bản PDF review tạm (không commit nếu nặng) + checklist các điểm cần chỉnh sửa cho ngày `03/12`.
+
+---
 
 ### Chặng 3: Tinh chỉnh, Cập nhật README, Audit Gate & Nộp Bài (`03/12 – 05/12`)
+
 * **Ngày 03/12 (Thứ Năm) — Tinh chỉnh Poster & Cập nhật `README.md`:**
-  * [ ] *Hiên:* Chỉnh sửa bố cục, khoảng thở (whitespace), căn gióng và rút gọn text trên Poster sau feedback ngày 02/12. Cập nhật `README.md` (thêm phần Lab 2, bảng W&B Mapping Table cho các run Lab 2, hướng dẫn CLI chạy lại từng script).
-  * [ ] *Long:* Kiểm tra lại toàn bộ docstrings, `requirements.txt` (nếu có thêm thư viện nào như `seaborn` thì cập nhật, ưu tiên chỉ dùng các thư viện đã có), và xóa file rác/tạm khỏi repo.
+  * [ ] *Hiên:* Chỉnh sửa bố cục, khoảng thở, căn gióng trên Poster theo feedback ngày `02/12`; cập nhật `README.md` (mục Lab 2, bảng W&B Mapping Table cho `exp1a`, `exp1b`, `exp2a`, `exp2b`, `exp2c` và lệnh CLI).
+    * *Input:* Feedback Checkpoint 2, `poster/results/summary.md`, `poster/poster_Group05_TEEN.pptx`.
+    * *Output & Lưu trữ:* `poster/poster_Group05_TEEN.pptx` (bản hoàn thiện) và `README.md` (commit Git).
+  * [ ] *Long:* Kiểm tra lại toàn bộ docstrings PEP8 cho 3 script mới, cập nhật `requirements.txt` (nếu có), và dọn sạch file tạm khỏi repo.
+    * *Input:* Toàn bộ thư mục `src/`, `requirements.txt`.
+    * *Output & Lưu trữ:* Repo sạch sẽ sẵn sàng cho Audit Gate.
+
 * **Ngày 04/12 (Thứ Sáu) — AUDIT GATE & NỘP TRƯỚC HẠN 24 GIỜ:**
-  * [ ] *Chung:* Thực hiện đầy đủ Bảng kiểm tra chất lượng (Mục V bên dưới).
-  * [ ] *Hiên:* Nộp file `poster/poster_Group05_TEEN.pptx` và link GitHub repo công khai lên Moodle trong ngày `04/12`, chụp ảnh màn hình xác nhận nộp thành công.
+  * [ ] *Chung:* Rà soát toàn bộ Bảng kiểm tra chất lượng (Mục V bên dưới), kiểm tra link GitHub & W&B trên trình duyệt ẩn danh.
+    * *Input:* `poster/poster_Group05_TEEN.pptx`, `README.md`, W&B Project `Intro2ML-Group05`.
+    * *Output & Lưu trữ:* Đánh dấu hoàn thành 100% checklist Mục V.
+  * [ ] *Hiên:* Nộp file `poster/poster_Group05_TEEN.pptx` và link GitHub repo công khai lên Moodle trong ngày `04/12`.
+    * *Input:* `poster/poster_Group05_TEEN.pptx`, URL GitHub repo.
+    * *Output & Lưu trữ:* Ảnh chụp màn hình xác nhận nộp bài thành công trên Moodle.
+
 * **Ngày 05/12 (Thứ Bảy) — Hạn chót Moodle (Ngày dự phòng & Chuẩn bị Vấn đáp):**
-  * [ ] *Chung:* Dự phòng xử lý sự cố kỹ thuật (nếu có). Bắt đầu soạn kịch bản thuyết trình 3–5 phút đứng cạnh Poster và danh sách câu hỏi phản biện giả định cho buổi **Poster Workshop** sau 05/12.
+  * [ ] *Chung:* Dự phòng xử lý sự cố kỹ thuật (nếu có); bắt đầu soạn kịch bản thuyết trình 3–5 phút đứng cạnh Poster và danh sách câu hỏi phản biện giả định cho buổi **Poster Workshop** sau `05/12`.
+    * *Input:* `poster/poster_Group05_TEEN.pptx`, `poster/notes.md`, `poster/results/summary.md`.
+    * *Output & Lưu trữ:* Tài liệu ôn tập vấn đáp `poster/workshop_qa.md`.
 
 ---
 
