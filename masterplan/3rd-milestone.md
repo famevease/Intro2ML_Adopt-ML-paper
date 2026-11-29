@@ -115,7 +115,7 @@
 ### Chặng 1: Chốt Khung Phản biện M3 & Viết Mã nguồn Lab 2 (`25/11 – 28/11`)
 * **Ngày 25/11 (Thứ Tư) — Khởi động & Chốt thiết kế:**
   * [x] *Chung:* Thống nhất 2 cặp M3–Lab 2, xác nhận lại vị trí lưu `base_model.pth` (`7p556r1c`) trên Google Drive/Colab.
-  * [ ] *Hiên:* Tạo nhánh/cấu trúc `poster/assets/` trong repo; bắt đầu phác thảo nội dung Tiếng Anh cho 3 Strengths, 2 Limitations, 2 Future Directions.
+  * [x] *Hiên:* Tạo nhánh/cấu trúc `poster/assets/` trong repo; bắt đầu phác thảo nội dung Tiếng Anh cho 3 Strengths, 2 Limitations, 2 Future Directions.
   * [ ] *Long:* Kiểm tra lại `src/utils.py` và `src/eval_incremental.py` để tái sử dụng chuẩn xác trong script Lab 2.
 * **Ngày 26/11 (Thứ Năm) — Viết Script Thực nghiệm 1 (OOD & Semantic Split):**
   * [ ] *Long:* Viết `src/stress_test_ood.py` hỗ trợ nạp `base_model.pth`, chạy incremental với **SVHN** (`torchvision.datasets.SVHN`, 32×32) và **CIFAR-100 Semantic-Distance Split**, log W&B `tags=["lab2", "ood"]`. Commit lên GitHub.
