@@ -14,9 +14,12 @@
 * **Title:** Critical Analysis & Empirical Stress Testing of TEEN (*NeurIPS 2023*)
 * **Subtitle:** *Can Training-Free Prototype Calibration Survive Semantic Independence, Base-Class Encroachment, and Varying Shot Regimes?*
 * **Team 05:** Tran Gia Hien (Lead Critique & Poster) · Nguyen Hoang Long (Lead Lab 2 Stress Testing) | Intro to Machine Learning
-* **Method Snapshot (Paper Eq. 1, 5–7 + Cosine Classifier L2-Norm):**
+* **Method Snapshot (Paper Eq. 1, 4–7 + Cosine Classifier L2-Norm):**
   $$\mathbf{c}_n = \frac{1}{K}\sum_{j=1}^K \phi_\theta(\mathbf{x}_j), \qquad S_{b,n} = \frac{\mathbf{c}_b \cdot \mathbf{c}_n}{\|\mathbf{c}_b\|_2 \|\mathbf{c}_n\|_2}\tau, \qquad w_{b,n} = \frac{e^{S_{b,n}}}{\sum_{i=0}^{B-1} e^{S_{i,n}}}, \qquad \bar{\mathbf{c}}_n = \mathcal{N}\!\left((1-\alpha)\mathbf{c}_n + \alpha\sum_{b=0}^{B-1} w_{b,n}\mathbf{c}_b\right)$$
-  *(Note: Paper Eq. (7) writes $\bar{\mathbf{c}}_n = (1-\alpha)\mathbf{c}_n + \alpha\sum w_{b,n}\mathbf{c}_b$; L2 normalization $\mathcal{N}(\mathbf{v}) = \mathbf{v}/\|\mathbf{v}\|_2$ is applied for the Cosine Classifier in `src/calibration.py` & `src/models.py`; $\alpha \in [0,1]$, $\tau > 0$.)*
+  *(Note: Paper Eq. (4) defines $\bar{\mathbf{c}}_n = (1-\alpha)\mathbf{c}_n + \alpha\Delta\mathbf{c}_n$ and Eq. (7) substitutes $\Delta\mathbf{c}_n = \sum w_{b,n}\mathbf{c}_b$; L2 normalization $\mathcal{N}(\mathbf{v}) = \mathbf{v}/\|\mathbf{v}\|_2$ is applied for the Cosine Classifier in `src/calibration.py` & `src/models.py`; $\alpha \in [0,1]$, $\tau > 0$.)*
+* **Diagnostic Metrics Verified from Paper (Eq. 2–3, Sec. 4.1):**
+  $$\text{FNR} = \frac{\text{FN}}{\text{TP}+\text{FN}}\times 100\%, \quad \text{FPR} = \frac{\text{FP}}{\text{FP}+\text{TN}}\times 100\% \qquad \text{(Base = positive, New = negative)}$$
+  $$\text{TBR} = \frac{M_b}{N_n}\times 100\%, \quad \text{TNR} = \frac{M_n}{N_b}\times 100\% \qquad \text{(Top-10 similar base; top-}\lfloor 20\%\times C_i\rfloor\text{ similar new)}$$
 
 ---
 
@@ -60,7 +63,7 @@
 * **Mathematical Mechanism of Failure:**
   1. **Forced Probability Simplex (Eq. 6):** Because $\sum_{b=0}^{B-1} w_{b,n} = 1$ unconditionally, Softmax *cannot output zero weights* even when all cosine similarities $\cos(\mathbf{c}_b, \mathbf{c}_n) \le 0$ or near zero (semantically orthogonal / OOD classes).
   2. **Hyperspherical Distortion after L2 Normalization:** When $\mathbf{c}_n \perp \Delta\mathbf{c}_n$ or similarities flatten ($w_{b,n} \approx 1/B$), $\Delta\mathbf{c}_n$ collapses toward the base centroid with small norm $\|\Delta\mathbf{c}_n\|_2 \ll 1$, yet post-calibration normalization $\mathcal{N}(\bar{\mathbf{c}}_n)$ still drags $\bar{\mathbf{c}}_n$ toward unrelated base clusters.
-  3. **Absence of Formal Guarantees:** The paper contains **zero theorems, lemmas, or convergence bounds**—relying solely on intuitive claims (Sec. 5.2) and same-domain benchmarks (acknowledged briefly in Sec. 7 *Limitations*). *(Note: Eq. 7 on p. 7 also omits $b=0$ by writing $\sum_{b=1}^{B-1} w_{b,n}\mathbf{c}_b$, inconsistent with Eq. 6.)*
+  3. **Absence of Formal Guarantees:** The paper contains **zero theorems, lemmas, or convergence bounds**—relying solely on intuitive claims (Sec. 5.2) and same-domain benchmarks (acknowledged briefly in Sec. 7 *Limitations*). *(In our equations and code, we use the corrected summation $\sum_{b=0}^{B-1} w_{b,n}\mathbf{c}_b$ consistent with Eq. 6, fixing the paper's $b=1$ indexing typo in Eq. 7.)*
 * **Falsifiable Prediction (→ Lab 2 Exp 1A & 1B):** As semantic overlap $s_n^{\max} = \max_b \cos(\mathbf{c}_n, \mathbf{c}_b)$ decreases or shifts OOD, TEEN ($\alpha > 0$) will **underperform uncalibrated NCM ($\alpha = 0.0$)** (*negative calibration*).
 
 #### B. Deep M3 Theoretical Critique Notes (For Oral Defense & Poster Synthesis)
@@ -81,7 +84,7 @@
   * **Consequence:** Calibration does not create "free" separability—it **trades Base Accuracy (`R→W` on Base) for Novel Accuracy (`W→R` on New)**. Even in the paper's own Table 1 (CIFAR-100 S8), `FNR` jumps from `13.78%` (ProtoNet) to **`18.75%`** (TEEN), and Fig. 3b shows `R→W` errors concentrate heavily on Base classes (`76.92%` in S1).
 * **Core Flaw 2 — Shot-Count Blindness & Pre-training Dependence:**
   * Global constant $\alpha$ ($\alpha=0.1$ on CIFAR-100; $\alpha=0.5$ on miniImageNet/CUB-200) ignores sample size $K$: as $K$ grows, raw estimator variance $\text{Cov}(\mathbf{c}_n) = \frac{1}{K}\boldsymbol{\Sigma}_n$ shrinks, so fixed $\alpha > 0$ injects **unnecessary shrinkage bias** toward base priors.
-  * Moreover, Lab 1 proved TEEN's "training-free" `NAcc` heavily depends on undisclosed Session 0 budgets (`600` epochs + `AutoAugment` vs. `100` epochs: `22.40%` vs. `11.95%` S8 `NAcc`), yet `AvgAcc` headline tables mask `BAcc` vs. `NAcc` asymmetry. *(Note: Sec. 6.3 p. 10 also misprints SimTEEN as $\bar{c}_n = \alpha c_n + (1-\alpha)\sum_{k=1}^K c_k$, inverting $\alpha$ and omitting $1/K$.)*
+  * Moreover, Lab 1 proved TEEN's "training-free" `NAcc` heavily depends on undisclosed Session 0 budgets (`600` epochs + `AutoAugment` vs. `100` epochs: `22.40%` vs. `11.95%` S8 `NAcc`), yet `AvgAcc` headline tables mask `BAcc` vs. `NAcc` asymmetry. *(For SimTEEN in Sec. 6.3, the mathematically consistent form is $\bar{\mathbf{c}}_n = (1-\alpha)\mathbf{c}_n + \frac{\alpha}{K}\sum_{k=1}^K \mathbf{c}_k$, correcting the paper's $\alpha / (1-\alpha)$ inversion and missing $1/K$ factor.)*
 * **Falsifiable Predictions (→ Lab 2 Exp 2A & 2B):**
   1. Sweeping $\alpha \in [0, 0.9]$ will reveal a monotonic rise in **Base `R→W` / `FNR`** offsetting Novel `W→R` gains.
   2. Sweeping shot count **$K \in \{1, 3, 5, 10, 20, 50\}$** will expose a crossover point where fixed $\alpha > 0$ degrades accuracy below uncalibrated NCM ($\alpha = 0.0$).
@@ -89,6 +92,7 @@
 #### B. Deep M3 Theoretical Critique Notes (For Oral Defense & Poster Synthesis)
 * **Why Pulling Closer Can Hurt Base Classes:** In Cosine space, pulling $\mathbf{c}_n$ along the geodesic toward $\mathbf{c}_b^*$ shrinks the angular margin $\angle(\mathbf{c}_b^*, \bar{\mathbf{c}}_n)$. Test samples lying on the far side of $\mathbf{c}_n$ (away from $\mathbf{c}_b^*$) may become harder, while base boundary samples of class $b^*$ fall closer to $\bar{\mathbf{c}}_n$, driving `R→W` flips on base classes.
 * **Why Constant $\alpha$ Violates Bias-Variance Optimality:** Under James-Stein shrinkage, optimal shrinkage intensity scales inversely with sample count ($\propto \frac{\sigma^2 / K}{\|\mu_n - \Delta c_n\|^2}$). Fixing $\alpha$ across all $K$ and all base-separability regimes violates this principle.
+* **Complexity & Generality Limits:** While incremental calibration is $\mathcal{O}(1)$ in backpropagation, prototype matching still scales as $\mathcal{O}(B \cdot d)$ per novel class and $\mathcal{O}((B + \sum C_i)\cdot d)$ at inference, and all empirical validation in the paper is restricted to same-domain, fixed $K=5$-shot benchmarks.
 * **Link to Lab 2 (`src/analyze_tradeoff_shots.py` & `src/adaptive_calibration.py`, `tags=["lab2", ...]`):**
   * **Exp 2A (Confusion & Transition Anatomy):** Compute paper Eq. (2)–(3) (`FNR`, `FPR`, `TBR`, `TNR`) and transition ratios (`UC`, `W→R`, `R→W`) across $\alpha \in [0.0, 0.9]$ on CIFAR-100 (`[TEMPLATE: LAB2_RUN_ID_2A]`).
   * **Exp 2B ($K$-Shot Sensitivity Sweep):** Evaluate $K \in \{1, 3, 5, 10, 20, 50\}$ comparing $\alpha = 0.0$ vs. $\alpha \in \{0.1, 0.5, 0.7\}$ (`[TEMPLATE: LAB2_RUN_ID_2B]`).
