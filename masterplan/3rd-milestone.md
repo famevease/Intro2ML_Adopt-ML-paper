@@ -70,7 +70,7 @@
 #### Cặp 1: Giả định Semantic Overlap & Thiếu cơ chế từ chối OOD
 * **Phản biện lý thuyết (M3):**
   * **Giả định ngầm:** Eq. (5)–(7) mặc định mọi lớp mới $\mathbf{c}_n$ đều biểu diễn được trong bao lồi của $B$ base prototypes ($\Delta \mathbf{c}_n = \sum_{b=0}^{B-1} w_{b,n}\mathbf{c}_b$).
-  * **Thiếu sót toán học:** Softmax (Eq. 6) ép $\sum_{b=0}^{B-1} w_{b,n} = 1$ ngay cả khi mọi độ tương đồng cosine $\cos(\mathbf{c}_n, \mathbf{c}_b)$ đều rất nhỏ hoặc âm; phép chuẩn hóa L2 sau tổ hợp lồi tiếp tục khuếch đại độ lệch góc khi $\|\Delta \mathbf{c}_n\|_2$ nhỏ. *(Ghi chú đọc kỹ văn bản: bài báo không có Theorem/Lemma hình thức nào, đồng thời Eq. (7) trang 7 còn in sót chỉ số $b=0$ khi viết $\sum_{b=1}^{B-1} w_{b,n}c_b$).*
+  * **Thiếu sót toán học:** Softmax (Eq. 6) ép $\sum_{b=0}^{B-1} w_{b,n} = 1$ ngay cả khi mọi độ tương đồng cosine $\cos(\mathbf{c}_n, \mathbf{c}_b)$ đều rất nhỏ hoặc âm; phép chuẩn hóa L2 sau tổ hợp lồi tiếp tục khuếch đại độ lệch góc khi $\|\Delta \mathbf{c}_n\|_2$ nhỏ. *(Ghi chú: bài báo không có Theorem/Lemma hình thức nào; ở Eq. (7) trang 7 paper in sót $b=0$ nên nhóm chủ động dùng đúng tổng $\sum_{b=0}^{B-1} w_{b,n}\mathbf{c}_b$ khớp Eq. 6).*
 * **Thực nghiệm kiểm chứng (Lab 2 — `src/stress_test_ood.py`, tái sử dụng `base_model.pth`):**
   * **Exp 1A — Cross-Domain OOD Sessions (SVHN):** Dùng checkpoint CIFAR-100 Base (`60` lớp vật thể/tự nhiên), cho các phiên incremental học **10 lớp chữ số đường phố SVHN** (native `32×32` RGB, chia 2 sessions 5-way 5-shot hoặc 5 sessions 2-way 5-shot, lặp nhiều seed support để ổn định). So sánh $\alpha = 0.0$ (Uncalibrated NCM) vs $\alpha \in \{0.1, 0.3, 0.5, 0.7, 0.9\}$.
   * **Exp 1B — Controlled Semantic-Distance Split ngay trong CIFAR-100:** Tính điểm tương đồng cực đại $s_n^{\max} = \max_b \cos(\mathbf{c}_n, \mathbf{c}_b)$ cho 40 lớp mới của CIFAR-100, sắp xếp/nhóm thành các phân đoạn từ *High Semantic Overlap* → *Low Semantic Overlap*, đo độ chênh $\Delta\text{NAcc}(\alpha) = \text{NAcc}(\alpha) - \text{NAcc}(0)$ theo từng mức độ tương đồng.
@@ -136,7 +136,7 @@
     * *Input:* `src/models.py`, `src/dataset.py`, `src/calibration.py`, `base_model.pth` (`7p556r1c`).
     * *Output & Lưu trữ:* `src/stress_test_ood.py` (commit Git) + cấu hình xuất số liệu ra `poster/results/exp1_ood_svhn.json` và `poster/results/exp1_semantic_split.json`.
     * *Bàn giao:* Script chạy được từ CLI với `--seed 2026`.
-  * [ ] *Hiên:* Hoàn thành rà soát bản nháp văn bản M3 (đối chiếu kỹ từng phương trình Eq. 2–7 trong paper và số liệu Lab 1).
+  * [x] *Hiên:* Hoàn thành rà soát bản nháp văn bản M3 (đối chiếu kỹ từng phương trình Eq. 2–7 trong paper và số liệu Lab 1).
     * *Input:* Paper PDF, `slides/notes.md`, `README.md`.
     * *Output & Lưu trữ:* `poster/notes.md` (hoàn chỉnh phần M3 + IEEE footnotes, gắn nhãn rõ các `[TEMPLATE: ...]`).
 
@@ -145,7 +145,7 @@
     * *Input:* `src/models.py`, `src/dataset.py`, `src/calibration.py`, `base_model.pth`.
     * *Output & Lưu trữ:* `src/analyze_tradeoff_shots.py` (commit Git) + cấu hình xuất số liệu ra `poster/results/exp2_tradeoff_anatomy.json` và `poster/results/exp2_kshot_sweep.json`.
     * *Bàn giao:* Script chạy được từ CLI với `--seed 2026`.
-  * [ ] *Hiên:* Thiết kế khung lưới (wireframe) Poster A2 dọc trên PowerPoint, chia sẵn các ô ghép cặp 1-1 cho Cặp 1 và Cặp 2.
+  * [x] *Hiên:* Thiết kế khung lưới (wireframe) Poster A2 dọc trên PowerPoint, chia sẵn các ô ghép cặp 1-1 cho Cặp 1 và Cặp 2.
     * *Input:* Bố cục mục 4 trong `poster/notes.md`.
     * *Output & Lưu trữ:* File khung `poster/poster_Group05_TEEN.pptx` (1 slide, kích thước A2 Portrait `42.0 cm × 59.4 cm`).
 
