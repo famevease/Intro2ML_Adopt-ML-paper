@@ -162,7 +162,7 @@
 ### Chặng 2: Chạy Thực nghiệm Chính thức, Xuất Biểu đồ & Dựng Poster (`29/11 – 02/12`)
 
 * **Ngày 29/11 (Chủ Nhật) — Chạy W&B Thực nghiệm 1 & 2:**
-  * [ ] *Long:* Chạy chính thức `src/stress_test_ood.py` (Exp 1A, 1B) và `src/analyze_tradeoff_shots.py` (Exp 2A, 2B) với `seed=2026` (thêm 3 seeds cho SVHN 5-shot nếu cần error bar).
+  * [x] *Long:* Chạy chính thức `src/stress_test_ood.py` (Exp 1A, 1B) và `src/analyze_tradeoff_shots.py` (Exp 2A, 2B) với `seed=2026` (thêm 3 seeds cho SVHN 5-shot nếu cần error bar).
     * *Input:* `base_model.pth` (`7p556r1c`), các script đã smoke-test.
     * *Output & Lưu trữ:* Run W&B công khai (`tags=["lab2", ...]`) + 4 file JSON (`exp1_ood_svhn.json`, `exp1_semantic_split.json`, `exp2_tradeoff_anatomy.json`, `exp2_kshot_sweep.json`) trong `poster/results/` (kèm Run ID & URL).
     * *Bàn giao:* Push 4 file `.json` lên Git để Hiên lấy số liệu trực tiếp.

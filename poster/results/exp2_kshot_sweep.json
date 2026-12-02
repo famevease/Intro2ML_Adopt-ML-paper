@@ -1,0 +1,1692 @@
+{
+  "metadata": {
+    "wandb_run_id": "bl61zi4w",
+    "wandb_run_url": "https://wandb.ai/tghien/Intro2ML-Group05/runs/bl61zi4w",
+    "seed": 2026,
+    "tau": 16.0,
+    "shots_grid": [
+      1,
+      3,
+      5,
+      10,
+      20,
+      50
+    ],
+    "alphas": [
+      0.0,
+      0.1,
+      0.5,
+      0.7
+    ]
+  },
+  "results": {
+    "1": {
+      "0.0": {
+        "session_8": {
+          "avg_acc": 42.8,
+          "base_acc": 68.9,
+          "new_acc": 3.65,
+          "hmean": 6.93,
+          "pd": 27.87,
+          "delta_nacc_vs_alpha0": 0.0,
+          "delta_avg_vs_alpha0": 0.0
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 65.42,
+            "base_acc": 70.33,
+            "new_acc": 6.4,
+            "hmean": 11.73,
+            "pd": 5.25
+          },
+          "session_2": {
+            "avg_acc": 60.66,
+            "base_acc": 70.02,
+            "new_acc": 4.5,
+            "hmean": 8.46,
+            "pd": 10.01
+          },
+          "session_3": {
+            "avg_acc": 56.63,
+            "base_acc": 69.77,
+            "new_acc": 4.07,
+            "hmean": 7.69,
+            "pd": 14.04
+          },
+          "session_4": {
+            "avg_acc": 53.15,
+            "base_acc": 69.73,
+            "new_acc": 3.4,
+            "hmean": 6.48,
+            "pd": 17.52
+          },
+          "session_5": {
+            "avg_acc": 50.01,
+            "base_acc": 69.4,
+            "new_acc": 3.48,
+            "hmean": 6.63,
+            "pd": 20.66
+          },
+          "session_6": {
+            "avg_acc": 47.52,
+            "base_acc": 69.17,
+            "new_acc": 4.23,
+            "hmean": 7.98,
+            "pd": 23.15
+          },
+          "session_7": {
+            "avg_acc": 45.02,
+            "base_acc": 69.07,
+            "new_acc": 3.8,
+            "hmean": 7.2,
+            "pd": 25.65
+          },
+          "session_8": {
+            "avg_acc": 42.8,
+            "base_acc": 68.9,
+            "new_acc": 3.65,
+            "hmean": 6.93,
+            "pd": 27.87
+          }
+        }
+      },
+      "0.1": {
+        "session_8": {
+          "avg_acc": 42.73,
+          "base_acc": 68.38,
+          "new_acc": 4.25,
+          "hmean": 8.0,
+          "pd": 27.94,
+          "delta_nacc_vs_alpha0": 0.6,
+          "delta_avg_vs_alpha0": -0.07
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 65.48,
+            "base_acc": 70.28,
+            "new_acc": 7.8,
+            "hmean": 14.04,
+            "pd": 5.19
+          },
+          "session_2": {
+            "avg_acc": 60.74,
+            "base_acc": 69.92,
+            "new_acc": 5.7,
+            "hmean": 10.54,
+            "pd": 9.93
+          },
+          "session_3": {
+            "avg_acc": 56.63,
+            "base_acc": 69.55,
+            "new_acc": 4.93,
+            "hmean": 9.21,
+            "pd": 14.04
+          },
+          "session_4": {
+            "avg_acc": 53.11,
+            "base_acc": 69.47,
+            "new_acc": 4.05,
+            "hmean": 7.65,
+            "pd": 17.56
+          },
+          "session_5": {
+            "avg_acc": 49.94,
+            "base_acc": 69.03,
+            "new_acc": 4.12,
+            "hmean": 7.78,
+            "pd": 20.73
+          },
+          "session_6": {
+            "avg_acc": 47.42,
+            "base_acc": 68.72,
+            "new_acc": 4.83,
+            "hmean": 9.03,
+            "pd": 23.25
+          },
+          "session_7": {
+            "avg_acc": 44.93,
+            "base_acc": 68.57,
+            "new_acc": 4.4,
+            "hmean": 8.27,
+            "pd": 25.74
+          },
+          "session_8": {
+            "avg_acc": 42.73,
+            "base_acc": 68.38,
+            "new_acc": 4.25,
+            "hmean": 8.0,
+            "pd": 27.94
+          }
+        }
+      },
+      "0.5": {
+        "session_8": {
+          "avg_acc": 42.19,
+          "base_acc": 65.9,
+          "new_acc": 6.62,
+          "hmean": 12.04,
+          "pd": 28.48,
+          "delta_nacc_vs_alpha0": 2.97,
+          "delta_avg_vs_alpha0": -0.61
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 65.58,
+            "base_acc": 70.02,
+            "new_acc": 12.4,
+            "hmean": 21.07,
+            "pd": 5.09
+          },
+          "session_2": {
+            "avg_acc": 60.66,
+            "base_acc": 69.32,
+            "new_acc": 8.7,
+            "hmean": 15.46,
+            "pd": 10.01
+          },
+          "session_3": {
+            "avg_acc": 56.43,
+            "base_acc": 68.63,
+            "new_acc": 7.6,
+            "hmean": 13.68,
+            "pd": 14.24
+          },
+          "session_4": {
+            "avg_acc": 52.9,
+            "base_acc": 68.45,
+            "new_acc": 6.25,
+            "hmean": 11.45,
+            "pd": 17.77
+          },
+          "session_5": {
+            "avg_acc": 49.71,
+            "base_acc": 67.68,
+            "new_acc": 6.56,
+            "hmean": 11.96,
+            "pd": 20.96
+          },
+          "session_6": {
+            "avg_acc": 47.16,
+            "base_acc": 66.92,
+            "new_acc": 7.63,
+            "hmean": 13.7,
+            "pd": 23.51
+          },
+          "session_7": {
+            "avg_acc": 44.38,
+            "base_acc": 66.33,
+            "new_acc": 6.74,
+            "hmean": 12.24,
+            "pd": 26.29
+          },
+          "session_8": {
+            "avg_acc": 42.19,
+            "base_acc": 65.9,
+            "new_acc": 6.62,
+            "hmean": 12.04,
+            "pd": 28.48
+          }
+        }
+      },
+      "0.7": {
+        "session_8": {
+          "avg_acc": 41.1,
+          "base_acc": 63.38,
+          "new_acc": 7.68,
+          "hmean": 13.69,
+          "pd": 29.57,
+          "delta_nacc_vs_alpha0": 4.03,
+          "delta_avg_vs_alpha0": -1.7
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 65.42,
+            "base_acc": 69.62,
+            "new_acc": 15.0,
+            "hmean": 24.68,
+            "pd": 5.25
+          },
+          "session_2": {
+            "avg_acc": 60.29,
+            "base_acc": 68.58,
+            "new_acc": 10.5,
+            "hmean": 18.21,
+            "pd": 10.38
+          },
+          "session_3": {
+            "avg_acc": 55.95,
+            "base_acc": 67.68,
+            "new_acc": 9.0,
+            "hmean": 15.89,
+            "pd": 14.72
+          },
+          "session_4": {
+            "avg_acc": 52.31,
+            "base_acc": 67.28,
+            "new_acc": 7.4,
+            "hmean": 13.33,
+            "pd": 18.36
+          },
+          "session_5": {
+            "avg_acc": 49.13,
+            "base_acc": 66.33,
+            "new_acc": 7.84,
+            "hmean": 14.02,
+            "pd": 21.54
+          },
+          "session_6": {
+            "avg_acc": 46.36,
+            "base_acc": 65.13,
+            "new_acc": 8.8,
+            "hmean": 15.51,
+            "pd": 24.31
+          },
+          "session_7": {
+            "avg_acc": 43.29,
+            "base_acc": 64.07,
+            "new_acc": 7.69,
+            "hmean": 13.72,
+            "pd": 27.38
+          },
+          "session_8": {
+            "avg_acc": 41.1,
+            "base_acc": 63.38,
+            "new_acc": 7.68,
+            "hmean": 13.69,
+            "pd": 29.57
+          }
+        }
+      }
+    },
+    "3": {
+      "0.0": {
+        "session_8": {
+          "avg_acc": 43.8,
+          "base_acc": 67.85,
+          "new_acc": 7.72,
+          "hmean": 13.87,
+          "pd": 26.87,
+          "delta_nacc_vs_alpha0": 0.0,
+          "delta_avg_vs_alpha0": 0.0
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 65.75,
+            "base_acc": 70.42,
+            "new_acc": 9.8,
+            "hmean": 17.21,
+            "pd": 4.92
+          },
+          "session_2": {
+            "avg_acc": 61.29,
+            "base_acc": 70.13,
+            "new_acc": 8.2,
+            "hmean": 14.68,
+            "pd": 9.38
+          },
+          "session_3": {
+            "avg_acc": 57.44,
+            "base_acc": 69.83,
+            "new_acc": 7.87,
+            "hmean": 14.14,
+            "pd": 13.23
+          },
+          "session_4": {
+            "avg_acc": 54.06,
+            "base_acc": 69.68,
+            "new_acc": 7.2,
+            "hmean": 13.05,
+            "pd": 16.61
+          },
+          "session_5": {
+            "avg_acc": 51.0,
+            "base_acc": 68.73,
+            "new_acc": 8.44,
+            "hmean": 15.03,
+            "pd": 19.67
+          },
+          "session_6": {
+            "avg_acc": 48.46,
+            "base_acc": 68.45,
+            "new_acc": 8.47,
+            "hmean": 15.07,
+            "pd": 22.21
+          },
+          "session_7": {
+            "avg_acc": 46.11,
+            "base_acc": 68.23,
+            "new_acc": 8.17,
+            "hmean": 14.6,
+            "pd": 24.56
+          },
+          "session_8": {
+            "avg_acc": 43.8,
+            "base_acc": 67.85,
+            "new_acc": 7.72,
+            "hmean": 13.87,
+            "pd": 26.87
+          }
+        }
+      },
+      "0.1": {
+        "session_8": {
+          "avg_acc": 43.86,
+          "base_acc": 67.48,
+          "new_acc": 8.43,
+          "hmean": 14.98,
+          "pd": 26.81,
+          "delta_nacc_vs_alpha0": 0.71,
+          "delta_avg_vs_alpha0": 0.06
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 65.74,
+            "base_acc": 70.28,
+            "new_acc": 11.2,
+            "hmean": 19.32,
+            "pd": 4.93
+          },
+          "session_2": {
+            "avg_acc": 61.27,
+            "base_acc": 69.95,
+            "new_acc": 9.2,
+            "hmean": 16.26,
+            "pd": 9.4
+          },
+          "session_3": {
+            "avg_acc": 57.47,
+            "base_acc": 69.65,
+            "new_acc": 8.73,
+            "hmean": 15.52,
+            "pd": 13.2
+          },
+          "session_4": {
+            "avg_acc": 54.11,
+            "base_acc": 69.5,
+            "new_acc": 7.95,
+            "hmean": 14.27,
+            "pd": 16.56
+          },
+          "session_5": {
+            "avg_acc": 51.06,
+            "base_acc": 68.47,
+            "new_acc": 9.28,
+            "hmean": 16.34,
+            "pd": 19.61
+          },
+          "session_6": {
+            "avg_acc": 48.49,
+            "base_acc": 68.12,
+            "new_acc": 9.23,
+            "hmean": 16.26,
+            "pd": 22.18
+          },
+          "session_7": {
+            "avg_acc": 46.19,
+            "base_acc": 67.93,
+            "new_acc": 8.91,
+            "hmean": 15.76,
+            "pd": 24.48
+          },
+          "session_8": {
+            "avg_acc": 43.86,
+            "base_acc": 67.48,
+            "new_acc": 8.43,
+            "hmean": 14.98,
+            "pd": 26.81
+          }
+        }
+      },
+      "0.5": {
+        "session_8": {
+          "avg_acc": 43.14,
+          "base_acc": 65.0,
+          "new_acc": 10.35,
+          "hmean": 17.86,
+          "pd": 27.53,
+          "delta_nacc_vs_alpha0": 2.63,
+          "delta_avg_vs_alpha0": -0.66
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 65.66,
+            "base_acc": 69.85,
+            "new_acc": 15.4,
+            "hmean": 25.24,
+            "pd": 5.01
+          },
+          "session_2": {
+            "avg_acc": 61.01,
+            "base_acc": 69.23,
+            "new_acc": 11.7,
+            "hmean": 20.02,
+            "pd": 9.66
+          },
+          "session_3": {
+            "avg_acc": 57.21,
+            "base_acc": 68.47,
+            "new_acc": 12.2,
+            "hmean": 20.71,
+            "pd": 13.46
+          },
+          "session_4": {
+            "avg_acc": 53.8,
+            "base_acc": 68.03,
+            "new_acc": 11.1,
+            "hmean": 19.09,
+            "pd": 16.87
+          },
+          "session_5": {
+            "avg_acc": 50.59,
+            "base_acc": 66.52,
+            "new_acc": 12.36,
+            "hmean": 20.85,
+            "pd": 20.08
+          },
+          "session_6": {
+            "avg_acc": 48.1,
+            "base_acc": 66.12,
+            "new_acc": 12.07,
+            "hmean": 20.41,
+            "pd": 22.57
+          },
+          "session_7": {
+            "avg_acc": 45.63,
+            "base_acc": 65.8,
+            "new_acc": 11.06,
+            "hmean": 18.93,
+            "pd": 25.04
+          },
+          "session_8": {
+            "avg_acc": 43.14,
+            "base_acc": 65.0,
+            "new_acc": 10.35,
+            "hmean": 17.86,
+            "pd": 27.53
+          }
+        }
+      },
+      "0.7": {
+        "session_8": {
+          "avg_acc": 42.4,
+          "base_acc": 63.07,
+          "new_acc": 11.4,
+          "hmean": 19.31,
+          "pd": 28.27,
+          "delta_nacc_vs_alpha0": 3.68,
+          "delta_avg_vs_alpha0": -1.4
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 65.62,
+            "base_acc": 69.57,
+            "new_acc": 18.2,
+            "hmean": 28.85,
+            "pd": 5.05
+          },
+          "session_2": {
+            "avg_acc": 60.74,
+            "base_acc": 68.6,
+            "new_acc": 13.6,
+            "hmean": 22.7,
+            "pd": 9.93
+          },
+          "session_3": {
+            "avg_acc": 56.77,
+            "base_acc": 67.5,
+            "new_acc": 13.87,
+            "hmean": 23.01,
+            "pd": 13.9
+          },
+          "session_4": {
+            "avg_acc": 53.32,
+            "base_acc": 66.98,
+            "new_acc": 12.35,
+            "hmean": 20.85,
+            "pd": 17.35
+          },
+          "session_5": {
+            "avg_acc": 49.94,
+            "base_acc": 65.1,
+            "new_acc": 13.56,
+            "hmean": 22.44,
+            "pd": 20.73
+          },
+          "session_6": {
+            "avg_acc": 47.37,
+            "base_acc": 64.5,
+            "new_acc": 13.1,
+            "hmean": 21.78,
+            "pd": 23.3
+          },
+          "session_7": {
+            "avg_acc": 44.93,
+            "base_acc": 64.07,
+            "new_acc": 12.11,
+            "hmean": 20.38,
+            "pd": 25.74
+          },
+          "session_8": {
+            "avg_acc": 42.4,
+            "base_acc": 63.07,
+            "new_acc": 11.4,
+            "hmean": 19.31,
+            "pd": 28.27
+          }
+        }
+      }
+    },
+    "5": {
+      "0.0": {
+        "session_8": {
+          "avg_acc": 45.03,
+          "base_acc": 67.45,
+          "new_acc": 11.4,
+          "hmean": 19.5,
+          "pd": 25.64,
+          "delta_nacc_vs_alpha0": 0.0,
+          "delta_avg_vs_alpha0": 0.0
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 66.09,
+            "base_acc": 70.0,
+            "new_acc": 19.2,
+            "hmean": 30.13,
+            "pd": 4.58
+          },
+          "session_2": {
+            "avg_acc": 61.96,
+            "base_acc": 69.6,
+            "new_acc": 16.1,
+            "hmean": 26.15,
+            "pd": 8.71
+          },
+          "session_3": {
+            "avg_acc": 57.89,
+            "base_acc": 69.25,
+            "new_acc": 12.47,
+            "hmean": 21.13,
+            "pd": 12.78
+          },
+          "session_4": {
+            "avg_acc": 54.55,
+            "base_acc": 68.93,
+            "new_acc": 11.4,
+            "hmean": 19.56,
+            "pd": 16.12
+          },
+          "session_5": {
+            "avg_acc": 51.8,
+            "base_acc": 68.47,
+            "new_acc": 11.8,
+            "hmean": 20.13,
+            "pd": 18.87
+          },
+          "session_6": {
+            "avg_acc": 49.58,
+            "base_acc": 68.18,
+            "new_acc": 12.37,
+            "hmean": 20.94,
+            "pd": 21.09
+          },
+          "session_7": {
+            "avg_acc": 47.2,
+            "base_acc": 68.02,
+            "new_acc": 11.51,
+            "hmean": 19.69,
+            "pd": 23.47
+          },
+          "session_8": {
+            "avg_acc": 45.03,
+            "base_acc": 67.45,
+            "new_acc": 11.4,
+            "hmean": 19.5,
+            "pd": 25.64
+          }
+        }
+      },
+      "0.1": {
+        "session_8": {
+          "avg_acc": 45.07,
+          "base_acc": 67.15,
+          "new_acc": 11.95,
+          "hmean": 20.29,
+          "pd": 25.6,
+          "delta_nacc_vs_alpha0": 0.55,
+          "delta_avg_vs_alpha0": 0.04
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 66.15,
+            "base_acc": 69.92,
+            "new_acc": 21.0,
+            "hmean": 32.3,
+            "pd": 4.52
+          },
+          "session_2": {
+            "avg_acc": 62.09,
+            "base_acc": 69.48,
+            "new_acc": 17.7,
+            "hmean": 28.21,
+            "pd": 8.58
+          },
+          "session_3": {
+            "avg_acc": 58.0,
+            "base_acc": 69.15,
+            "new_acc": 13.4,
+            "hmean": 22.45,
+            "pd": 12.67
+          },
+          "session_4": {
+            "avg_acc": 54.6,
+            "base_acc": 68.83,
+            "new_acc": 11.9,
+            "hmean": 20.29,
+            "pd": 16.07
+          },
+          "session_5": {
+            "avg_acc": 51.89,
+            "base_acc": 68.35,
+            "new_acc": 12.4,
+            "hmean": 20.99,
+            "pd": 18.78
+          },
+          "session_6": {
+            "avg_acc": 49.66,
+            "base_acc": 68.02,
+            "new_acc": 12.93,
+            "hmean": 21.73,
+            "pd": 21.01
+          },
+          "session_7": {
+            "avg_acc": 47.28,
+            "base_acc": 67.82,
+            "new_acc": 12.09,
+            "hmean": 20.52,
+            "pd": 23.39
+          },
+          "session_8": {
+            "avg_acc": 45.07,
+            "base_acc": 67.15,
+            "new_acc": 11.95,
+            "hmean": 20.29,
+            "pd": 25.6
+          }
+        }
+      },
+      "0.5": {
+        "session_8": {
+          "avg_acc": 44.54,
+          "base_acc": 64.72,
+          "new_acc": 14.27,
+          "hmean": 23.39,
+          "pd": 26.13,
+          "delta_nacc_vs_alpha0": 2.87,
+          "delta_avg_vs_alpha0": -0.49
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 65.94,
+            "base_acc": 69.33,
+            "new_acc": 25.2,
+            "hmean": 36.96,
+            "pd": 4.73
+          },
+          "session_2": {
+            "avg_acc": 61.81,
+            "base_acc": 68.65,
+            "new_acc": 20.8,
+            "hmean": 31.93,
+            "pd": 8.86
+          },
+          "session_3": {
+            "avg_acc": 57.51,
+            "base_acc": 68.07,
+            "new_acc": 15.27,
+            "hmean": 24.94,
+            "pd": 13.16
+          },
+          "session_4": {
+            "avg_acc": 53.89,
+            "base_acc": 67.32,
+            "new_acc": 13.6,
+            "hmean": 22.63,
+            "pd": 16.78
+          },
+          "session_5": {
+            "avg_acc": 51.38,
+            "base_acc": 66.63,
+            "new_acc": 14.76,
+            "hmean": 24.17,
+            "pd": 19.29
+          },
+          "session_6": {
+            "avg_acc": 49.17,
+            "base_acc": 66.25,
+            "new_acc": 15.0,
+            "hmean": 24.46,
+            "pd": 21.5
+          },
+          "session_7": {
+            "avg_acc": 46.82,
+            "base_acc": 65.82,
+            "new_acc": 14.26,
+            "hmean": 23.44,
+            "pd": 23.85
+          },
+          "session_8": {
+            "avg_acc": 44.54,
+            "base_acc": 64.72,
+            "new_acc": 14.27,
+            "hmean": 23.39,
+            "pd": 26.13
+          }
+        }
+      },
+      "0.7": {
+        "session_8": {
+          "avg_acc": 43.72,
+          "base_acc": 63.08,
+          "new_acc": 14.68,
+          "hmean": 23.81,
+          "pd": 26.95,
+          "delta_nacc_vs_alpha0": 3.28,
+          "delta_avg_vs_alpha0": -1.31
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 65.65,
+            "base_acc": 69.12,
+            "new_acc": 24.0,
+            "hmean": 35.63,
+            "pd": 5.02
+          },
+          "session_2": {
+            "avg_acc": 61.46,
+            "base_acc": 68.18,
+            "new_acc": 21.1,
+            "hmean": 32.23,
+            "pd": 9.21
+          },
+          "session_3": {
+            "avg_acc": 57.08,
+            "base_acc": 67.35,
+            "new_acc": 16.0,
+            "hmean": 25.86,
+            "pd": 13.59
+          },
+          "session_4": {
+            "avg_acc": 53.24,
+            "base_acc": 66.38,
+            "new_acc": 13.8,
+            "hmean": 22.85,
+            "pd": 17.43
+          },
+          "session_5": {
+            "avg_acc": 50.65,
+            "base_acc": 65.42,
+            "new_acc": 15.2,
+            "hmean": 24.67,
+            "pd": 20.02
+          },
+          "session_6": {
+            "avg_acc": 48.28,
+            "base_acc": 64.87,
+            "new_acc": 15.1,
+            "hmean": 24.5,
+            "pd": 22.39
+          },
+          "session_7": {
+            "avg_acc": 45.99,
+            "base_acc": 64.33,
+            "new_acc": 14.54,
+            "hmean": 23.72,
+            "pd": 24.68
+          },
+          "session_8": {
+            "avg_acc": 43.72,
+            "base_acc": 63.08,
+            "new_acc": 14.68,
+            "hmean": 23.81,
+            "pd": 26.95
+          }
+        }
+      }
+    },
+    "10": {
+      "0.0": {
+        "session_8": {
+          "avg_acc": 46.17,
+          "base_acc": 66.75,
+          "new_acc": 15.3,
+          "hmean": 24.89,
+          "pd": 24.5,
+          "delta_nacc_vs_alpha0": 0.0,
+          "delta_avg_vs_alpha0": 0.0
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 66.02,
+            "base_acc": 69.92,
+            "new_acc": 19.2,
+            "hmean": 30.13,
+            "pd": 4.65
+          },
+          "session_2": {
+            "avg_acc": 62.2,
+            "base_acc": 69.45,
+            "new_acc": 18.7,
+            "hmean": 29.47,
+            "pd": 8.47
+          },
+          "session_3": {
+            "avg_acc": 58.37,
+            "base_acc": 68.77,
+            "new_acc": 16.8,
+            "hmean": 27.0,
+            "pd": 12.3
+          },
+          "session_4": {
+            "avg_acc": 55.05,
+            "base_acc": 68.42,
+            "new_acc": 14.95,
+            "hmean": 24.54,
+            "pd": 15.62
+          },
+          "session_5": {
+            "avg_acc": 52.45,
+            "base_acc": 67.7,
+            "new_acc": 15.84,
+            "hmean": 25.67,
+            "pd": 18.22
+          },
+          "session_6": {
+            "avg_acc": 50.26,
+            "base_acc": 67.45,
+            "new_acc": 15.87,
+            "hmean": 25.69,
+            "pd": 20.41
+          },
+          "session_7": {
+            "avg_acc": 48.15,
+            "base_acc": 67.35,
+            "new_acc": 15.23,
+            "hmean": 24.84,
+            "pd": 22.52
+          },
+          "session_8": {
+            "avg_acc": 46.17,
+            "base_acc": 66.75,
+            "new_acc": 15.3,
+            "hmean": 24.89,
+            "pd": 24.5
+          }
+        }
+      },
+      "0.1": {
+        "session_8": {
+          "avg_acc": 46.07,
+          "base_acc": 66.28,
+          "new_acc": 15.75,
+          "hmean": 25.45,
+          "pd": 24.6,
+          "delta_nacc_vs_alpha0": 0.45,
+          "delta_avg_vs_alpha0": -0.1
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 66.06,
+            "base_acc": 69.85,
+            "new_acc": 20.6,
+            "hmean": 31.82,
+            "pd": 4.61
+          },
+          "session_2": {
+            "avg_acc": 62.21,
+            "base_acc": 69.35,
+            "new_acc": 19.4,
+            "hmean": 30.32,
+            "pd": 8.46
+          },
+          "session_3": {
+            "avg_acc": 58.41,
+            "base_acc": 68.57,
+            "new_acc": 17.8,
+            "hmean": 28.26,
+            "pd": 12.26
+          },
+          "session_4": {
+            "avg_acc": 54.99,
+            "base_acc": 68.12,
+            "new_acc": 15.6,
+            "hmean": 25.39,
+            "pd": 15.68
+          },
+          "session_5": {
+            "avg_acc": 52.33,
+            "base_acc": 67.32,
+            "new_acc": 16.36,
+            "hmean": 26.32,
+            "pd": 18.34
+          },
+          "session_6": {
+            "avg_acc": 50.18,
+            "base_acc": 67.08,
+            "new_acc": 16.37,
+            "hmean": 26.31,
+            "pd": 20.49
+          },
+          "session_7": {
+            "avg_acc": 48.09,
+            "base_acc": 66.98,
+            "new_acc": 15.71,
+            "hmean": 25.46,
+            "pd": 22.58
+          },
+          "session_8": {
+            "avg_acc": 46.07,
+            "base_acc": 66.28,
+            "new_acc": 15.75,
+            "hmean": 25.45,
+            "pd": 24.6
+          }
+        }
+      },
+      "0.5": {
+        "session_8": {
+          "avg_acc": 45.27,
+          "base_acc": 64.05,
+          "new_acc": 17.1,
+          "hmean": 26.99,
+          "pd": 25.4,
+          "delta_nacc_vs_alpha0": 1.8,
+          "delta_avg_vs_alpha0": -0.9
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 66.05,
+            "base_acc": 69.57,
+            "new_acc": 23.8,
+            "hmean": 35.47,
+            "pd": 4.62
+          },
+          "session_2": {
+            "avg_acc": 62.11,
+            "base_acc": 68.93,
+            "new_acc": 21.2,
+            "hmean": 32.43,
+            "pd": 8.56
+          },
+          "session_3": {
+            "avg_acc": 58.2,
+            "base_acc": 67.72,
+            "new_acc": 20.13,
+            "hmean": 31.04,
+            "pd": 12.47
+          },
+          "session_4": {
+            "avg_acc": 54.56,
+            "base_acc": 66.98,
+            "new_acc": 17.3,
+            "hmean": 27.5,
+            "pd": 16.11
+          },
+          "session_5": {
+            "avg_acc": 51.87,
+            "base_acc": 65.72,
+            "new_acc": 18.64,
+            "hmean": 29.04,
+            "pd": 18.8
+          },
+          "session_6": {
+            "avg_acc": 49.63,
+            "base_acc": 65.28,
+            "new_acc": 18.33,
+            "hmean": 28.63,
+            "pd": 21.04
+          },
+          "session_7": {
+            "avg_acc": 47.42,
+            "base_acc": 65.1,
+            "new_acc": 17.11,
+            "hmean": 27.1,
+            "pd": 23.25
+          },
+          "session_8": {
+            "avg_acc": 45.27,
+            "base_acc": 64.05,
+            "new_acc": 17.1,
+            "hmean": 26.99,
+            "pd": 25.4
+          }
+        }
+      },
+      "0.7": {
+        "session_8": {
+          "avg_acc": 44.54,
+          "base_acc": 62.82,
+          "new_acc": 17.13,
+          "hmean": 26.91,
+          "pd": 26.13,
+          "delta_nacc_vs_alpha0": 1.83,
+          "delta_avg_vs_alpha0": -1.63
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 65.86,
+            "base_acc": 69.3,
+            "new_acc": 24.6,
+            "hmean": 36.31,
+            "pd": 4.81
+          },
+          "session_2": {
+            "avg_acc": 61.96,
+            "base_acc": 68.7,
+            "new_acc": 21.5,
+            "hmean": 32.75,
+            "pd": 8.71
+          },
+          "session_3": {
+            "avg_acc": 58.0,
+            "base_acc": 67.28,
+            "new_acc": 20.87,
+            "hmean": 31.85,
+            "pd": 12.67
+          },
+          "session_4": {
+            "avg_acc": 54.28,
+            "base_acc": 66.42,
+            "new_acc": 17.85,
+            "hmean": 28.14,
+            "pd": 16.39
+          },
+          "session_5": {
+            "avg_acc": 51.31,
+            "base_acc": 64.77,
+            "new_acc": 19.0,
+            "hmean": 29.38,
+            "pd": 19.36
+          },
+          "session_6": {
+            "avg_acc": 49.06,
+            "base_acc": 64.18,
+            "new_acc": 18.8,
+            "hmean": 29.08,
+            "pd": 21.61
+          },
+          "session_7": {
+            "avg_acc": 46.73,
+            "base_acc": 63.98,
+            "new_acc": 17.14,
+            "hmean": 27.04,
+            "pd": 23.94
+          },
+          "session_8": {
+            "avg_acc": 44.54,
+            "base_acc": 62.82,
+            "new_acc": 17.13,
+            "hmean": 26.91,
+            "pd": 26.13
+          }
+        }
+      }
+    },
+    "20": {
+      "0.0": {
+        "session_8": {
+          "avg_acc": 46.94,
+          "base_acc": 66.35,
+          "new_acc": 17.82,
+          "hmean": 28.1,
+          "pd": 23.73,
+          "delta_nacc_vs_alpha0": 0.0,
+          "delta_avg_vs_alpha0": 0.0
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 66.63,
+            "base_acc": 69.8,
+            "new_acc": 28.6,
+            "hmean": 40.57,
+            "pd": 4.04
+          },
+          "session_2": {
+            "avg_acc": 62.91,
+            "base_acc": 69.17,
+            "new_acc": 25.4,
+            "hmean": 37.16,
+            "pd": 7.76
+          },
+          "session_3": {
+            "avg_acc": 59.24,
+            "base_acc": 68.53,
+            "new_acc": 22.07,
+            "hmean": 33.38,
+            "pd": 11.43
+          },
+          "session_4": {
+            "avg_acc": 56.15,
+            "base_acc": 68.3,
+            "new_acc": 19.7,
+            "hmean": 30.58,
+            "pd": 14.52
+          },
+          "session_5": {
+            "avg_acc": 53.44,
+            "base_acc": 67.57,
+            "new_acc": 19.52,
+            "hmean": 30.29,
+            "pd": 17.23
+          },
+          "session_6": {
+            "avg_acc": 51.42,
+            "base_acc": 67.17,
+            "new_acc": 19.93,
+            "hmean": 30.74,
+            "pd": 19.25
+          },
+          "session_7": {
+            "avg_acc": 48.97,
+            "base_acc": 66.95,
+            "new_acc": 18.14,
+            "hmean": 28.55,
+            "pd": 21.7
+          },
+          "session_8": {
+            "avg_acc": 46.94,
+            "base_acc": 66.35,
+            "new_acc": 17.82,
+            "hmean": 28.1,
+            "pd": 23.73
+          }
+        }
+      },
+      "0.1": {
+        "session_8": {
+          "avg_acc": 47.03,
+          "base_acc": 66.08,
+          "new_acc": 18.45,
+          "hmean": 28.85,
+          "pd": 23.64,
+          "delta_nacc_vs_alpha0": 0.63,
+          "delta_avg_vs_alpha0": 0.09
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 66.63,
+            "base_acc": 69.73,
+            "new_acc": 29.4,
+            "hmean": 41.36,
+            "pd": 4.04
+          },
+          "session_2": {
+            "avg_acc": 62.89,
+            "base_acc": 69.08,
+            "new_acc": 25.7,
+            "hmean": 37.46,
+            "pd": 7.78
+          },
+          "session_3": {
+            "avg_acc": 59.29,
+            "base_acc": 68.43,
+            "new_acc": 22.73,
+            "hmean": 34.13,
+            "pd": 11.38
+          },
+          "session_4": {
+            "avg_acc": 56.21,
+            "base_acc": 68.18,
+            "new_acc": 20.3,
+            "hmean": 31.29,
+            "pd": 14.46
+          },
+          "session_5": {
+            "avg_acc": 53.55,
+            "base_acc": 67.42,
+            "new_acc": 20.28,
+            "hmean": 31.18,
+            "pd": 17.12
+          },
+          "session_6": {
+            "avg_acc": 51.59,
+            "base_acc": 67.0,
+            "new_acc": 20.77,
+            "hmean": 31.71,
+            "pd": 19.08
+          },
+          "session_7": {
+            "avg_acc": 49.06,
+            "base_acc": 66.75,
+            "new_acc": 18.74,
+            "hmean": 29.27,
+            "pd": 21.61
+          },
+          "session_8": {
+            "avg_acc": 47.03,
+            "base_acc": 66.08,
+            "new_acc": 18.45,
+            "hmean": 28.85,
+            "pd": 23.64
+          }
+        }
+      },
+      "0.5": {
+        "session_8": {
+          "avg_acc": 46.14,
+          "base_acc": 64.23,
+          "new_acc": 19.0,
+          "hmean": 29.33,
+          "pd": 24.53,
+          "delta_nacc_vs_alpha0": 1.18,
+          "delta_avg_vs_alpha0": -0.8
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 66.29,
+            "base_acc": 69.57,
+            "new_acc": 27.0,
+            "hmean": 38.9,
+            "pd": 4.38
+          },
+          "session_2": {
+            "avg_acc": 62.36,
+            "base_acc": 68.7,
+            "new_acc": 24.3,
+            "hmean": 35.9,
+            "pd": 8.31
+          },
+          "session_3": {
+            "avg_acc": 58.63,
+            "base_acc": 67.7,
+            "new_acc": 22.33,
+            "hmean": 33.59,
+            "pd": 12.04
+          },
+          "session_4": {
+            "avg_acc": 55.54,
+            "base_acc": 67.32,
+            "new_acc": 20.2,
+            "hmean": 31.08,
+            "pd": 15.13
+          },
+          "session_5": {
+            "avg_acc": 52.94,
+            "base_acc": 66.38,
+            "new_acc": 20.68,
+            "hmean": 31.54,
+            "pd": 17.73
+          },
+          "session_6": {
+            "avg_acc": 50.68,
+            "base_acc": 65.58,
+            "new_acc": 20.87,
+            "hmean": 31.66,
+            "pd": 19.99
+          },
+          "session_7": {
+            "avg_acc": 48.2,
+            "base_acc": 65.18,
+            "new_acc": 19.09,
+            "hmean": 29.53,
+            "pd": 22.47
+          },
+          "session_8": {
+            "avg_acc": 46.14,
+            "base_acc": 64.23,
+            "new_acc": 19.0,
+            "hmean": 29.33,
+            "pd": 24.53
+          }
+        }
+      },
+      "0.7": {
+        "session_8": {
+          "avg_acc": 44.99,
+          "base_acc": 62.6,
+          "new_acc": 18.57,
+          "hmean": 28.65,
+          "pd": 25.68,
+          "delta_nacc_vs_alpha0": 0.75,
+          "delta_avg_vs_alpha0": -1.95
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 66.03,
+            "base_acc": 69.42,
+            "new_acc": 25.4,
+            "hmean": 37.19,
+            "pd": 4.64
+          },
+          "session_2": {
+            "avg_acc": 61.8,
+            "base_acc": 68.33,
+            "new_acc": 22.6,
+            "hmean": 33.97,
+            "pd": 8.87
+          },
+          "session_3": {
+            "avg_acc": 58.04,
+            "base_acc": 67.08,
+            "new_acc": 21.87,
+            "hmean": 32.98,
+            "pd": 12.63
+          },
+          "session_4": {
+            "avg_acc": 54.84,
+            "base_acc": 66.52,
+            "new_acc": 19.8,
+            "hmean": 30.52,
+            "pd": 15.83
+          },
+          "session_5": {
+            "avg_acc": 52.04,
+            "base_acc": 65.3,
+            "new_acc": 20.2,
+            "hmean": 30.86,
+            "pd": 18.63
+          },
+          "session_6": {
+            "avg_acc": 49.66,
+            "base_acc": 64.2,
+            "new_acc": 20.57,
+            "hmean": 31.15,
+            "pd": 21.01
+          },
+          "session_7": {
+            "avg_acc": 47.13,
+            "base_acc": 63.78,
+            "new_acc": 18.57,
+            "hmean": 28.77,
+            "pd": 23.54
+          },
+          "session_8": {
+            "avg_acc": 44.99,
+            "base_acc": 62.6,
+            "new_acc": 18.57,
+            "hmean": 28.65,
+            "pd": 25.68
+          }
+        }
+      }
+    },
+    "50": {
+      "0.0": {
+        "session_8": {
+          "avg_acc": 47.77,
+          "base_acc": 65.7,
+          "new_acc": 20.87,
+          "hmean": 31.68,
+          "pd": 22.9,
+          "delta_nacc_vs_alpha0": 0.0,
+          "delta_avg_vs_alpha0": 0.0
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 66.71,
+            "base_acc": 69.75,
+            "new_acc": 30.2,
+            "hmean": 42.15,
+            "pd": 3.96
+          },
+          "session_2": {
+            "avg_acc": 63.06,
+            "base_acc": 68.98,
+            "new_acc": 27.5,
+            "hmean": 39.32,
+            "pd": 7.61
+          },
+          "session_3": {
+            "avg_acc": 59.32,
+            "base_acc": 68.37,
+            "new_acc": 23.13,
+            "hmean": 34.57,
+            "pd": 11.35
+          },
+          "session_4": {
+            "avg_acc": 56.26,
+            "base_acc": 68.03,
+            "new_acc": 20.95,
+            "hmean": 32.04,
+            "pd": 14.41
+          },
+          "session_5": {
+            "avg_acc": 53.69,
+            "base_acc": 67.27,
+            "new_acc": 21.12,
+            "hmean": 32.15,
+            "pd": 16.98
+          },
+          "session_6": {
+            "avg_acc": 51.96,
+            "base_acc": 66.83,
+            "new_acc": 22.2,
+            "hmean": 33.33,
+            "pd": 18.71
+          },
+          "session_7": {
+            "avg_acc": 49.72,
+            "base_acc": 66.68,
+            "new_acc": 20.63,
+            "hmean": 31.51,
+            "pd": 20.95
+          },
+          "session_8": {
+            "avg_acc": 47.77,
+            "base_acc": 65.7,
+            "new_acc": 20.87,
+            "hmean": 31.68,
+            "pd": 22.9
+          }
+        }
+      },
+      "0.1": {
+        "session_8": {
+          "avg_acc": 47.73,
+          "base_acc": 65.62,
+          "new_acc": 20.9,
+          "hmean": 31.7,
+          "pd": 22.94,
+          "delta_nacc_vs_alpha0": 0.03,
+          "delta_avg_vs_alpha0": -0.04
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 66.72,
+            "base_acc": 69.77,
+            "new_acc": 30.2,
+            "hmean": 42.15,
+            "pd": 3.95
+          },
+          "session_2": {
+            "avg_acc": 63.11,
+            "base_acc": 69.03,
+            "new_acc": 27.6,
+            "hmean": 39.43,
+            "pd": 7.56
+          },
+          "session_3": {
+            "avg_acc": 59.43,
+            "base_acc": 68.42,
+            "new_acc": 23.47,
+            "hmean": 34.95,
+            "pd": 11.24
+          },
+          "session_4": {
+            "avg_acc": 56.35,
+            "base_acc": 68.08,
+            "new_acc": 21.15,
+            "hmean": 32.27,
+            "pd": 14.32
+          },
+          "session_5": {
+            "avg_acc": 53.78,
+            "base_acc": 67.28,
+            "new_acc": 21.36,
+            "hmean": 32.43,
+            "pd": 16.89
+          },
+          "session_6": {
+            "avg_acc": 51.94,
+            "base_acc": 66.78,
+            "new_acc": 22.27,
+            "hmean": 33.4,
+            "pd": 18.73
+          },
+          "session_7": {
+            "avg_acc": 49.71,
+            "base_acc": 66.6,
+            "new_acc": 20.74,
+            "hmean": 31.63,
+            "pd": 20.96
+          },
+          "session_8": {
+            "avg_acc": 47.73,
+            "base_acc": 65.62,
+            "new_acc": 20.9,
+            "hmean": 31.7,
+            "pd": 22.94
+          }
+        }
+      },
+      "0.5": {
+        "session_8": {
+          "avg_acc": 46.82,
+          "base_acc": 64.28,
+          "new_acc": 20.62,
+          "hmean": 31.23,
+          "pd": 23.85,
+          "delta_nacc_vs_alpha0": -0.25,
+          "delta_avg_vs_alpha0": -0.95
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 66.55,
+            "base_acc": 69.55,
+            "new_acc": 30.6,
+            "hmean": 42.5,
+            "pd": 4.12
+          },
+          "session_2": {
+            "avg_acc": 62.81,
+            "base_acc": 68.6,
+            "new_acc": 28.1,
+            "hmean": 39.87,
+            "pd": 7.86
+          },
+          "session_3": {
+            "avg_acc": 59.09,
+            "base_acc": 67.82,
+            "new_acc": 24.2,
+            "hmean": 35.67,
+            "pd": 11.58
+          },
+          "session_4": {
+            "avg_acc": 55.84,
+            "base_acc": 67.35,
+            "new_acc": 21.3,
+            "hmean": 32.36,
+            "pd": 14.83
+          },
+          "session_5": {
+            "avg_acc": 53.22,
+            "base_acc": 66.32,
+            "new_acc": 21.8,
+            "hmean": 32.81,
+            "pd": 17.45
+          },
+          "session_6": {
+            "avg_acc": 51.13,
+            "base_acc": 65.6,
+            "new_acc": 22.2,
+            "hmean": 33.17,
+            "pd": 19.54
+          },
+          "session_7": {
+            "avg_acc": 48.79,
+            "base_acc": 65.37,
+            "new_acc": 20.37,
+            "hmean": 31.06,
+            "pd": 21.88
+          },
+          "session_8": {
+            "avg_acc": 46.82,
+            "base_acc": 64.28,
+            "new_acc": 20.62,
+            "hmean": 31.23,
+            "pd": 23.85
+          }
+        }
+      },
+      "0.7": {
+        "session_8": {
+          "avg_acc": 46.0,
+          "base_acc": 63.33,
+          "new_acc": 20.0,
+          "hmean": 30.4,
+          "pd": 24.67,
+          "delta_nacc_vs_alpha0": -0.87,
+          "delta_avg_vs_alpha0": -1.77
+        },
+        "trajectory": {
+          "session_1": {
+            "avg_acc": 66.42,
+            "base_acc": 69.45,
+            "new_acc": 30.0,
+            "hmean": 41.9,
+            "pd": 4.25
+          },
+          "session_2": {
+            "avg_acc": 62.44,
+            "base_acc": 68.38,
+            "new_acc": 26.8,
+            "hmean": 38.51,
+            "pd": 8.23
+          },
+          "session_3": {
+            "avg_acc": 58.75,
+            "base_acc": 67.42,
+            "new_acc": 24.07,
+            "hmean": 35.47,
+            "pd": 11.92
+          },
+          "session_4": {
+            "avg_acc": 55.4,
+            "base_acc": 66.87,
+            "new_acc": 21.0,
+            "hmean": 31.96,
+            "pd": 15.27
+          },
+          "session_5": {
+            "avg_acc": 52.69,
+            "base_acc": 65.68,
+            "new_acc": 21.52,
+            "hmean": 32.42,
+            "pd": 17.98
+          },
+          "session_6": {
+            "avg_acc": 50.46,
+            "base_acc": 64.73,
+            "new_acc": 21.9,
+            "hmean": 32.73,
+            "pd": 20.21
+          },
+          "session_7": {
+            "avg_acc": 48.04,
+            "base_acc": 64.45,
+            "new_acc": 19.91,
+            "hmean": 30.43,
+            "pd": 22.63
+          },
+          "session_8": {
+            "avg_acc": 46.0,
+            "base_acc": 63.33,
+            "new_acc": 20.0,
+            "hmean": 30.4,
+            "pd": 24.67
+          }
+        }
+      }
+    }
+  }
+}
