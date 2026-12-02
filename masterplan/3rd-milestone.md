@@ -150,7 +150,7 @@
     * *Output & Lưu trữ:* File khung `poster/poster_Group05_TEEN.pptx` (1 slide, kích thước A2 Portrait `42.0 cm × 59.4 cm`).
 
 * **Ngày 28/11 (Thứ Bảy) — Viết Adaptive Gate Baseline & Checkpoint Chặng 1:**
-  * [ ] *Hiên:* Viết `src/adaptive_calibration.py` cài đặt *Similarity-Gated Adaptive $\alpha_n$* (Exp 2C), kiểm thử trên cả CIFAR-100 và SVHN OOD, log W&B `tags=["lab2", "adaptive-gate"]`.
+  * [x] *Hiên:* Viết `src/adaptive_calibration.py` cài đặt *Similarity-Gated Adaptive $\alpha_n$* (Exp 2C), kiểm thử trên cả CIFAR-100 và SVHN OOD, log W&B `tags=["lab2", "adaptive-gate"]`.
     * *Input:* `src/calibration.py`, `src/stress_test_ood.py`, `base_model.pth`.
     * *Output & Lưu trữ:* `src/adaptive_calibration.py` (commit Git) + cấu hình xuất số liệu ra `poster/results/exp2_adaptive_gate.json`.
   * [ ] *Chung (Họp Checkpoint 1 — 30 phút):* Chạy smoke-test cả 3 script trên Colab GPU để đảm bảo không lỗi đường dẫn/dataset/JSON trước khi chạy chính thức.
@@ -166,7 +166,7 @@
     * *Input:* `base_model.pth` (`7p556r1c`), các script đã smoke-test.
     * *Output & Lưu trữ:* Run W&B công khai (`tags=["lab2", ...]`) + 4 file JSON (`exp1_ood_svhn.json`, `exp1_semantic_split.json`, `exp2_tradeoff_anatomy.json`, `exp2_kshot_sweep.json`) trong `poster/results/` (kèm Run ID & URL).
     * *Bàn giao:* Push 4 file `.json` lên Git để Hiên lấy số liệu trực tiếp.
-  * [ ] *Hiên:* Chạy chính thức `src/adaptive_calibration.py` (Exp 2C) với `seed=2026` trên cả CIFAR-100 và SVHN OOD.
+  * [x] *Hiên:* Chạy chính thức `src/adaptive_calibration.py` (Exp 2C) với `seed=2026` trên cả CIFAR-100 và SVHN OOD.
     * *Input:* `base_model.pth`, `src/adaptive_calibration.py`.
     * *Output & Lưu trữ:* Run W&B công khai (`tags=["lab2", "adaptive-gate"]`) + `poster/results/exp2_adaptive_gate.json`.
 
