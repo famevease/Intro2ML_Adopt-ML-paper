@@ -1,0 +1,193 @@
+{
+  "metadata": {
+    "wandb_run_id": "60ni2lq8",
+    "wandb_run_url": "https://wandb.ai/tghien/Intro2ML-Group05/runs/60ni2lq8",
+    "seed": 2026,
+    "tau": 16.0,
+    "alphas": [
+      0.0,
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.9
+    ],
+    "ood_seeds": [
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "FashionMNIST": {
+    "0.0": {
+      "avg_acc_mean": 44.52,
+      "avg_acc_std": 2.2599,
+      "base_acc_mean": 70.33,
+      "base_acc_std": 0.0787,
+      "new_acc_mean": 29.0333,
+      "new_acc_std": 3.5958,
+      "hmean_mean": 40.9733,
+      "hmean_std": 3.545,
+      "delta_nacc_vs_alpha0": 0.0,
+      "delta_bacc_vs_alpha0": 0.0,
+      "delta_avg_vs_alpha0": 0.0,
+      "mean_s_max": 0.6987
+    },
+    "0.1": {
+      "avg_acc_mean": 44.4533,
+      "avg_acc_std": 2.2583,
+      "base_acc_mean": 70.29,
+      "base_acc_std": 0.0698,
+      "new_acc_mean": 28.9533,
+      "new_acc_std": 3.6014,
+      "hmean_mean": 40.8833,
+      "hmean_std": 3.5556,
+      "delta_nacc_vs_alpha0": -0.08,
+      "delta_bacc_vs_alpha0": -0.04,
+      "delta_avg_vs_alpha0": -0.0667,
+      "mean_s_max": 0.6987
+    },
+    "0.3": {
+      "avg_acc_mean": 43.93,
+      "avg_acc_std": 2.2744,
+      "base_acc_mean": 70.0633,
+      "base_acc_std": 0.0471,
+      "new_acc_mean": 28.25,
+      "new_acc_std": 3.6471,
+      "hmean_mean": 40.13,
+      "hmean_std": 3.673,
+      "delta_nacc_vs_alpha0": -0.7833,
+      "delta_bacc_vs_alpha0": -0.2667,
+      "delta_avg_vs_alpha0": -0.59,
+      "mean_s_max": 0.6987
+    },
+    "0.5": {
+      "avg_acc_mean": 42.6333,
+      "avg_acc_std": 2.3859,
+      "base_acc_mean": 69.75,
+      "base_acc_std": 0.1152,
+      "new_acc_mean": 26.3667,
+      "new_acc_std": 3.7773,
+      "hmean_mean": 38.1133,
+      "hmean_std": 4.0067,
+      "delta_nacc_vs_alpha0": -2.6666,
+      "delta_bacc_vs_alpha0": -0.58,
+      "delta_avg_vs_alpha0": -1.8867,
+      "mean_s_max": 0.6987
+    },
+    "0.7": {
+      "avg_acc_mean": 40.3167,
+      "avg_acc_std": 2.1992,
+      "base_acc_mean": 69.3167,
+      "base_acc_std": 0.1271,
+      "new_acc_mean": 22.9133,
+      "new_acc_std": 3.4727,
+      "hmean_mean": 34.2933,
+      "hmean_std": 3.9861,
+      "delta_nacc_vs_alpha0": -6.12,
+      "delta_bacc_vs_alpha0": -1.0133,
+      "delta_avg_vs_alpha0": -4.2033,
+      "mean_s_max": 0.6987
+    },
+    "0.9": {
+      "avg_acc_mean": 36.6233,
+      "avg_acc_std": 1.5309,
+      "base_acc_mean": 68.7933,
+      "base_acc_std": 0.2389,
+      "new_acc_mean": 17.32,
+      "new_acc_std": 2.4087,
+      "hmean_mean": 27.5867,
+      "hmean_std": 3.131,
+      "delta_nacc_vs_alpha0": -11.7133,
+      "delta_bacc_vs_alpha0": -1.5367,
+      "delta_avg_vs_alpha0": -7.8967,
+      "mean_s_max": 0.6987
+    }
+  },
+  "MNIST": {
+    "0.0": {
+      "avg_acc_mean": 52.3967,
+      "avg_acc_std": 1.8241,
+      "base_acc_mean": 70.4333,
+      "base_acc_std": 0.0531,
+      "new_acc_mean": 41.5733,
+      "new_acc_std": 2.8898,
+      "hmean_mean": 52.2267,
+      "hmean_std": 2.3258,
+      "delta_nacc_vs_alpha0": 0.0,
+      "delta_bacc_vs_alpha0": 0.0,
+      "delta_avg_vs_alpha0": 0.0,
+      "mean_s_max": 0.7211
+    },
+    "0.1": {
+      "avg_acc_mean": 52.3867,
+      "avg_acc_std": 1.8049,
+      "base_acc_mean": 70.3433,
+      "base_acc_std": 0.066,
+      "new_acc_mean": 41.61,
+      "new_acc_std": 2.8655,
+      "hmean_mean": 52.23,
+      "hmean_std": 2.3064,
+      "delta_nacc_vs_alpha0": 0.0367,
+      "delta_bacc_vs_alpha0": -0.09,
+      "delta_avg_vs_alpha0": -0.01,
+      "mean_s_max": 0.7211
+    },
+    "0.3": {
+      "avg_acc_mean": 52.1,
+      "avg_acc_std": 1.7694,
+      "base_acc_mean": 70.1833,
+      "base_acc_std": 0.104,
+      "new_acc_mean": 41.2533,
+      "new_acc_std": 2.8089,
+      "hmean_mean": 51.9033,
+      "hmean_std": 2.277,
+      "delta_nacc_vs_alpha0": -0.32,
+      "delta_bacc_vs_alpha0": -0.25,
+      "delta_avg_vs_alpha0": -0.2967,
+      "mean_s_max": 0.7211
+    },
+    "0.5": {
+      "avg_acc_mean": 50.87,
+      "avg_acc_std": 1.3649,
+      "base_acc_mean": 70.0,
+      "base_acc_std": 0.1275,
+      "new_acc_mean": 39.3933,
+      "new_acc_std": 2.1451,
+      "hmean_mean": 50.3833,
+      "hmean_std": 1.7984,
+      "delta_nacc_vs_alpha0": -2.18,
+      "delta_bacc_vs_alpha0": -0.4333,
+      "delta_avg_vs_alpha0": -1.5267,
+      "mean_s_max": 0.7211
+    },
+    "0.7": {
+      "avg_acc_mean": 47.8033,
+      "avg_acc_std": 0.5978,
+      "base_acc_mean": 69.72,
+      "base_acc_std": 0.149,
+      "new_acc_mean": 34.6533,
+      "new_acc_std": 0.8708,
+      "hmean_mean": 46.29,
+      "hmean_std": 0.809,
+      "delta_nacc_vs_alpha0": -6.92,
+      "delta_bacc_vs_alpha0": -0.7133,
+      "delta_avg_vs_alpha0": -4.5934,
+      "mean_s_max": 0.7211
+    },
+    "0.9": {
+      "avg_acc_mean": 42.76,
+      "avg_acc_std": 0.9451,
+      "base_acc_mean": 69.4867,
+      "base_acc_std": 0.2253,
+      "new_acc_mean": 26.7167,
+      "new_acc_std": 1.6133,
+      "hmean_mean": 38.5667,
+      "hmean_std": 1.64,
+      "delta_nacc_vs_alpha0": -14.8566,
+      "delta_bacc_vs_alpha0": -0.9466,
+      "delta_avg_vs_alpha0": -9.6367,
+      "mean_s_max": 0.7211
+    }
+  }
+}
