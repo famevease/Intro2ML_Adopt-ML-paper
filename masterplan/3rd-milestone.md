@@ -141,7 +141,7 @@
     * *Output & Lưu trữ:* `poster/notes.md` (hoàn chỉnh phần M3 + IEEE footnotes, gắn nhãn rõ các `[TEMPLATE: ...]`).
 
 * **Ngày 27/11 (Thứ Sáu) — Viết Script Thực nghiệm 2 (Trade-off & $K$-shot):**
-  * [ ] *Long:* Viết `src/analyze_tradeoff_shots.py` tính đầy đủ `FNR`, `FPR`, `TBR`, `TNR`, `UC`, `W→R`, `R→W` theo $\alpha$, và quét $K \in \{1, 3, 5, 10, 20, 50\}$, log W&B `tags=["lab2", "tradeoff-kshot"]`.
+  * [x] *Long:* Viết `src/analyze_tradeoff_shots.py` tính đầy đủ `FNR`, `FPR`, `TBR`, `TNR`, `UC`, `W→R`, `R→W` theo $\alpha$, và quét $K \in \{1, 3, 5, 10, 20, 50\}$, log W&B `tags=["lab2", "tradeoff-kshot"]`.
     * *Input:* `src/models.py`, `src/dataset.py`, `src/calibration.py`, `base_model.pth`.
     * *Output & Lưu trữ:* `src/analyze_tradeoff_shots.py` (commit Git) + cấu hình xuất số liệu ra `poster/results/exp2_tradeoff_anatomy.json` và `poster/results/exp2_kshot_sweep.json`.
     * *Bàn giao:* Script chạy được từ CLI với `--seed 2026`.
