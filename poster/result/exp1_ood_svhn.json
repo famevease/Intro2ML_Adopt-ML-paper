@@ -1,0 +1,227 @@
+{
+  "metadata": {
+    "wandb_run_id": "jr6ytj49",
+    "wandb_run_url": "https://wandb.ai/tghien/Intro2ML-Group05/runs/jr6ytj49",
+    "seed": 2026,
+    "tau": 16.0,
+    "alphas": [
+      0.0,
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.9
+    ],
+    "ood_seeds": [
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "results": {
+    "0.0": {
+      "avg_acc_mean": 23.7667,
+      "avg_acc_std": 1.2673,
+      "base_acc_mean": 70.45,
+      "base_acc_std": 0.0408,
+      "new_acc_mean": 13.0067,
+      "new_acc_std": 1.5604,
+      "hmean_mean": 21.92,
+      "hmean_std": 2.1982,
+      "mean_s_max": 0.762,
+      "per_seed": {
+        "2026": {
+          "avg_acc": 22.72,
+          "base_acc": 70.5,
+          "new_acc": 11.7,
+          "hmean": 20.08,
+          "pd": 0.0
+        },
+        "2027": {
+          "avg_acc": 23.03,
+          "base_acc": 70.4,
+          "new_acc": 12.12,
+          "hmean": 20.67,
+          "pd": 0.0
+        },
+        "2028": {
+          "avg_acc": 25.55,
+          "base_acc": 70.45,
+          "new_acc": 15.2,
+          "hmean": 25.01,
+          "pd": 0.0
+        }
+      }
+    },
+    "0.1": {
+      "avg_acc_mean": 24.0467,
+      "avg_acc_std": 1.2028,
+      "base_acc_mean": 70.4133,
+      "base_acc_std": 0.0471,
+      "new_acc_mean": 13.36,
+      "new_acc_std": 1.4856,
+      "hmean_mean": 22.4167,
+      "hmean_std": 2.0784,
+      "mean_s_max": 0.762,
+      "per_seed": {
+        "2026": {
+          "avg_acc": 23.06,
+          "base_acc": 70.48,
+          "new_acc": 12.13,
+          "hmean": 20.69,
+          "pd": 0.0
+        },
+        "2027": {
+          "avg_acc": 23.34,
+          "base_acc": 70.38,
+          "new_acc": 12.5,
+          "hmean": 21.22,
+          "pd": 0.0
+        },
+        "2028": {
+          "avg_acc": 25.74,
+          "base_acc": 70.38,
+          "new_acc": 15.45,
+          "hmean": 25.34,
+          "pd": 0.0
+        }
+      }
+    },
+    "0.3": {
+      "avg_acc_mean": 24.68,
+      "avg_acc_std": 1.1105,
+      "base_acc_mean": 70.3,
+      "base_acc_std": 0.0726,
+      "new_acc_mean": 14.1633,
+      "new_acc_std": 1.3837,
+      "hmean_mean": 23.5467,
+      "hmean_std": 1.8906,
+      "mean_s_max": 0.762,
+      "per_seed": {
+        "2026": {
+          "avg_acc": 23.93,
+          "base_acc": 70.4,
+          "new_acc": 13.21,
+          "hmean": 22.25,
+          "pd": 0.0
+        },
+        "2027": {
+          "avg_acc": 23.86,
+          "base_acc": 70.27,
+          "new_acc": 13.16,
+          "hmean": 22.17,
+          "pd": 0.0
+        },
+        "2028": {
+          "avg_acc": 26.25,
+          "base_acc": 70.23,
+          "new_acc": 16.12,
+          "hmean": 26.22,
+          "pd": 0.0
+        }
+      }
+    },
+    "0.5": {
+      "avg_acc_mean": 24.89,
+      "avg_acc_std": 1.1453,
+      "base_acc_mean": 70.01,
+      "base_acc_std": 0.0424,
+      "new_acc_mean": 14.4933,
+      "new_acc_std": 1.4075,
+      "hmean_mean": 23.9833,
+      "hmean_std": 1.93,
+      "mean_s_max": 0.762,
+      "per_seed": {
+        "2026": {
+          "avg_acc": 24.79,
+          "base_acc": 70.07,
+          "new_acc": 14.36,
+          "hmean": 23.83,
+          "pd": 0.0
+        },
+        "2027": {
+          "avg_acc": 23.54,
+          "base_acc": 69.98,
+          "new_acc": 12.84,
+          "hmean": 21.7,
+          "pd": 0.0
+        },
+        "2028": {
+          "avg_acc": 26.34,
+          "base_acc": 69.98,
+          "new_acc": 16.28,
+          "hmean": 26.42,
+          "pd": 0.0
+        }
+      }
+    },
+    "0.7": {
+      "avg_acc_mean": 25.0033,
+      "avg_acc_std": 1.3509,
+      "base_acc_mean": 69.6433,
+      "base_acc_std": 0.0665,
+      "new_acc_mean": 14.7133,
+      "new_acc_std": 1.6489,
+      "hmean_mean": 24.25,
+      "hmean_std": 2.2798,
+      "mean_s_max": 0.762,
+      "per_seed": {
+        "2026": {
+          "avg_acc": 25.57,
+          "base_acc": 69.7,
+          "new_acc": 15.4,
+          "hmean": 25.23,
+          "pd": 0.0
+        },
+        "2027": {
+          "avg_acc": 23.14,
+          "base_acc": 69.55,
+          "new_acc": 12.44,
+          "hmean": 21.1,
+          "pd": 0.0
+        },
+        "2028": {
+          "avg_acc": 26.3,
+          "base_acc": 69.68,
+          "new_acc": 16.3,
+          "hmean": 26.42,
+          "pd": 0.0
+        }
+      }
+    },
+    "0.9": {
+      "avg_acc_mean": 24.5267,
+      "avg_acc_std": 1.3064,
+      "base_acc_mean": 69.1833,
+      "base_acc_std": 0.034,
+      "new_acc_mean": 14.2367,
+      "new_acc_std": 1.6087,
+      "hmean_mean": 23.5667,
+      "hmean_std": 2.2425,
+      "mean_s_max": 0.762,
+      "per_seed": {
+        "2026": {
+          "avg_acc": 25.2,
+          "base_acc": 69.23,
+          "new_acc": 15.05,
+          "hmean": 24.73,
+          "pd": 0.0
+        },
+        "2027": {
+          "avg_acc": 22.7,
+          "base_acc": 69.17,
+          "new_acc": 11.99,
+          "hmean": 20.43,
+          "pd": 0.0
+        },
+        "2028": {
+          "avg_acc": 25.68,
+          "base_acc": 69.15,
+          "new_acc": 15.67,
+          "hmean": 25.54,
+          "pd": 0.0
+        }
+      }
+    }
+  }
+}

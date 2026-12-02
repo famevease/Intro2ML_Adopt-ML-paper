@@ -1,0 +1,1944 @@
+{
+  "metadata": {
+    "wandb_run_id": "jr6ytj49",
+    "wandb_run_url": "https://wandb.ai/tghien/Intro2ML-Group05/runs/jr6ytj49",
+    "seed": 2026,
+    "tau": 16.0,
+    "alphas": [
+      0.0,
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.9
+    ]
+  },
+  "results": {
+    "0.0": {
+      "overall": {
+        "avg_acc": 45.03,
+        "base_acc": 67.45,
+        "new_acc": 11.4,
+        "hmean": 19.5,
+        "pd": 0.0
+      },
+      "quartiles": {
+        "Q1_lowest_sim": {
+          "class_ids": [
+            99,
+            69,
+            86,
+            78,
+            85,
+            90,
+            91,
+            87,
+            84,
+            75
+          ],
+          "mean_s_max": 0.6759,
+          "nacc": 10.5,
+          "delta_nacc_vs_alpha0": 0.0
+        },
+        "Q2_low_mid_sim": {
+          "class_ids": [
+            94,
+            73,
+            88,
+            93,
+            89,
+            65,
+            80,
+            67,
+            82,
+            77
+          ],
+          "mean_s_max": 0.7585,
+          "nacc": 10.5,
+          "delta_nacc_vs_alpha0": 0.0
+        },
+        "Q3_high_mid_sim": {
+          "class_ids": [
+            71,
+            83,
+            66,
+            76,
+            60,
+            79,
+            64,
+            74,
+            97,
+            72
+          ],
+          "mean_s_max": 0.8097,
+          "nacc": 8.0,
+          "delta_nacc_vs_alpha0": 0.0
+        },
+        "Q4_highest_sim": {
+          "class_ids": [
+            70,
+            63,
+            81,
+            92,
+            68,
+            62,
+            61,
+            95,
+            96,
+            98
+          ],
+          "mean_s_max": 0.8839,
+          "nacc": 16.6,
+          "delta_nacc_vs_alpha0": 0.0
+        }
+      },
+      "per_novel_class": [
+        {
+          "class_id": 60,
+          "s_max": 0.8071,
+          "weight_entropy": 0.8937,
+          "acc": 15.0
+        },
+        {
+          "class_id": 61,
+          "s_max": 0.8918,
+          "weight_entropy": 0.1921,
+          "acc": 32.0
+        },
+        {
+          "class_id": 62,
+          "s_max": 0.8751,
+          "weight_entropy": 0.3166,
+          "acc": 15.0
+        },
+        {
+          "class_id": 63,
+          "s_max": 0.8442,
+          "weight_entropy": 1.2208,
+          "acc": 9.0
+        },
+        {
+          "class_id": 64,
+          "s_max": 0.8185,
+          "weight_entropy": 1.7661,
+          "acc": 4.0
+        },
+        {
+          "class_id": 65,
+          "s_max": 0.7559,
+          "weight_entropy": 2.3178,
+          "acc": 2.0
+        },
+        {
+          "class_id": 66,
+          "s_max": 0.7968,
+          "weight_entropy": 2.0948,
+          "acc": 10.0
+        },
+        {
+          "class_id": 67,
+          "s_max": 0.7844,
+          "weight_entropy": 1.0824,
+          "acc": 6.0
+        },
+        {
+          "class_id": 68,
+          "s_max": 0.8721,
+          "weight_entropy": 0.0952,
+          "acc": 14.0
+        },
+        {
+          "class_id": 69,
+          "s_max": 0.6336,
+          "weight_entropy": 2.5337,
+          "acc": 22.0
+        },
+        {
+          "class_id": 70,
+          "s_max": 0.8407,
+          "weight_entropy": 0.7677,
+          "acc": 15.0
+        },
+        {
+          "class_id": 71,
+          "s_max": 0.7933,
+          "weight_entropy": 1.0582,
+          "acc": 14.0
+        },
+        {
+          "class_id": 72,
+          "s_max": 0.8329,
+          "weight_entropy": 1.3407,
+          "acc": 1.0
+        },
+        {
+          "class_id": 73,
+          "s_max": 0.7376,
+          "weight_entropy": 2.1452,
+          "acc": 4.0
+        },
+        {
+          "class_id": 74,
+          "s_max": 0.8191,
+          "weight_entropy": 1.4127,
+          "acc": 6.0
+        },
+        {
+          "class_id": 75,
+          "s_max": 0.733,
+          "weight_entropy": 2.2014,
+          "acc": 13.0
+        },
+        {
+          "class_id": 76,
+          "s_max": 0.799,
+          "weight_entropy": 0.5537,
+          "acc": 8.0
+        },
+        {
+          "class_id": 77,
+          "s_max": 0.7858,
+          "weight_entropy": 1.7251,
+          "acc": 10.0
+        },
+        {
+          "class_id": 78,
+          "s_max": 0.6593,
+          "weight_entropy": 2.7904,
+          "acc": 2.0
+        },
+        {
+          "class_id": 79,
+          "s_max": 0.8155,
+          "weight_entropy": 1.1754,
+          "acc": 13.0
+        },
+        {
+          "class_id": 80,
+          "s_max": 0.7643,
+          "weight_entropy": 2.1479,
+          "acc": 6.0
+        },
+        {
+          "class_id": 81,
+          "s_max": 0.8497,
+          "weight_entropy": 0.3968,
+          "acc": 19.0
+        },
+        {
+          "class_id": 82,
+          "s_max": 0.7856,
+          "weight_entropy": 1.2709,
+          "acc": 28.0
+        },
+        {
+          "class_id": 83,
+          "s_max": 0.7933,
+          "weight_entropy": 1.3048,
+          "acc": 7.0
+        },
+        {
+          "class_id": 84,
+          "s_max": 0.7284,
+          "weight_entropy": 2.3556,
+          "acc": 2.0
+        },
+        {
+          "class_id": 85,
+          "s_max": 0.6718,
+          "weight_entropy": 2.6346,
+          "acc": 8.0
+        },
+        {
+          "class_id": 86,
+          "s_max": 0.64,
+          "weight_entropy": 2.8729,
+          "acc": 7.0
+        },
+        {
+          "class_id": 87,
+          "s_max": 0.7127,
+          "weight_entropy": 1.831,
+          "acc": 27.0
+        },
+        {
+          "class_id": 88,
+          "s_max": 0.7406,
+          "weight_entropy": 2.1548,
+          "acc": 15.0
+        },
+        {
+          "class_id": 89,
+          "s_max": 0.7546,
+          "weight_entropy": 1.5782,
+          "acc": 16.0
+        },
+        {
+          "class_id": 90,
+          "s_max": 0.6859,
+          "weight_entropy": 2.459,
+          "acc": 6.0
+        },
+        {
+          "class_id": 91,
+          "s_max": 0.6952,
+          "weight_entropy": 2.3639,
+          "acc": 16.0
+        },
+        {
+          "class_id": 92,
+          "s_max": 0.8557,
+          "weight_entropy": 0.632,
+          "acc": 11.0
+        },
+        {
+          "class_id": 93,
+          "s_max": 0.7424,
+          "weight_entropy": 2.3347,
+          "acc": 7.0
+        },
+        {
+          "class_id": 94,
+          "s_max": 0.7338,
+          "weight_entropy": 1.6197,
+          "acc": 11.0
+        },
+        {
+          "class_id": 95,
+          "s_max": 0.916,
+          "weight_entropy": 0.5913,
+          "acc": 17.0
+        },
+        {
+          "class_id": 96,
+          "s_max": 0.9309,
+          "weight_entropy": 1.0269,
+          "acc": 17.0
+        },
+        {
+          "class_id": 97,
+          "s_max": 0.8214,
+          "weight_entropy": 1.3937,
+          "acc": 2.0
+        },
+        {
+          "class_id": 98,
+          "s_max": 0.9624,
+          "weight_entropy": 0.8638,
+          "acc": 17.0
+        },
+        {
+          "class_id": 99,
+          "s_max": 0.5995,
+          "weight_entropy": 3.3654,
+          "acc": 2.0
+        }
+      ]
+    },
+    "0.1": {
+      "overall": {
+        "avg_acc": 45.07,
+        "base_acc": 67.15,
+        "new_acc": 11.95,
+        "hmean": 20.29,
+        "pd": 0.0
+      },
+      "quartiles": {
+        "Q1_lowest_sim": {
+          "class_ids": [
+            99,
+            69,
+            86,
+            78,
+            85,
+            90,
+            91,
+            87,
+            84,
+            75
+          ],
+          "mean_s_max": 0.6759,
+          "nacc": 10.8,
+          "delta_nacc_vs_alpha0": 0.3
+        },
+        "Q2_low_mid_sim": {
+          "class_ids": [
+            94,
+            73,
+            88,
+            93,
+            89,
+            65,
+            80,
+            67,
+            82,
+            77
+          ],
+          "mean_s_max": 0.7585,
+          "nacc": 10.6,
+          "delta_nacc_vs_alpha0": 0.1
+        },
+        "Q3_high_mid_sim": {
+          "class_ids": [
+            71,
+            83,
+            66,
+            76,
+            60,
+            79,
+            64,
+            74,
+            97,
+            72
+          ],
+          "mean_s_max": 0.8097,
+          "nacc": 8.5,
+          "delta_nacc_vs_alpha0": 0.5
+        },
+        "Q4_highest_sim": {
+          "class_ids": [
+            70,
+            63,
+            81,
+            92,
+            68,
+            62,
+            61,
+            95,
+            96,
+            98
+          ],
+          "mean_s_max": 0.8839,
+          "nacc": 17.9,
+          "delta_nacc_vs_alpha0": 1.3
+        }
+      },
+      "per_novel_class": [
+        {
+          "class_id": 60,
+          "s_max": 0.8071,
+          "weight_entropy": 0.8937,
+          "acc": 20.0
+        },
+        {
+          "class_id": 61,
+          "s_max": 0.8918,
+          "weight_entropy": 0.1921,
+          "acc": 34.0
+        },
+        {
+          "class_id": 62,
+          "s_max": 0.8751,
+          "weight_entropy": 0.3166,
+          "acc": 15.0
+        },
+        {
+          "class_id": 63,
+          "s_max": 0.8442,
+          "weight_entropy": 1.2208,
+          "acc": 8.0
+        },
+        {
+          "class_id": 64,
+          "s_max": 0.8185,
+          "weight_entropy": 1.7661,
+          "acc": 4.0
+        },
+        {
+          "class_id": 65,
+          "s_max": 0.7559,
+          "weight_entropy": 2.3178,
+          "acc": 2.0
+        },
+        {
+          "class_id": 66,
+          "s_max": 0.7968,
+          "weight_entropy": 2.0948,
+          "acc": 9.0
+        },
+        {
+          "class_id": 67,
+          "s_max": 0.7844,
+          "weight_entropy": 1.0824,
+          "acc": 7.0
+        },
+        {
+          "class_id": 68,
+          "s_max": 0.8721,
+          "weight_entropy": 0.0952,
+          "acc": 18.0
+        },
+        {
+          "class_id": 69,
+          "s_max": 0.6336,
+          "weight_entropy": 2.5337,
+          "acc": 22.0
+        },
+        {
+          "class_id": 70,
+          "s_max": 0.8407,
+          "weight_entropy": 0.7677,
+          "acc": 14.0
+        },
+        {
+          "class_id": 71,
+          "s_max": 0.7933,
+          "weight_entropy": 1.0582,
+          "acc": 14.0
+        },
+        {
+          "class_id": 72,
+          "s_max": 0.8329,
+          "weight_entropy": 1.3407,
+          "acc": 1.0
+        },
+        {
+          "class_id": 73,
+          "s_max": 0.7376,
+          "weight_entropy": 2.1452,
+          "acc": 4.0
+        },
+        {
+          "class_id": 74,
+          "s_max": 0.8191,
+          "weight_entropy": 1.4127,
+          "acc": 6.0
+        },
+        {
+          "class_id": 75,
+          "s_max": 0.733,
+          "weight_entropy": 2.2014,
+          "acc": 12.0
+        },
+        {
+          "class_id": 76,
+          "s_max": 0.799,
+          "weight_entropy": 0.5537,
+          "acc": 9.0
+        },
+        {
+          "class_id": 77,
+          "s_max": 0.7858,
+          "weight_entropy": 1.7251,
+          "acc": 8.0
+        },
+        {
+          "class_id": 78,
+          "s_max": 0.6593,
+          "weight_entropy": 2.7904,
+          "acc": 2.0
+        },
+        {
+          "class_id": 79,
+          "s_max": 0.8155,
+          "weight_entropy": 1.1754,
+          "acc": 11.0
+        },
+        {
+          "class_id": 80,
+          "s_max": 0.7643,
+          "weight_entropy": 2.1479,
+          "acc": 6.0
+        },
+        {
+          "class_id": 81,
+          "s_max": 0.8497,
+          "weight_entropy": 0.3968,
+          "acc": 25.0
+        },
+        {
+          "class_id": 82,
+          "s_max": 0.7856,
+          "weight_entropy": 1.2709,
+          "acc": 28.0
+        },
+        {
+          "class_id": 83,
+          "s_max": 0.7933,
+          "weight_entropy": 1.3048,
+          "acc": 7.0
+        },
+        {
+          "class_id": 84,
+          "s_max": 0.7284,
+          "weight_entropy": 2.3556,
+          "acc": 2.0
+        },
+        {
+          "class_id": 85,
+          "s_max": 0.6718,
+          "weight_entropy": 2.6346,
+          "acc": 8.0
+        },
+        {
+          "class_id": 86,
+          "s_max": 0.64,
+          "weight_entropy": 2.8729,
+          "acc": 7.0
+        },
+        {
+          "class_id": 87,
+          "s_max": 0.7127,
+          "weight_entropy": 1.831,
+          "acc": 28.0
+        },
+        {
+          "class_id": 88,
+          "s_max": 0.7406,
+          "weight_entropy": 2.1548,
+          "acc": 15.0
+        },
+        {
+          "class_id": 89,
+          "s_max": 0.7546,
+          "weight_entropy": 1.5782,
+          "acc": 18.0
+        },
+        {
+          "class_id": 90,
+          "s_max": 0.6859,
+          "weight_entropy": 2.459,
+          "acc": 8.0
+        },
+        {
+          "class_id": 91,
+          "s_max": 0.6952,
+          "weight_entropy": 2.3639,
+          "acc": 17.0
+        },
+        {
+          "class_id": 92,
+          "s_max": 0.8557,
+          "weight_entropy": 0.632,
+          "acc": 13.0
+        },
+        {
+          "class_id": 93,
+          "s_max": 0.7424,
+          "weight_entropy": 2.3347,
+          "acc": 6.0
+        },
+        {
+          "class_id": 94,
+          "s_max": 0.7338,
+          "weight_entropy": 1.6197,
+          "acc": 12.0
+        },
+        {
+          "class_id": 95,
+          "s_max": 0.916,
+          "weight_entropy": 0.5913,
+          "acc": 17.0
+        },
+        {
+          "class_id": 96,
+          "s_max": 0.9309,
+          "weight_entropy": 1.0269,
+          "acc": 17.0
+        },
+        {
+          "class_id": 97,
+          "s_max": 0.8214,
+          "weight_entropy": 1.3937,
+          "acc": 4.0
+        },
+        {
+          "class_id": 98,
+          "s_max": 0.9624,
+          "weight_entropy": 0.8638,
+          "acc": 18.0
+        },
+        {
+          "class_id": 99,
+          "s_max": 0.5995,
+          "weight_entropy": 3.3654,
+          "acc": 2.0
+        }
+      ]
+    },
+    "0.3": {
+      "overall": {
+        "avg_acc": 45.04,
+        "base_acc": 66.13,
+        "new_acc": 13.4,
+        "hmean": 22.28,
+        "pd": 0.0
+      },
+      "quartiles": {
+        "Q1_lowest_sim": {
+          "class_ids": [
+            99,
+            69,
+            86,
+            78,
+            85,
+            90,
+            91,
+            87,
+            84,
+            75
+          ],
+          "mean_s_max": 0.6759,
+          "nacc": 12.4,
+          "delta_nacc_vs_alpha0": 1.9
+        },
+        "Q2_low_mid_sim": {
+          "class_ids": [
+            94,
+            73,
+            88,
+            93,
+            89,
+            65,
+            80,
+            67,
+            82,
+            77
+          ],
+          "mean_s_max": 0.7585,
+          "nacc": 10.9,
+          "delta_nacc_vs_alpha0": 0.4
+        },
+        "Q3_high_mid_sim": {
+          "class_ids": [
+            71,
+            83,
+            66,
+            76,
+            60,
+            79,
+            64,
+            74,
+            97,
+            72
+          ],
+          "mean_s_max": 0.8097,
+          "nacc": 10.0,
+          "delta_nacc_vs_alpha0": 2.0
+        },
+        "Q4_highest_sim": {
+          "class_ids": [
+            70,
+            63,
+            81,
+            92,
+            68,
+            62,
+            61,
+            95,
+            96,
+            98
+          ],
+          "mean_s_max": 0.8839,
+          "nacc": 20.3,
+          "delta_nacc_vs_alpha0": 3.7
+        }
+      },
+      "per_novel_class": [
+        {
+          "class_id": 60,
+          "s_max": 0.8071,
+          "weight_entropy": 0.8937,
+          "acc": 20.0
+        },
+        {
+          "class_id": 61,
+          "s_max": 0.8918,
+          "weight_entropy": 0.1921,
+          "acc": 38.0
+        },
+        {
+          "class_id": 62,
+          "s_max": 0.8751,
+          "weight_entropy": 0.3166,
+          "acc": 13.0
+        },
+        {
+          "class_id": 63,
+          "s_max": 0.8442,
+          "weight_entropy": 1.2208,
+          "acc": 11.0
+        },
+        {
+          "class_id": 64,
+          "s_max": 0.8185,
+          "weight_entropy": 1.7661,
+          "acc": 6.0
+        },
+        {
+          "class_id": 65,
+          "s_max": 0.7559,
+          "weight_entropy": 2.3178,
+          "acc": 2.0
+        },
+        {
+          "class_id": 66,
+          "s_max": 0.7968,
+          "weight_entropy": 2.0948,
+          "acc": 10.0
+        },
+        {
+          "class_id": 67,
+          "s_max": 0.7844,
+          "weight_entropy": 1.0824,
+          "acc": 7.0
+        },
+        {
+          "class_id": 68,
+          "s_max": 0.8721,
+          "weight_entropy": 0.0952,
+          "acc": 22.0
+        },
+        {
+          "class_id": 69,
+          "s_max": 0.6336,
+          "weight_entropy": 2.5337,
+          "acc": 23.0
+        },
+        {
+          "class_id": 70,
+          "s_max": 0.8407,
+          "weight_entropy": 0.7677,
+          "acc": 12.0
+        },
+        {
+          "class_id": 71,
+          "s_max": 0.7933,
+          "weight_entropy": 1.0582,
+          "acc": 17.0
+        },
+        {
+          "class_id": 72,
+          "s_max": 0.8329,
+          "weight_entropy": 1.3407,
+          "acc": 1.0
+        },
+        {
+          "class_id": 73,
+          "s_max": 0.7376,
+          "weight_entropy": 2.1452,
+          "acc": 4.0
+        },
+        {
+          "class_id": 74,
+          "s_max": 0.8191,
+          "weight_entropy": 1.4127,
+          "acc": 7.0
+        },
+        {
+          "class_id": 75,
+          "s_max": 0.733,
+          "weight_entropy": 2.2014,
+          "acc": 15.0
+        },
+        {
+          "class_id": 76,
+          "s_max": 0.799,
+          "weight_entropy": 0.5537,
+          "acc": 11.0
+        },
+        {
+          "class_id": 77,
+          "s_max": 0.7858,
+          "weight_entropy": 1.7251,
+          "acc": 7.0
+        },
+        {
+          "class_id": 78,
+          "s_max": 0.6593,
+          "weight_entropy": 2.7904,
+          "acc": 3.0
+        },
+        {
+          "class_id": 79,
+          "s_max": 0.8155,
+          "weight_entropy": 1.1754,
+          "acc": 12.0
+        },
+        {
+          "class_id": 80,
+          "s_max": 0.7643,
+          "weight_entropy": 2.1479,
+          "acc": 5.0
+        },
+        {
+          "class_id": 81,
+          "s_max": 0.8497,
+          "weight_entropy": 0.3968,
+          "acc": 31.0
+        },
+        {
+          "class_id": 82,
+          "s_max": 0.7856,
+          "weight_entropy": 1.2709,
+          "acc": 32.0
+        },
+        {
+          "class_id": 83,
+          "s_max": 0.7933,
+          "weight_entropy": 1.3048,
+          "acc": 7.0
+        },
+        {
+          "class_id": 84,
+          "s_max": 0.7284,
+          "weight_entropy": 2.3556,
+          "acc": 2.0
+        },
+        {
+          "class_id": 85,
+          "s_max": 0.6718,
+          "weight_entropy": 2.6346,
+          "acc": 7.0
+        },
+        {
+          "class_id": 86,
+          "s_max": 0.64,
+          "weight_entropy": 2.8729,
+          "acc": 10.0
+        },
+        {
+          "class_id": 87,
+          "s_max": 0.7127,
+          "weight_entropy": 1.831,
+          "acc": 30.0
+        },
+        {
+          "class_id": 88,
+          "s_max": 0.7406,
+          "weight_entropy": 2.1548,
+          "acc": 16.0
+        },
+        {
+          "class_id": 89,
+          "s_max": 0.7546,
+          "weight_entropy": 1.5782,
+          "acc": 17.0
+        },
+        {
+          "class_id": 90,
+          "s_max": 0.6859,
+          "weight_entropy": 2.459,
+          "acc": 14.0
+        },
+        {
+          "class_id": 91,
+          "s_max": 0.6952,
+          "weight_entropy": 2.3639,
+          "acc": 18.0
+        },
+        {
+          "class_id": 92,
+          "s_max": 0.8557,
+          "weight_entropy": 0.632,
+          "acc": 16.0
+        },
+        {
+          "class_id": 93,
+          "s_max": 0.7424,
+          "weight_entropy": 2.3347,
+          "acc": 7.0
+        },
+        {
+          "class_id": 94,
+          "s_max": 0.7338,
+          "weight_entropy": 1.6197,
+          "acc": 12.0
+        },
+        {
+          "class_id": 95,
+          "s_max": 0.916,
+          "weight_entropy": 0.5913,
+          "acc": 20.0
+        },
+        {
+          "class_id": 96,
+          "s_max": 0.9309,
+          "weight_entropy": 1.0269,
+          "acc": 22.0
+        },
+        {
+          "class_id": 97,
+          "s_max": 0.8214,
+          "weight_entropy": 1.3937,
+          "acc": 9.0
+        },
+        {
+          "class_id": 98,
+          "s_max": 0.9624,
+          "weight_entropy": 0.8638,
+          "acc": 18.0
+        },
+        {
+          "class_id": 99,
+          "s_max": 0.5995,
+          "weight_entropy": 3.3654,
+          "acc": 2.0
+        }
+      ]
+    },
+    "0.5": {
+      "overall": {
+        "avg_acc": 44.54,
+        "base_acc": 64.72,
+        "new_acc": 14.27,
+        "hmean": 23.39,
+        "pd": 0.0
+      },
+      "quartiles": {
+        "Q1_lowest_sim": {
+          "class_ids": [
+            99,
+            69,
+            86,
+            78,
+            85,
+            90,
+            91,
+            87,
+            84,
+            75
+          ],
+          "mean_s_max": 0.6759,
+          "nacc": 13.6,
+          "delta_nacc_vs_alpha0": 3.1
+        },
+        "Q2_low_mid_sim": {
+          "class_ids": [
+            94,
+            73,
+            88,
+            93,
+            89,
+            65,
+            80,
+            67,
+            82,
+            77
+          ],
+          "mean_s_max": 0.7585,
+          "nacc": 11.0,
+          "delta_nacc_vs_alpha0": 0.5
+        },
+        "Q3_high_mid_sim": {
+          "class_ids": [
+            71,
+            83,
+            66,
+            76,
+            60,
+            79,
+            64,
+            74,
+            97,
+            72
+          ],
+          "mean_s_max": 0.8097,
+          "nacc": 10.5,
+          "delta_nacc_vs_alpha0": 2.5
+        },
+        "Q4_highest_sim": {
+          "class_ids": [
+            70,
+            63,
+            81,
+            92,
+            68,
+            62,
+            61,
+            95,
+            96,
+            98
+          ],
+          "mean_s_max": 0.8839,
+          "nacc": 22.0,
+          "delta_nacc_vs_alpha0": 5.4
+        }
+      },
+      "per_novel_class": [
+        {
+          "class_id": 60,
+          "s_max": 0.8071,
+          "weight_entropy": 0.8937,
+          "acc": 17.0
+        },
+        {
+          "class_id": 61,
+          "s_max": 0.8918,
+          "weight_entropy": 0.1921,
+          "acc": 43.0
+        },
+        {
+          "class_id": 62,
+          "s_max": 0.8751,
+          "weight_entropy": 0.3166,
+          "acc": 11.0
+        },
+        {
+          "class_id": 63,
+          "s_max": 0.8442,
+          "weight_entropy": 1.2208,
+          "acc": 9.0
+        },
+        {
+          "class_id": 64,
+          "s_max": 0.8185,
+          "weight_entropy": 1.7661,
+          "acc": 4.0
+        },
+        {
+          "class_id": 65,
+          "s_max": 0.7559,
+          "weight_entropy": 2.3178,
+          "acc": 2.0
+        },
+        {
+          "class_id": 66,
+          "s_max": 0.7968,
+          "weight_entropy": 2.0948,
+          "acc": 7.0
+        },
+        {
+          "class_id": 67,
+          "s_max": 0.7844,
+          "weight_entropy": 1.0824,
+          "acc": 7.0
+        },
+        {
+          "class_id": 68,
+          "s_max": 0.8721,
+          "weight_entropy": 0.0952,
+          "acc": 30.0
+        },
+        {
+          "class_id": 69,
+          "s_max": 0.6336,
+          "weight_entropy": 2.5337,
+          "acc": 24.0
+        },
+        {
+          "class_id": 70,
+          "s_max": 0.8407,
+          "weight_entropy": 0.7677,
+          "acc": 12.0
+        },
+        {
+          "class_id": 71,
+          "s_max": 0.7933,
+          "weight_entropy": 1.0582,
+          "acc": 18.0
+        },
+        {
+          "class_id": 72,
+          "s_max": 0.8329,
+          "weight_entropy": 1.3407,
+          "acc": 3.0
+        },
+        {
+          "class_id": 73,
+          "s_max": 0.7376,
+          "weight_entropy": 2.1452,
+          "acc": 3.0
+        },
+        {
+          "class_id": 74,
+          "s_max": 0.8191,
+          "weight_entropy": 1.4127,
+          "acc": 4.0
+        },
+        {
+          "class_id": 75,
+          "s_max": 0.733,
+          "weight_entropy": 2.2014,
+          "acc": 15.0
+        },
+        {
+          "class_id": 76,
+          "s_max": 0.799,
+          "weight_entropy": 0.5537,
+          "acc": 17.0
+        },
+        {
+          "class_id": 77,
+          "s_max": 0.7858,
+          "weight_entropy": 1.7251,
+          "acc": 7.0
+        },
+        {
+          "class_id": 78,
+          "s_max": 0.6593,
+          "weight_entropy": 2.7904,
+          "acc": 3.0
+        },
+        {
+          "class_id": 79,
+          "s_max": 0.8155,
+          "weight_entropy": 1.1754,
+          "acc": 11.0
+        },
+        {
+          "class_id": 80,
+          "s_max": 0.7643,
+          "weight_entropy": 2.1479,
+          "acc": 6.0
+        },
+        {
+          "class_id": 81,
+          "s_max": 0.8497,
+          "weight_entropy": 0.3968,
+          "acc": 33.0
+        },
+        {
+          "class_id": 82,
+          "s_max": 0.7856,
+          "weight_entropy": 1.2709,
+          "acc": 35.0
+        },
+        {
+          "class_id": 83,
+          "s_max": 0.7933,
+          "weight_entropy": 1.3048,
+          "acc": 11.0
+        },
+        {
+          "class_id": 84,
+          "s_max": 0.7284,
+          "weight_entropy": 2.3556,
+          "acc": 3.0
+        },
+        {
+          "class_id": 85,
+          "s_max": 0.6718,
+          "weight_entropy": 2.6346,
+          "acc": 11.0
+        },
+        {
+          "class_id": 86,
+          "s_max": 0.64,
+          "weight_entropy": 2.8729,
+          "acc": 10.0
+        },
+        {
+          "class_id": 87,
+          "s_max": 0.7127,
+          "weight_entropy": 1.831,
+          "acc": 28.0
+        },
+        {
+          "class_id": 88,
+          "s_max": 0.7406,
+          "weight_entropy": 2.1548,
+          "acc": 16.0
+        },
+        {
+          "class_id": 89,
+          "s_max": 0.7546,
+          "weight_entropy": 1.5782,
+          "acc": 15.0
+        },
+        {
+          "class_id": 90,
+          "s_max": 0.6859,
+          "weight_entropy": 2.459,
+          "acc": 21.0
+        },
+        {
+          "class_id": 91,
+          "s_max": 0.6952,
+          "weight_entropy": 2.3639,
+          "acc": 19.0
+        },
+        {
+          "class_id": 92,
+          "s_max": 0.8557,
+          "weight_entropy": 0.632,
+          "acc": 18.0
+        },
+        {
+          "class_id": 93,
+          "s_max": 0.7424,
+          "weight_entropy": 2.3347,
+          "acc": 7.0
+        },
+        {
+          "class_id": 94,
+          "s_max": 0.7338,
+          "weight_entropy": 1.6197,
+          "acc": 12.0
+        },
+        {
+          "class_id": 95,
+          "s_max": 0.916,
+          "weight_entropy": 0.5913,
+          "acc": 24.0
+        },
+        {
+          "class_id": 96,
+          "s_max": 0.9309,
+          "weight_entropy": 1.0269,
+          "acc": 22.0
+        },
+        {
+          "class_id": 97,
+          "s_max": 0.8214,
+          "weight_entropy": 1.3937,
+          "acc": 13.0
+        },
+        {
+          "class_id": 98,
+          "s_max": 0.9624,
+          "weight_entropy": 0.8638,
+          "acc": 18.0
+        },
+        {
+          "class_id": 99,
+          "s_max": 0.5995,
+          "weight_entropy": 3.3654,
+          "acc": 2.0
+        }
+      ]
+    },
+    "0.7": {
+      "overall": {
+        "avg_acc": 43.72,
+        "base_acc": 63.08,
+        "new_acc": 14.68,
+        "hmean": 23.81,
+        "pd": 0.0
+      },
+      "quartiles": {
+        "Q1_lowest_sim": {
+          "class_ids": [
+            99,
+            69,
+            86,
+            78,
+            85,
+            90,
+            91,
+            87,
+            84,
+            75
+          ],
+          "mean_s_max": 0.6759,
+          "nacc": 13.1,
+          "delta_nacc_vs_alpha0": 2.6
+        },
+        "Q2_low_mid_sim": {
+          "class_ids": [
+            94,
+            73,
+            88,
+            93,
+            89,
+            65,
+            80,
+            67,
+            82,
+            77
+          ],
+          "mean_s_max": 0.7585,
+          "nacc": 10.8,
+          "delta_nacc_vs_alpha0": 0.3
+        },
+        "Q3_high_mid_sim": {
+          "class_ids": [
+            71,
+            83,
+            66,
+            76,
+            60,
+            79,
+            64,
+            74,
+            97,
+            72
+          ],
+          "mean_s_max": 0.8097,
+          "nacc": 11.6,
+          "delta_nacc_vs_alpha0": 3.6
+        },
+        "Q4_highest_sim": {
+          "class_ids": [
+            70,
+            63,
+            81,
+            92,
+            68,
+            62,
+            61,
+            95,
+            96,
+            98
+          ],
+          "mean_s_max": 0.8839,
+          "nacc": 23.2,
+          "delta_nacc_vs_alpha0": 6.6
+        }
+      },
+      "per_novel_class": [
+        {
+          "class_id": 60,
+          "s_max": 0.8071,
+          "weight_entropy": 0.8937,
+          "acc": 18.0
+        },
+        {
+          "class_id": 61,
+          "s_max": 0.8918,
+          "weight_entropy": 0.1921,
+          "acc": 43.0
+        },
+        {
+          "class_id": 62,
+          "s_max": 0.8751,
+          "weight_entropy": 0.3166,
+          "acc": 9.0
+        },
+        {
+          "class_id": 63,
+          "s_max": 0.8442,
+          "weight_entropy": 1.2208,
+          "acc": 7.0
+        },
+        {
+          "class_id": 64,
+          "s_max": 0.8185,
+          "weight_entropy": 1.7661,
+          "acc": 4.0
+        },
+        {
+          "class_id": 65,
+          "s_max": 0.7559,
+          "weight_entropy": 2.3178,
+          "acc": 2.0
+        },
+        {
+          "class_id": 66,
+          "s_max": 0.7968,
+          "weight_entropy": 2.0948,
+          "acc": 9.0
+        },
+        {
+          "class_id": 67,
+          "s_max": 0.7844,
+          "weight_entropy": 1.0824,
+          "acc": 10.0
+        },
+        {
+          "class_id": 68,
+          "s_max": 0.8721,
+          "weight_entropy": 0.0952,
+          "acc": 34.0
+        },
+        {
+          "class_id": 69,
+          "s_max": 0.6336,
+          "weight_entropy": 2.5337,
+          "acc": 24.0
+        },
+        {
+          "class_id": 70,
+          "s_max": 0.8407,
+          "weight_entropy": 0.7677,
+          "acc": 11.0
+        },
+        {
+          "class_id": 71,
+          "s_max": 0.7933,
+          "weight_entropy": 1.0582,
+          "acc": 20.0
+        },
+        {
+          "class_id": 72,
+          "s_max": 0.8329,
+          "weight_entropy": 1.3407,
+          "acc": 4.0
+        },
+        {
+          "class_id": 73,
+          "s_max": 0.7376,
+          "weight_entropy": 2.1452,
+          "acc": 2.0
+        },
+        {
+          "class_id": 74,
+          "s_max": 0.8191,
+          "weight_entropy": 1.4127,
+          "acc": 5.0
+        },
+        {
+          "class_id": 75,
+          "s_max": 0.733,
+          "weight_entropy": 2.2014,
+          "acc": 15.0
+        },
+        {
+          "class_id": 76,
+          "s_max": 0.799,
+          "weight_entropy": 0.5537,
+          "acc": 17.0
+        },
+        {
+          "class_id": 77,
+          "s_max": 0.7858,
+          "weight_entropy": 1.7251,
+          "acc": 4.0
+        },
+        {
+          "class_id": 78,
+          "s_max": 0.6593,
+          "weight_entropy": 2.7904,
+          "acc": 2.0
+        },
+        {
+          "class_id": 79,
+          "s_max": 0.8155,
+          "weight_entropy": 1.1754,
+          "acc": 11.0
+        },
+        {
+          "class_id": 80,
+          "s_max": 0.7643,
+          "weight_entropy": 2.1479,
+          "acc": 4.0
+        },
+        {
+          "class_id": 81,
+          "s_max": 0.8497,
+          "weight_entropy": 0.3968,
+          "acc": 37.0
+        },
+        {
+          "class_id": 82,
+          "s_max": 0.7856,
+          "weight_entropy": 1.2709,
+          "acc": 36.0
+        },
+        {
+          "class_id": 83,
+          "s_max": 0.7933,
+          "weight_entropy": 1.3048,
+          "acc": 15.0
+        },
+        {
+          "class_id": 84,
+          "s_max": 0.7284,
+          "weight_entropy": 2.3556,
+          "acc": 2.0
+        },
+        {
+          "class_id": 85,
+          "s_max": 0.6718,
+          "weight_entropy": 2.6346,
+          "acc": 10.0
+        },
+        {
+          "class_id": 86,
+          "s_max": 0.64,
+          "weight_entropy": 2.8729,
+          "acc": 11.0
+        },
+        {
+          "class_id": 87,
+          "s_max": 0.7127,
+          "weight_entropy": 1.831,
+          "acc": 23.0
+        },
+        {
+          "class_id": 88,
+          "s_max": 0.7406,
+          "weight_entropy": 2.1548,
+          "acc": 15.0
+        },
+        {
+          "class_id": 89,
+          "s_max": 0.7546,
+          "weight_entropy": 1.5782,
+          "acc": 14.0
+        },
+        {
+          "class_id": 90,
+          "s_max": 0.6859,
+          "weight_entropy": 2.459,
+          "acc": 23.0
+        },
+        {
+          "class_id": 91,
+          "s_max": 0.6952,
+          "weight_entropy": 2.3639,
+          "acc": 19.0
+        },
+        {
+          "class_id": 92,
+          "s_max": 0.8557,
+          "weight_entropy": 0.632,
+          "acc": 21.0
+        },
+        {
+          "class_id": 93,
+          "s_max": 0.7424,
+          "weight_entropy": 2.3347,
+          "acc": 7.0
+        },
+        {
+          "class_id": 94,
+          "s_max": 0.7338,
+          "weight_entropy": 1.6197,
+          "acc": 14.0
+        },
+        {
+          "class_id": 95,
+          "s_max": 0.916,
+          "weight_entropy": 0.5913,
+          "acc": 31.0
+        },
+        {
+          "class_id": 96,
+          "s_max": 0.9309,
+          "weight_entropy": 1.0269,
+          "acc": 20.0
+        },
+        {
+          "class_id": 97,
+          "s_max": 0.8214,
+          "weight_entropy": 1.3937,
+          "acc": 13.0
+        },
+        {
+          "class_id": 98,
+          "s_max": 0.9624,
+          "weight_entropy": 0.8638,
+          "acc": 19.0
+        },
+        {
+          "class_id": 99,
+          "s_max": 0.5995,
+          "weight_entropy": 3.3654,
+          "acc": 2.0
+        }
+      ]
+    },
+    "0.9": {
+      "overall": {
+        "avg_acc": 42.58,
+        "base_acc": 61.35,
+        "new_acc": 14.43,
+        "hmean": 23.36,
+        "pd": 0.0
+      },
+      "quartiles": {
+        "Q1_lowest_sim": {
+          "class_ids": [
+            99,
+            69,
+            86,
+            78,
+            85,
+            90,
+            91,
+            87,
+            84,
+            75
+          ],
+          "mean_s_max": 0.6759,
+          "nacc": 12.3,
+          "delta_nacc_vs_alpha0": 1.8
+        },
+        "Q2_low_mid_sim": {
+          "class_ids": [
+            94,
+            73,
+            88,
+            93,
+            89,
+            65,
+            80,
+            67,
+            82,
+            77
+          ],
+          "mean_s_max": 0.7585,
+          "nacc": 10.5,
+          "delta_nacc_vs_alpha0": 0.0
+        },
+        "Q3_high_mid_sim": {
+          "class_ids": [
+            71,
+            83,
+            66,
+            76,
+            60,
+            79,
+            64,
+            74,
+            97,
+            72
+          ],
+          "mean_s_max": 0.8097,
+          "nacc": 11.9,
+          "delta_nacc_vs_alpha0": 3.9
+        },
+        "Q4_highest_sim": {
+          "class_ids": [
+            70,
+            63,
+            81,
+            92,
+            68,
+            62,
+            61,
+            95,
+            96,
+            98
+          ],
+          "mean_s_max": 0.8839,
+          "nacc": 23.0,
+          "delta_nacc_vs_alpha0": 6.4
+        }
+      },
+      "per_novel_class": [
+        {
+          "class_id": 60,
+          "s_max": 0.8071,
+          "weight_entropy": 0.8937,
+          "acc": 24.0
+        },
+        {
+          "class_id": 61,
+          "s_max": 0.8918,
+          "weight_entropy": 0.1921,
+          "acc": 42.0
+        },
+        {
+          "class_id": 62,
+          "s_max": 0.8751,
+          "weight_entropy": 0.3166,
+          "acc": 8.0
+        },
+        {
+          "class_id": 63,
+          "s_max": 0.8442,
+          "weight_entropy": 1.2208,
+          "acc": 7.0
+        },
+        {
+          "class_id": 64,
+          "s_max": 0.8185,
+          "weight_entropy": 1.7661,
+          "acc": 5.0
+        },
+        {
+          "class_id": 65,
+          "s_max": 0.7559,
+          "weight_entropy": 2.3178,
+          "acc": 3.0
+        },
+        {
+          "class_id": 66,
+          "s_max": 0.7968,
+          "weight_entropy": 2.0948,
+          "acc": 6.0
+        },
+        {
+          "class_id": 67,
+          "s_max": 0.7844,
+          "weight_entropy": 1.0824,
+          "acc": 10.0
+        },
+        {
+          "class_id": 68,
+          "s_max": 0.8721,
+          "weight_entropy": 0.0952,
+          "acc": 37.0
+        },
+        {
+          "class_id": 69,
+          "s_max": 0.6336,
+          "weight_entropy": 2.5337,
+          "acc": 22.0
+        },
+        {
+          "class_id": 70,
+          "s_max": 0.8407,
+          "weight_entropy": 0.7677,
+          "acc": 8.0
+        },
+        {
+          "class_id": 71,
+          "s_max": 0.7933,
+          "weight_entropy": 1.0582,
+          "acc": 20.0
+        },
+        {
+          "class_id": 72,
+          "s_max": 0.8329,
+          "weight_entropy": 1.3407,
+          "acc": 4.0
+        },
+        {
+          "class_id": 73,
+          "s_max": 0.7376,
+          "weight_entropy": 2.1452,
+          "acc": 1.0
+        },
+        {
+          "class_id": 74,
+          "s_max": 0.8191,
+          "weight_entropy": 1.4127,
+          "acc": 4.0
+        },
+        {
+          "class_id": 75,
+          "s_max": 0.733,
+          "weight_entropy": 2.2014,
+          "acc": 14.0
+        },
+        {
+          "class_id": 76,
+          "s_max": 0.799,
+          "weight_entropy": 0.5537,
+          "acc": 15.0
+        },
+        {
+          "class_id": 77,
+          "s_max": 0.7858,
+          "weight_entropy": 1.7251,
+          "acc": 5.0
+        },
+        {
+          "class_id": 78,
+          "s_max": 0.6593,
+          "weight_entropy": 2.7904,
+          "acc": 1.0
+        },
+        {
+          "class_id": 79,
+          "s_max": 0.8155,
+          "weight_entropy": 1.1754,
+          "acc": 10.0
+        },
+        {
+          "class_id": 80,
+          "s_max": 0.7643,
+          "weight_entropy": 2.1479,
+          "acc": 5.0
+        },
+        {
+          "class_id": 81,
+          "s_max": 0.8497,
+          "weight_entropy": 0.3968,
+          "acc": 36.0
+        },
+        {
+          "class_id": 82,
+          "s_max": 0.7856,
+          "weight_entropy": 1.2709,
+          "acc": 31.0
+        },
+        {
+          "class_id": 83,
+          "s_max": 0.7933,
+          "weight_entropy": 1.3048,
+          "acc": 18.0
+        },
+        {
+          "class_id": 84,
+          "s_max": 0.7284,
+          "weight_entropy": 2.3556,
+          "acc": 4.0
+        },
+        {
+          "class_id": 85,
+          "s_max": 0.6718,
+          "weight_entropy": 2.6346,
+          "acc": 9.0
+        },
+        {
+          "class_id": 86,
+          "s_max": 0.64,
+          "weight_entropy": 2.8729,
+          "acc": 10.0
+        },
+        {
+          "class_id": 87,
+          "s_max": 0.7127,
+          "weight_entropy": 1.831,
+          "acc": 15.0
+        },
+        {
+          "class_id": 88,
+          "s_max": 0.7406,
+          "weight_entropy": 2.1548,
+          "acc": 13.0
+        },
+        {
+          "class_id": 89,
+          "s_max": 0.7546,
+          "weight_entropy": 1.5782,
+          "acc": 13.0
+        },
+        {
+          "class_id": 90,
+          "s_max": 0.6859,
+          "weight_entropy": 2.459,
+          "acc": 26.0
+        },
+        {
+          "class_id": 91,
+          "s_max": 0.6952,
+          "weight_entropy": 2.3639,
+          "acc": 18.0
+        },
+        {
+          "class_id": 92,
+          "s_max": 0.8557,
+          "weight_entropy": 0.632,
+          "acc": 19.0
+        },
+        {
+          "class_id": 93,
+          "s_max": 0.7424,
+          "weight_entropy": 2.3347,
+          "acc": 8.0
+        },
+        {
+          "class_id": 94,
+          "s_max": 0.7338,
+          "weight_entropy": 1.6197,
+          "acc": 16.0
+        },
+        {
+          "class_id": 95,
+          "s_max": 0.916,
+          "weight_entropy": 0.5913,
+          "acc": 31.0
+        },
+        {
+          "class_id": 96,
+          "s_max": 0.9309,
+          "weight_entropy": 1.0269,
+          "acc": 21.0
+        },
+        {
+          "class_id": 97,
+          "s_max": 0.8214,
+          "weight_entropy": 1.3937,
+          "acc": 13.0
+        },
+        {
+          "class_id": 98,
+          "s_max": 0.9624,
+          "weight_entropy": 0.8638,
+          "acc": 21.0
+        },
+        {
+          "class_id": 99,
+          "s_max": 0.5995,
+          "weight_entropy": 3.3654,
+          "acc": 4.0
+        }
+      ]
+    }
+  }
+}

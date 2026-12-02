@@ -132,7 +132,7 @@
     * *Output & Lưu trữ:* Ghi chú danh sách hàm tái sử dụng (`compute_fscil_metrics`, `calibrate_new_prototypes`, `seed_everything`) và chuẩn JSON output sẽ xuất vào `poster/results/`.
 
 * **Ngày 26/11 (Thứ Năm) — Viết Script Thực nghiệm 1 (OOD & Semantic Split):**
-  * [ ] *Long:* Viết `src/stress_test_ood.py` hỗ trợ nạp `base_model.pth`, chạy incremental với **SVHN** (`torchvision.datasets.SVHN`, 32×32) và **CIFAR-100 Semantic-Distance Split**, log W&B `tags=["lab2", "ood"]`.
+  * [x] *Long:* Viết `src/stress_test_ood.py` hỗ trợ nạp `base_model.pth`, chạy incremental với **SVHN** (`torchvision.datasets.SVHN`, 32×32) và **CIFAR-100 Semantic-Distance Split**, log W&B `tags=["lab2", "ood"]`.
     * *Input:* `src/models.py`, `src/dataset.py`, `src/calibration.py`, `base_model.pth` (`7p556r1c`).
     * *Output & Lưu trữ:* `src/stress_test_ood.py` (commit Git) + cấu hình xuất số liệu ra `poster/results/exp1_ood_svhn.json` và `poster/results/exp1_semantic_split.json`.
     * *Bàn giao:* Script chạy được từ CLI với `--seed 2026`.
