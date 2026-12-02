@@ -127,7 +127,7 @@
   * [x] *Hiên:* Tạo cấu trúc `poster/assets/` ở thư mục gốc; bắt đầu phác thảo nội dung Tiếng Anh cho 3 Strengths, 2 Limitations, 2 Future Directions.
     * *Input:* Paper PDF, `README.md`, `slides/notes.md`.
     * *Output & Lưu trữ:* Thư mục `poster/assets/` và bản nháp `poster/notes.md`.
-  * [ ] *Long:* Kiểm tra lại `src/utils.py`, `src/calibration.py` và `src/eval_incremental.py` để thống nhất hàm dùng chung cho Lab 2.
+  * [x] *Long:* Kiểm tra lại `src/utils.py`, `src/calibration.py` và `src/eval_incremental.py` để thống nhất hàm dùng chung cho Lab 2.
     * *Input:* `src/utils.py`, `src/calibration.py`, `src/eval_incremental.py`.
     * *Output & Lưu trữ:* Ghi chú danh sách hàm tái sử dụng (`compute_fscil_metrics`, `calibrate_new_prototypes`, `seed_everything`) và chuẩn JSON output sẽ xuất vào `poster/results/`.
 
