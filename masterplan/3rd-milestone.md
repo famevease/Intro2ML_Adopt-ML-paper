@@ -171,7 +171,7 @@
     * *Output & Lưu trữ:* Run W&B công khai (`tags=["lab2", "adaptive-gate"]`) + `poster/results/exp2_adaptive_gate.json`.
 
 * **Ngày 30/11 (Thứ Hai) — Xuất Bộ Biểu đồ & Tự vẽ Sơ đồ Lý thuyết:**
-  * [ ] *Long:* Viết script vẽ 4 biểu đồ chuẩn xuất bản (300 DPI, font chữ lớn dễ đọc trên A2, nền trắng, chú thích rõ W&B Run ID) từ JSON.
+  * [x] *Long:* Viết script vẽ 4 biểu đồ chuẩn xuất bản (300 DPI, font chữ lớn dễ đọc trên A2, nền trắng, chú thích rõ W&B Run ID) từ JSON.
     * *Input:* 4 file `.json` trong `poster/results/`.
     * *Output & Lưu trữ:* `poster/assets/exp1a_svhn_ood.png`, `exp1b_semantic_quartiles.png`, `exp2a_tradeoff_rw_wr.png`, `exp2b_kshot_crossover.png` + tổng hợp số liệu sạch vào `poster/results/summary.md`.
     * *Bàn giao:* Push `poster/assets/*.png` và `poster/results/summary.md` lên Git.
