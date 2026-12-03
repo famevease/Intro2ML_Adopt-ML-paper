@@ -175,7 +175,7 @@
     * *Input:* 4 file `.json` trong `poster/results/`.
     * *Output & Lưu trữ:* `poster/assets/exp1a_svhn_ood.png`, `exp1b_semantic_quartiles.png`, `exp2a_tradeoff_rw_wr.png`, `exp2b_kshot_crossover.png` + tổng hợp số liệu sạch vào `poster/results/summary.md`.
     * *Bàn giao:* Push `poster/assets/*.png` và `poster/results/summary.md` lên Git.
-  * [ ] *Hiên:* Tự vẽ 2 sơ đồ minh họa hình học (OOD Vector Distortion & Base–New Boundary Encroachment `R→W` vs `W→R`) + xuất biểu đồ/bảng Exp 2C.
+  * [x] *Hiên:* Tự vẽ 2 sơ đồ minh họa hình học (OOD Vector Distortion & Base–New Boundary Encroachment `R→W` vs `W→R`) + xuất biểu đồ/bảng Exp 2C.
     * *Input:* `poster/notes.md`, `poster/results/exp2_adaptive_gate.json`.
     * *Output & Lưu trữ:* `poster/assets/diagram_ood_distortion.png`, `poster/assets/diagram_boundary_encroachment.png`, `poster/assets/exp2c_adaptive_gate.png`.
 
