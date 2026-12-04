@@ -128,6 +128,21 @@ def run_cifar100_adaptive_eval(
         - fixed_teen_0.1 (alpha = 0.1)
         - fixed_teen_0.5 (alpha = 0.5)
         - adaptive_gate (alpha0, gamma)
+
+    Args:
+        model (ResNet20CIFAR): Mô hình ResNet-20 đã nạp trọng số và khóa ``eval()``.
+        dataset (CIFARDatasetFSCIL): Bộ quản lý dữ liệu CIFAR-100 theo phiên FSCIL.
+        base_prototypes (torch.Tensor): Prototypes của 60 lớp cơ sở, shape (60, 64).
+        shots_grid (List[int]): Danh sách số lượng ảnh mẫu ``K`` mỗi lớp mới cần đánh giá.
+        alpha0 (float): Cường độ hiệu chuẩn tối đa của Adaptive Gate.
+        gamma (float): Ngưỡng tương đồng cosine tối thiểu để kích hoạt hiệu chuẩn.
+        tau (float): Hệ số nhiệt độ Softmax (mặc định: 16.0).
+        batch_size (int): Kích thước batch suy luận.
+        device (torch.device): Thiết bị tính toán (cuda hoặc cpu).
+
+    Returns:
+        Dict: Kết quả đối chiếu các phương pháp theo từng mức ``K`` (gồm ``session_8``
+            và ``trajectory`` qua 8 phiên).
     """
     base_norm = F.normalize(base_prototypes, p=2, dim=1)
 
@@ -258,7 +273,24 @@ def run_svhn_ood_adaptive_eval(
     batch_size: int,
     device: torch.device,
 ) -> Dict:
-    """Đánh giá Adaptive Gate trên kịch bản Cross-Domain SVHN OOD (2 sessions x 5-way 5-shot)."""
+    """Đánh giá Adaptive Gate trên kịch bản Cross-Domain SVHN OOD (2 sessions x 5-way 5-shot).
+
+    Args:
+        model (ResNet20CIFAR): Mô hình ResNet-20 đã nạp trọng số và khóa ``eval()``.
+        cifar_dataset (CIFARDatasetFSCIL): Bộ quản lý dữ liệu CIFAR-100 để lấy 60 lớp Base.
+        base_prototypes (torch.Tensor): Prototypes của 60 lớp cơ sở, shape (60, 64).
+        alpha0 (float): Cường độ hiệu chuẩn tối đa của Adaptive Gate.
+        gamma (float): Ngưỡng tương đồng cosine tối thiểu để kích hoạt hiệu chuẩn.
+        tau (float): Hệ số nhiệt độ Softmax (mặc định: 16.0).
+        seeds (List[int]): Danh sách hạt giống bốc mẫu 5-shot SVHN để tính mean/std.
+        data_dir (str): Đường dẫn thư mục lưu dữ liệu SVHN.
+        batch_size (int): Kích thước batch suy luận.
+        device (torch.device): Thiết bị tính toán (cuda hoặc cpu).
+
+    Returns:
+        Dict: Thống kê ``mean``/``std``, ``mean_s_max``, ``mean_alpha_n`` và kết quả
+            từng seed theo từng phương pháp đối chứng.
+    """
     svhn_train = datasets.SVHN(
         root=data_dir,
         split="train",
@@ -391,7 +423,16 @@ def run_svhn_ood_adaptive_eval(
 
 
 def main(args: argparse.Namespace) -> None:
-    """Điều phối chạy Exp 2C (Similarity-Gated Adaptive alpha_n), log W&B và xuất JSON."""
+    """Điều phối chạy Exp 2C (Similarity-Gated Adaptive alpha_n), log W&B và xuất JSON.
+
+    Args:
+        args (argparse.Namespace): Các tham số cấu hình dòng lệnh (``data_dir``,
+            ``ckpt_path``, ``output_dir``, ``batch_size``, ``tau``, ``alpha0``,
+            ``gamma``, ``seed``, ``wandb_entity``, ``wandb_project``, ``wandb_mode``).
+
+    Returns:
+        None
+    """
     seed_everything(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 

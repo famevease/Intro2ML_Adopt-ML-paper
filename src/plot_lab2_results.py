@@ -27,7 +27,11 @@ WANDB_BASE_URL = "https://wandb.ai/tghien/Intro2ML-Group05/runs"
 
 
 def configure_plot_style() -> None:
-    """Configure global Matplotlib typography and layout for A2 poster legibility."""
+    """Configure global Matplotlib typography and layout for A2 poster legibility.
+
+    Returns:
+        None
+    """
     plt.rcParams.update(
         {
             "font.family": "DejaVu Sans",
@@ -93,6 +97,9 @@ def plot_exp1a_ood_spectrum(
         extreme_data: Parsed dictionary from ``exp1_ood_extreme.json``.
         semantic_data: Parsed dictionary from ``exp1_semantic_split.json``.
         out_path: Output PNG file path (saved at 300 DPI).
+
+    Returns:
+        None
     """
     svhn_id = svhn_data["metadata"]["wandb_run_id"]
     ext_id = extreme_data["metadata"]["wandb_run_id"]
@@ -233,6 +240,9 @@ def plot_exp1b_semantic_quartiles(semantic_data: Dict[str, Any], out_path: str) 
     Args:
         semantic_data: Parsed dictionary from ``exp1_semantic_split.json``.
         out_path: Output PNG file path (saved at 300 DPI).
+
+    Returns:
+        None
     """
     run_id = semantic_data["metadata"]["wandb_run_id"]
     alphas = sorted(semantic_data["results"].keys(), key=float)
@@ -318,6 +328,9 @@ def plot_exp2a_tradeoff_rw_wr(tradeoff_data: Dict[str, Any], out_path: str) -> N
     Args:
         tradeoff_data: Parsed dictionary from ``exp2_tradeoff_anatomy.json``.
         out_path: Output PNG file path (saved at 300 DPI).
+
+    Returns:
+        None
     """
     run_id = tradeoff_data["metadata"]["wandb_run_id"]
     alphas = sorted(tradeoff_data["results"].keys(), key=float)
@@ -430,6 +443,9 @@ def plot_exp2b_kshot_crossover(kshot_data: Dict[str, Any], out_path: str) -> Non
     Args:
         kshot_data: Parsed dictionary from ``exp2_kshot_sweep.json``.
         out_path: Output PNG file path (saved at 300 DPI).
+
+    Returns:
+        None
     """
     run_id = kshot_data["metadata"]["wandb_run_id"]
     k_keys = sorted(kshot_data["results"].keys(), key=int)
@@ -524,6 +540,9 @@ def generate_summary_markdown(
         tradeoff_data: Parsed dictionary from ``exp2_tradeoff_anatomy.json``.
         kshot_data: Parsed dictionary from ``exp2_kshot_sweep.json``.
         out_md_path: Output Markdown path (``poster/results/summary.md``).
+
+    Returns:
+        None
     """
     run_1ab = svhn_data["metadata"]["wandb_run_id"]
     run_1ext = extreme_data["metadata"]["wandb_run_id"]
@@ -657,7 +676,11 @@ def generate_summary_markdown(
 
 
 def main() -> None:
-    """Parse CLI arguments and generate all Lab 2 figures and Markdown summary."""
+    """Parse CLI arguments and generate all Lab 2 figures and Markdown summary.
+
+    Returns:
+        None
+    """
     parser = argparse.ArgumentParser(
         description="Generate 300-DPI Lab 2 poster figures and consolidated summary.md."
     )

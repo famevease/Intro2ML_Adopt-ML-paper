@@ -23,14 +23,37 @@ class RemappedLabelDataset(Dataset):
     def __init__(
         self, base_dataset: Dataset, indices: List[int], label_offset: int = 60
     ) -> None:
+        """Khởi tạo bộ bọc Dataset cho tập OOD với độ dịch nhãn tăng dần.
+
+        Args:
+            base_dataset (Dataset): Tập dữ liệu gốc (FashionMNIST hoặc MNIST, nhãn 0..9).
+            indices (List[int]): Danh sách chỉ số mẫu được chọn từ tập gốc.
+            label_offset (int): Giá trị cộng thêm vào nhãn gốc (mặc định: 60).
+
+        Returns:
+            None
+        """
         self.base_dataset = base_dataset
         self.indices = indices
         self.label_offset = label_offset
 
     def __len__(self) -> int:
+        """Trả về số lượng mẫu trong tập con đã chọn.
+
+        Returns:
+            int: Số lượng phần tử của ``self.indices``.
+        """
         return len(self.indices)
 
     def __getitem__(self, idx: int):
+        """Lấy cặp (ảnh, nhãn_đã_ánh_xạ) tại vị trí ``idx``.
+
+        Args:
+            idx (int): Chỉ số phần tử cần truy xuất.
+
+        Returns:
+            tuple: Cặp ``(img, mapped_label)`` với nhãn đã cộng ``self.label_offset``.
+        """
         img, label = self.base_dataset[self.indices[idx]]
         return img, int(label) + self.label_offset
 
@@ -52,6 +75,23 @@ def evaluate_grayscale_ood(
 
     Hiện thực hóa Equations (1), (5), (6), (7) của TEEN (Wang et al., NeurIPS 2023)
     trên thiết lập cross-domain 2 sessions (5-way 5-shot -> tổng 70 lớp active).
+
+    Args:
+        dataset_name (str): Tên tập dữ liệu OOD đang đánh giá.
+        train_ds (Dataset): Tập huấn luyện OOD đã biến đổi sang chuẩn 3x32x32.
+        test_ds (Dataset): Tập kiểm thử OOD đã biến đổi sang chuẩn 3x32x32.
+        cifar_dataset (CIFARDatasetFSCIL): Bộ quản lý dữ liệu CIFAR-100 để lấy 60 lớp Base.
+        model (ResNet20CIFAR): Mô hình ResNet-20 đã khóa trạng thái ``eval()``.
+        base_prototypes (torch.Tensor): Prototypes của 60 lớp Base, shape (60, 64).
+        alphas (List[float]): Danh sách cường độ hiệu chuẩn ``alpha`` cần khảo sát.
+        tau (float): Hệ số nhiệt độ Cosine/Softmax (mặc định: 16.0).
+        seeds (List[int]): Danh sách hạt giống bốc mẫu 5-shot để tính mean/std.
+        batch_size (int): Kích thước batch suy luận.
+        device (torch.device): Thiết bị tính toán (cuda hoặc cpu).
+
+    Returns:
+        Dict: Kết quả tổng hợp trung bình, độ lệch chuẩn, ``mean_s_max`` và độ chênh
+            so với mốc ``alpha = 0.0`` theo từng giá trị ``alpha``.
     """
     train_labels = np.array(train_ds.targets, dtype=np.int64)
     _, cifar_base_test = cifar_dataset.get_session_data(session=0)
@@ -149,7 +189,16 @@ def evaluate_grayscale_ood(
 
 
 def main(args: argparse.Namespace) -> None:
-    """Chạy thí nghiệm thăm dò Extreme OOD (FashionMNIST & MNIST) trên nhánh nháp."""
+    """Chạy thí nghiệm Extreme OOD (FashionMNIST & MNIST), log W&B và xuất JSON.
+
+    Args:
+        args (argparse.Namespace): Các tham số cấu hình dòng lệnh (``data_dir``,
+            ``ckpt_path``, ``output_dir``, ``batch_size``, ``tau``, ``seed``,
+            ``wandb_entity``, ``wandb_project``).
+
+    Returns:
+        None
+    """
     seed_everything(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 

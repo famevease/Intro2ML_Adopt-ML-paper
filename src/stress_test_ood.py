@@ -29,16 +29,37 @@ class RemappedLabelDataset(Dataset):
     def __init__(
         self, base_dataset: Dataset, indices: List[int], label_offset: int = 60
     ) -> None:
+        """Khởi tạo bộ bọc Dataset với danh sách chỉ số và độ dịch nhãn mục tiêu.
+
+        Args:
+            base_dataset (Dataset): Tập dữ liệu gốc (ví dụ: SVHN với nhãn 0..9).
+            indices (List[int]): Danh sách chỉ số mẫu được chọn từ tập gốc.
+            label_offset (int): Giá trị cộng thêm vào nhãn gốc (mặc định: 60).
+
+        Returns:
+            None
+        """
         self.base_dataset = base_dataset
         self.indices = indices
         self.label_offset = label_offset
 
     def __len__(self) -> int:
-        """Trả về số lượng mẫu trong tập con."""
+        """Trả về tổng số lượng mẫu trong tập con đã ánh xạ.
+
+        Returns:
+            int: Số lượng phần tử của ``self.indices``.
+        """
         return len(self.indices)
 
     def __getitem__(self, idx: int):
-        """Lấy cặp (ảnh, nhãn_đã_ánh_xạ) tại vị trí idx."""
+        """Lấy cặp (ảnh, nhãn_đã_ánh_xạ) tại vị trí ``idx``.
+
+        Args:
+            idx (int): Chỉ số phần tử cần truy xuất trong phạm vi ``[0, len - 1]``.
+
+        Returns:
+            tuple: Cặp ``(img, mapped_label)`` với nhãn đã cộng ``self.label_offset``.
+        """
         img, label = self.base_dataset[self.indices[idx]]
         return img, int(label) + self.label_offset
 
@@ -88,7 +109,6 @@ def run_exp1a_svhn_ood(
     )
 
     svhn_train_labels = np.array(svhn_train.labels, dtype=np.int64)
-    svhn_test_labels = np.array(svhn_test.labels, dtype=np.int64)
 
     # Tập test tích lũy: 6.000 ảnh Base CIFAR-100 + toàn bộ ảnh test SVHN (10 lớp)
     _, cifar_base_test = cifar_dataset.get_session_data(session=0)
@@ -309,7 +329,16 @@ def run_exp1b_semantic_split(
 
 
 def main(args: argparse.Namespace) -> None:
-    """Điều phối chạy Thực nghiệm 1A & 1B, log lên W&B và xuất JSON chuẩn."""
+    """Điều phối chạy Thực nghiệm 1A & 1B, log lên W&B và xuất JSON chuẩn.
+
+    Args:
+        args (argparse.Namespace): Các tham số cấu hình dòng lệnh (``data_dir``,
+            ``ckpt_path``, ``output_dir``, ``batch_size``, ``tau``, ``seed``,
+            ``wandb_entity``, ``wandb_project``).
+
+    Returns:
+        None
+    """
     seed_everything(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 

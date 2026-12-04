@@ -51,23 +51,45 @@ plt.rcParams.update(
 # Tiện ích hình học 2D
 # ----------------------------------------------------------------------------
 def unit(deg: float) -> np.ndarray:
-    """Vector đơn vị tại góc ``deg`` (độ)."""
+    """Tạo vector đơn vị 2D tại góc ``deg`` (tính bằng độ).
+
+    Args:
+        deg (float): Góc cực tính theo đơn vị độ.
+
+    Returns:
+        np.ndarray: Vector đơn vị 2D dạng ``[cos(deg), sin(deg)]``.
+    """
     r = np.deg2rad(deg)
     return np.array([np.cos(r), np.sin(r)])
 
 
 def normalize(v: np.ndarray) -> np.ndarray:
-    """Chuẩn hóa L2."""
+    """Chuẩn hóa L2 cho vector 1D.
+
+    Args:
+        v (np.ndarray): Vector đầu vào cần chuẩn hóa.
+
+    Returns:
+        np.ndarray: Vector đã chia cho chuẩn Euclid ``max(1e-12, ||v||_2)``.
+    """
     return v / max(1e-12, np.linalg.norm(v))
 
 
 def teen_calibrate(
     c_n: np.ndarray, bases: np.ndarray, alpha: float, tau: float = TAU
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Eq. (5)-(7) của TEEN trên mặt phẳng 2D.
+    """Hiện thực hóa Eq. (5)-(7) của TEEN trên mặt phẳng 2D.
+
+    Args:
+        c_n (np.ndarray): Prototype thô của lớp mới trên mặt phẳng 2D, shape (2,).
+        bases (np.ndarray): Ma trận prototypes các lớp cơ sở, shape (B, 2).
+        alpha (float): Hệ số cường độ hiệu chuẩn trong đoạn ``[0, 1]``.
+        tau (float): Hệ số nhiệt độ phóng đại độ tương đồng Cosine (mặc định: ``TAU``).
 
     Returns:
-        (delta_c, c_bar, weights): delta_c chưa chuẩn hóa, c_bar đã chuẩn hóa L2.
+        Tuple[np.ndarray, np.ndarray, np.ndarray]: Bộ ``(delta_c, c_bar, weights)`` gồm
+            vector hiệu chuẩn ``delta_c`` chưa chuẩn hóa, ``c_bar`` đã chuẩn hóa L2 và
+            trọng số Softmax ``weights``.
     """
     c_n = normalize(c_n)
     sims = bases @ c_n * tau
@@ -79,7 +101,14 @@ def teen_calibrate(
 
 
 def draw_unit_circle(ax: plt.Axes) -> None:
-    """Vẽ siêu cầu đơn vị (đường tròn) và trục."""
+    """Vẽ siêu cầu đơn vị (đường tròn) và dấu tâm hệ trục lên đối tượng Axes.
+
+    Args:
+        ax (plt.Axes): Trục Matplotlib dùng để vẽ minh họa 2D.
+
+    Returns:
+        None
+    """
     ax.add_patch(Circle((0, 0), 1.0, fill=False, ls="--", lw=1.0, color=C_GREY, alpha=0.7))
     ax.plot([0], [0], "k+", ms=8)
     ax.set_aspect("equal")
@@ -90,7 +119,20 @@ def draw_unit_circle(ax: plt.Axes) -> None:
 
 def arrow(ax: plt.Axes, v: np.ndarray, color: str, lw: float = 2.2, ls: str = "-",
           start: np.ndarray = None, z: int = 5) -> None:
-    """Vẽ mũi tên từ ``start`` (mặc định gốc tọa độ) tới ``v``."""
+    """Vẽ mũi tên vector từ ``start`` (mặc định gốc tọa độ) tới ``v``.
+
+    Args:
+        ax (plt.Axes): Trục Matplotlib đích.
+        v (np.ndarray): Tọa độ điểm đầu mũi tên, shape (2,).
+        color (str): Mã màu của mũi tên.
+        lw (float): Độ dày nét vẽ (mặc định: 2.2).
+        ls (str): Kiểu nét vẽ (mặc định: ``"-"``).
+        start (np.ndarray): Điểm xuất phát; nếu ``None`` thì lấy gốc ``(0, 0)``.
+        z (int): Thứ tự lớp hiển thị ``zorder`` (mặc định: 5).
+
+    Returns:
+        None
+    """
     s = np.zeros(2) if start is None else start
     ax.annotate(
         "", xy=v, xytext=s,
@@ -101,7 +143,18 @@ def arrow(ax: plt.Axes, v: np.ndarray, color: str, lw: float = 2.2, ls: str = "-
 
 def angular_samples(rng: np.random.Generator, center_deg: float, spread_deg: float,
                     n: int) -> Tuple[np.ndarray, np.ndarray]:
-    """Sinh mẫu đặc trưng quanh một hướng (góc Gauss + nhiễu bán kính nhẹ)."""
+    """Sinh mẫu đặc trưng quanh một hướng (góc Gauss + nhiễu bán kính nhẹ).
+
+    Args:
+        rng (np.random.Generator): Bộ sinh số ngẫu nhiên NumPy.
+        center_deg (float): Góc trung tâm của cụm mẫu (độ).
+        spread_deg (float): Độ lệch chuẩn góc (độ).
+        n (int): Số điểm mẫu cần sinh.
+
+    Returns:
+        Tuple[np.ndarray, np.ndarray]: Bộ ``(pts, ang)`` gồm tọa độ 2D shape (n, 2)
+            và mảng góc tương ứng shape (n,).
+    """
     ang = rng.normal(center_deg, spread_deg, n)
     rad = rng.uniform(0.82, 1.08, n)
     pts = np.stack([np.cos(np.deg2rad(ang)), np.sin(np.deg2rad(ang))], 1) * rad[:, None]
@@ -112,7 +165,15 @@ def angular_samples(rng: np.random.Generator, center_deg: float, spread_deg: flo
 # Sơ đồ 1: OOD Vector Distortion
 # ----------------------------------------------------------------------------
 def plot_ood_distortion(out_path: str, stats: Dict) -> None:
-    """Sơ đồ 1: In-distribution vs OOD dưới phép hiệu chuẩn Eq. (5)-(7)."""
+    """Vẽ Sơ đồ 1: In-distribution vs OOD dưới phép hiệu chuẩn Eq. (5)-(7).
+
+    Args:
+        out_path (str): Đường dẫn lưu file ảnh PNG (300 DPI).
+        stats (Dict): Từ điển chứa giá trị ``s_max`` thực đo và W&B Run ID để chú thích.
+
+    Returns:
+        None
+    """
     rng = np.random.default_rng(2026)
     base_angles = np.array([35, 55, 75, 95, 115, 135])
     bases = np.stack([unit(a) for a in base_angles])
@@ -215,7 +276,15 @@ def plot_ood_distortion(out_path: str, stats: Dict) -> None:
 # Sơ đồ 2: Base–New Boundary Encroachment
 # ----------------------------------------------------------------------------
 def plot_boundary_encroachment(out_path: str, anatomy: Dict) -> None:
-    """Sơ đồ 2: dịch chuyển biên quyết định Cosine + số liệu thật Exp 2A."""
+    """Vẽ Sơ đồ 2: Dịch chuyển biên quyết định Cosine kết hợp số liệu thật Exp 2A.
+
+    Args:
+        out_path (str): Đường dẫn lưu file ảnh PNG (300 DPI).
+        anatomy (Dict): Dữ liệu JSON đọc từ ``exp2_tradeoff_anatomy.json``.
+
+    Returns:
+        None
+    """
     rng = np.random.default_rng(7)
     base_deg, est_deg, true_deg = 60.0, 125.0, 100.0
     alpha = 0.5
@@ -231,6 +300,15 @@ def plot_boundary_encroachment(out_path: str, anatomy: Dict) -> None:
     new_pts, new_ang = angular_samples(rng, true_deg, 15.0, 90)
 
     def pred_is_base(ang: np.ndarray, boundary: float) -> np.ndarray:
+        """Kiểm tra góc mẫu có nằm về phía lớp Base so với biên hay không.
+
+        Args:
+            ang (np.ndarray): Mảng góc cực của các điểm mẫu (độ).
+            boundary (float): Góc biên phân tách giữa lớp Base và lớp mới (độ).
+
+        Returns:
+            np.ndarray: Mặt nạ boolean cho biết mẫu được dự đoán là Base.
+        """
         return ang < boundary
 
     base_before = pred_is_base(base_ang, bound_old)
@@ -336,7 +414,15 @@ def plot_boundary_encroachment(out_path: str, anatomy: Dict) -> None:
 # Biểu đồ + bảng Exp 2C
 # ----------------------------------------------------------------------------
 def plot_exp2c(out_path: str, data: Dict) -> None:
-    """Biểu đồ 3 panel + bảng số liệu Session 8 cho Exp 2C."""
+    """Vẽ biểu đồ 3 panel kèm bảng số liệu Session 8 cho Exp 2C.
+
+    Args:
+        out_path (str): Đường dẫn lưu file ảnh PNG (300 DPI).
+        data (Dict): Dữ liệu JSON đọc từ ``exp2_adaptive_gate.json``.
+
+    Returns:
+        None
+    """
     meta = data["metadata"]
     cifar = data["results"]["cifar100"]
     svhn = data["results"]["svhn_ood"]
@@ -490,13 +576,28 @@ def plot_exp2c(out_path: str, data: Dict) -> None:
 
 
 def load_json(path: str) -> Dict:
-    """Đọc file JSON (UTF-8)."""
+    """Đọc và giải mã file JSON mã hóa UTF-8.
+
+    Args:
+        path (str): Đường dẫn tới file JSON cần đọc.
+
+    Returns:
+        Dict: Từ điển dữ liệu đã được parse từ file JSON.
+    """
     with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
 
 
 def main(args: argparse.Namespace) -> None:
-    """Sinh 3 hình cho Poster từ ``poster/results``."""
+    """Sinh 3 hình minh họa và biểu đồ Exp 2C cho Poster từ ``poster/results``.
+
+    Args:
+        args (argparse.Namespace): Các tham số cấu hình dòng lệnh (``results_dir``,
+            ``out_dir``).
+
+    Returns:
+        None
+    """
     os.makedirs(args.out_dir, exist_ok=True)
     rd = args.results_dir
 

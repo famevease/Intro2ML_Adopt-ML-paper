@@ -200,7 +200,7 @@
   * [ ] *Hiên:* Chỉnh sửa bố cục, khoảng thở, căn gióng trên Poster theo feedback ngày `02/12`; cập nhật `README.md` (mục Lab 2, bảng W&B Mapping Table cho `exp1a`, `exp1b`, `exp2a`, `exp2b`, `exp2c` và lệnh CLI).
     * *Input:* Feedback Checkpoint 2, `poster/results/summary.md`, `poster/poster_Group05_TEEN.pptx`.
     * *Output & Lưu trữ:* `poster/poster_Group05_TEEN.pptx` (bản hoàn thiện) và `README.md` (commit Git).
-  * [ ] *Long:* Kiểm tra lại toàn bộ docstrings PEP8 cho 3 script mới, cập nhật `requirements.txt` (nếu có), và dọn sạch file tạm khỏi repo.
+  * [x] *Long:* Kiểm tra lại toàn bộ docstrings PEP8 cho 3 script mới, cập nhật `requirements.txt` (nếu có), và dọn sạch file tạm khỏi repo.
     * *Input:* Toàn bộ thư mục `src/`, `requirements.txt`.
     * *Output & Lưu trữ:* Repo sạch sẽ sẵn sàng cho Audit Gate.
 

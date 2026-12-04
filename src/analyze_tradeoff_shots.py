@@ -6,7 +6,7 @@ from typing import Dict, List
 import numpy as np
 import torch
 import torch.nn.functional as F
-from torch.utils.data import DataLoader, Dataset, Subset
+from torch.utils.data import DataLoader, Subset
 import wandb
 
 from src.calibration import calibrate_new_prototypes, compute_raw_prototypes
@@ -168,7 +168,20 @@ def run_exp2a_tradeoff_anatomy(
     batch_size: int,
     device: torch.device,
 ) -> Dict:
-    """Thực nghiệm 2A: Giải phẫu FNR/FPR, TBR/TNR và R->W vs W->R theo alpha."""
+    """Thực nghiệm 2A: Giải phẫu FNR/FPR, TBR/TNR và R->W vs W->R theo alpha.
+
+    Args:
+        model (ResNet20CIFAR): Mô hình ResNet-20 đã nạp trọng số và khóa ``eval()``.
+        dataset (CIFARDatasetFSCIL): Bộ quản lý dữ liệu CIFAR-100 theo phiên FSCIL.
+        base_prototypes (torch.Tensor): Prototypes của 60 lớp cơ sở, shape (60, 64).
+        alphas (List[float]): Danh sách giá trị ``alpha`` cần quét (bắt đầu từ ``0.0``).
+        tau (float): Hệ số nhiệt độ Cosine/Softmax (mặc định: 16.0).
+        batch_size (int): Kích thước batch khi suy luận.
+        device (torch.device): Thiết bị tính toán (cuda hoặc cpu).
+
+    Returns:
+        Dict: Kết quả chi tiết theo từng mức ``alpha`` và từng session (``session_1..8``).
+    """
     base_norm = F.normalize(base_prototypes, p=2, dim=1)
 
     # Trích xuất sẵn raw prototypes 5-shot cho 8 incremental sessions
@@ -253,7 +266,22 @@ def run_exp2b_kshot_sweep(
     batch_size: int,
     device: torch.device,
 ) -> Dict:
-    """Thực nghiệm 2B: Khảo sát độ nhạy cỡ mẫu K-shot (K in {1, 3, 5, 10, 20, 50})."""
+    """Thực nghiệm 2B: Khảo sát độ nhạy cỡ mẫu K-shot (K in {1, 3, 5, 10, 20, 50}).
+
+    Args:
+        model (ResNet20CIFAR): Mô hình ResNet-20 đã nạp trọng số và khóa ``eval()``.
+        dataset (CIFARDatasetFSCIL): Bộ quản lý dữ liệu CIFAR-100 theo phiên FSCIL.
+        base_prototypes (torch.Tensor): Prototypes của 60 lớp cơ sở, shape (60, 64).
+        shots_grid (List[int]): Danh sách số lượng ảnh mẫu ``K`` mỗi lớp mới cần khảo sát.
+        alphas (List[float]): Danh sách cường độ hiệu chuẩn ``alpha`` (bắt đầu từ ``0.0``).
+        tau (float): Hệ số nhiệt độ Cosine/Softmax (mặc định: 16.0).
+        batch_size (int): Kích thước batch khi suy luận.
+        device (torch.device): Thiết bị tính toán (cuda hoặc cpu).
+
+    Returns:
+        Dict: Kết quả theo từng giá trị ``K`` và từng mức ``alpha`` (gồm ``session_8``
+            và ``trajectory`` qua 8 phiên).
+    """
     base_norm = F.normalize(base_prototypes, p=2, dim=1)
 
     # Tính Acc Session 0 cố định để đo PD
@@ -342,7 +370,16 @@ def run_exp2b_kshot_sweep(
 
 
 def main(args: argparse.Namespace) -> None:
-    """Điều phối chạy Thực nghiệm 2A & 2B, log lên W&B và xuất JSON chuẩn."""
+    """Điều phối chạy Thực nghiệm 2A & 2B, log lên W&B và xuất JSON chuẩn.
+
+    Args:
+        args (argparse.Namespace): Các tham số cấu hình dòng lệnh (``data_dir``,
+            ``ckpt_path``, ``output_dir``, ``batch_size``, ``tau``, ``seed``,
+            ``wandb_entity``, ``wandb_project``).
+
+    Returns:
+        None
+    """
     seed_everything(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
