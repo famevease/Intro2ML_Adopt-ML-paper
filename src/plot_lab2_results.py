@@ -220,7 +220,7 @@ def plot_exp1a_ood_spectrum(
         )
 
     ax2.set_ylim(min(delta_90) - 5.0, max(delta_90) + 4.8)
-    ax2.set_title("(b) Calibration Shift at α = 0.9 (High Cosine s_max)", fontsize=12.5, pad=10)
+    ax2.set_title(r"(b) Calibration Shift at $\alpha = 0.9$ by Mean $s_n^{\max}$", fontsize=12.5, pad=10)
     ax2.set_ylabel("ΔNAcc at α = 0.9 (percentage points)")
 
     fig.suptitle(

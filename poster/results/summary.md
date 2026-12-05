@@ -11,6 +11,7 @@ All experiments reuse `base_model.pth` from W&B run [`7p556r1c`](https://wandb.a
 | **Exp 1B (Semantic Quartiles)** | `src/stress_test_ood.py` | `exp1_semantic_split.json` | `jr6ytj49` | https://wandb.ai/tghien/Intro2ML-Group05/runs/jr6ytj49 |
 | **Exp 2A (Trade-off Anatomy)** | `src/analyze_tradeoff_shots.py` | `exp2_tradeoff_anatomy.json` | `bl61zi4w` | https://wandb.ai/tghien/Intro2ML-Group05/runs/bl61zi4w |
 | **Exp 2B (K-Shot Sweep)** | `src/analyze_tradeoff_shots.py` | `exp2_kshot_sweep.json` | `bl61zi4w` | https://wandb.ai/tghien/Intro2ML-Group05/runs/bl61zi4w |
+| **Exp 2C (Adaptive Gate $\alpha_n$)** | `src/adaptive_calibration.py` | `exp2_adaptive_gate.json` | `t5t1js8m` | https://wandb.ai/tghien/Intro2ML-Group05/runs/t5t1js8m |
 
 ---
 
@@ -91,3 +92,28 @@ All experiments reuse `base_model.pth` from W&B run [`7p556r1c`](https://wandb.a
 | `10` | `15.30%` | `15.75% (+0.45)` | `17.10% (+1.80)` | `17.13% (+1.83)` |
 | `20` | `17.82%` | `18.45% (+0.63)` | `19.00% (+1.18)` | `18.57% (+0.75)` |
 | `50` | `20.87%` | `20.90% (+0.03)` | `20.62% (-0.25)` | `20.00% (-0.87)` |
+
+---
+
+## 6. Exp 2C: Similarity-Gated Adaptive $\alpha_n$ (`t5t1js8m`)
+
+Configuration: $\alpha_0 = 0.5$, $\gamma = 0.78$, $\tau = 16.0$, `seed = 2026` (SVHN seeds: `2026, 2027, 2028`).
+
+### 6.1. CIFAR-100 Session 8 (`AvgAcc` / `NAcc`, %)
+
+| Method | $K = 5$ (`Avg` / `New`) | $K = 20$ (`Avg` / `New`) | $K = 50$ (`Avg` / `New`) | Mean $\alpha_n$ ($K=5 / 20 / 50$) |
+| :--- | :---: | :---: | :---: | :---: |
+| $\alpha = 0$ (NCM) | `45.03` / `11.40` | `46.94` / `17.82` | **`47.77`** / `20.87` | `0.000 / 0.000 / 0.000` |
+| TEEN $\alpha = 0.1$ | **`45.07`** / `11.95` | `47.03` / `18.45` | `47.73` / `20.90` | `0.100 / 0.100 / 0.100` |
+| TEEN $\alpha = 0.5$ | `44.54` / `14.27` | `46.14` / `19.00` | `46.82` / `20.62` | `0.500 / 0.500 / 0.500` |
+| **Adaptive $\alpha_n$** | `45.04` / `12.35` | **`47.12`** / `18.57` | `47.75` / `20.93` | `0.077 / 0.049 / 0.035` |
+
+### 6.2. Cross-Domain SVHN OOD (2 Sessions 5-Way 5-Shot, 3 Seeds)
+
+| Method | Mean $s_n^{\max}$ | Mean $\alpha_n$ | `BAcc` (%) | `NAcc` (%) | `AvgAcc` (%) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| $\alpha = 0$ (NCM) | `0.7620` | `0.000` | `70.45 ± 0.04` | `13.01 ± 1.56` | `23.77 ± 1.27` |
+| TEEN $\alpha = 0.1$ | `0.7620` | `0.100` | `70.41 ± 0.05` | `13.36 ± 1.49` | `24.05 ± 1.20` |
+| TEEN $\alpha = 0.5$ | `0.7620` | `0.500` | `70.01 ± 0.04` | `14.49 ± 1.41` | `24.89 ± 1.15` |
+| TEEN $\alpha = 0.7$ | `0.7620` | `0.700` | `69.64 ± 0.07` | `14.71 ± 1.65` | `25.00 ± 1.35` |
+| **Adaptive $\alpha_n$** | `0.7620` | `0.038` | `70.41 ± 0.05` | `13.21 ± 1.38` | `23.93 ± 1.12` |

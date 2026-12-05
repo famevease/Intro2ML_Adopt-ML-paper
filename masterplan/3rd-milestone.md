@@ -183,7 +183,7 @@
   * [x] *Hiên:* Thay toàn bộ `[TEMPLATE: ...]` trong `poster/notes.md` bằng số liệu thật từ `poster/results/summary.md`, sau đó lắp ráp toàn bộ chữ, sơ đồ tự vẽ, biểu đồ và QR Code (GitHub + W&B) vào file `.pptx`.
     * *Input:* `poster/notes.md`, `poster/results/summary.md`, toàn bộ ảnh trong `poster/assets/`.
     * *Output & Lưu trữ:* `poster/notes.md` (đã điền đủ số thật + Run ID) và `poster/poster_Group05_TEEN.pptx` bản nháp v1.
-  * [ ] *Long:* Đối chiếu chéo 100% số liệu, Run ID W&B và công thức trên bản nháp v1 với `poster/results/summary.md`.
+  * [x] *Long:* Đối chiếu chéo 100% số liệu, Run ID W&B và công thức trên bản nháp v1 với `poster/results/summary.md`.
     * *Input:* `poster/poster_Group05_TEEN.pptx` (v1), `poster/results/summary.md`.
     * *Output & Lưu trữ:* Danh sách chỉnh sửa lỗi số liệu/nhãn trục (nếu có) gửi lại Hiên.
 

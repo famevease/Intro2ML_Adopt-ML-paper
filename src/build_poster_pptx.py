@@ -619,8 +619,8 @@ def main(out: str = "poster/poster_Group05_TEEN.pptx") -> None:
         [B("• Shot-count blindness & pre-train sensitivity: "), N("fixed "), mi("α"), N(" ignores "),
          MSeq(mp("Cov"), MDelim(C_N), mp(" = "), MFrac(SIGMA_N, mi("K"))), N(" shrinking with "), mi("K"),
          N(", and NAcc depends on the hidden Session 0 budget (600 vs. 100 epochs: 22.40% vs. 11.95%).")],
-        [B("→ Predictions tested (Exp 2A/2B): "), B("(1) confirmed: "), N("Base R→W 0.38% → 6.72% and FNR 10.23% → 21.50% as "),
-         MSeq(mi("α"), mp(" : 0.1 → 0.9")), N(". "), B("(2) confirmed: "), N("NAcc gain of fixed "), mi("α"),
+        [B("→ Predictions tested (Exp 2A/2B): "), B("(1) confirmed: "), N("Base R→W 0.00% → 6.72% and FNR 10.23% → 21.50% as "),
+         MSeq(mi("α"), mp(" : 0.0 → 0.9")), N(". "), B("(2) confirmed: "), N("NAcc gain of fixed "), mi("α"),
          N(" inverts at "), MSeq(mi("K"), mp("=50")), N(" (−0.25 / −0.87 pp for "), MSeq(mi("α"), mp("=0.5 / 0.7")), N(").")],
     ], max_pt=12.5)
     add_pic_fit(slide, f"{assets}/diagram_boundary_encroachment.png", 1.5, P2 + 7.8, 18.9, 8.9)
@@ -750,7 +750,7 @@ def main(out: str = "poster/poster_Group05_TEEN.pptx") -> None:
         [B("• Self-shrinking: "), N("mean "), ALPHA_N, N(f" decays {a5:.3f} → {a20:.3f} → {a50:.3f} as "),
          mi("K"), N(" grows, and 0.038 on SVHN.")],
         [B("• Honest limits: "), N("on SVHN it matches "), MSeq(mi("α"), mp("=0")),
-         N(" (23.93 vs. 23.77) and forgoes +1.2 pp of fixed "), MSeq(mi("α"), mp("≥0.5")),
+         N(" (23.93 vs. 23.77) and forgoes +0.96–1.07 pp of fixed "), MSeq(mi("α"), mp("≥0.5")),
          N("; not yet tested on MNIST/FashionMNIST; depends on "), mi("γ"), N(".")],
     ], max_pt=10.0)
 
