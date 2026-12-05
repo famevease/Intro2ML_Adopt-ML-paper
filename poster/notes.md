@@ -4,7 +4,9 @@
 * **Target Deliverable:** Single-slide Portrait A2 Poster (`42.0 cm × 59.4 cm` / `16.54 in × 23.39 in`, `.pptx`, English)
 * **W&B Public Project:** `https://wandb.ai/tghien/Intro2ML-Group05`
 * **Lab 1 Anchor Runs:** Base `7p556r1c` | Incremental `mq51zgks` | Sensitivity Sweep `phq5eqnt`
-* **Lab 2 Tag Convention:** `tags=["lab2", ...]` *(All `[TEMPLATE: ...]` / `[LAB2_RUN_ID_*]` items below are placeholders and MUST be replaced with real Lab 2 measurements and W&B Run IDs)*
+* **Lab 2 Tag Convention:** `tags=["lab2", ...]` *(All Lab 2 numbers/Run IDs below are filled from `poster/results/summary.md` and `poster/results/exp2_adaptive_gate.json`; base checkpoint = run `7p556r1c`, `seed=2026`, `tau=16.0`)*
+* **Lab 2 W&B Runs (public, project `Intro2ML-Group05`):** Exp 1A/1B `jr6ytj49` · Exp 1A-Ext (FashionMNIST, MNIST) `60ni2lq8` · Exp 2A/2B `bl61zi4w` · Exp 2C `t5t1js8m` (`tags=["lab2", "adaptive-gate"]`)
+* **QR targets on poster:** GitHub `https://github.com/famevease/Intro2ML_Adopt-ML-paper` · W&B `https://wandb.ai/tghien/Intro2ML-Group05`
 
 ---
 
@@ -68,10 +70,12 @@
 
 #### B. Deep M3 Theoretical Critique Notes (For Oral Defense & Poster Synthesis)
 * **Hidden Assumption Exposed:** The authors claim the frozen encoder is an *"off-the-shelf semantic bridge"* (Sec. 1 & App. A.1). This only holds when novel classes recombine visual primitives already separated during supervised Cross-Entropy training on $D_0$. Under domain shift (e.g., street digits, medical scans, textures), $\phi_\theta$ maps novel samples to arbitrary low-margin regions where cosine similarity reflects low-level clutter rather than semantics.
-* **Objective Mismatch:** Eq. (4)–(7) has **no rejection threshold or similarity gate**; it treats a high-similarity class (e.g., `[TEMPLATE ILLUSTRATIVE: s_n^max = 0.85]`) identically to a low-similarity/OOD class (e.g., `[TEMPLATE ILLUSTRATIVE: s_n^max = 0.12]`) *(replace these illustrative values with actual min/max $s_n^{\max}$ measured in Exp 1A/1B)*.
+* **Objective Mismatch:** Eq. (4)–(7) has **no rejection threshold or similarity gate**; it treats a high-similarity class (measured $s_n^{\max}$ over the 40 CIFAR-100 novel classes: min `0.60`, mean `0.78`, max `0.96`) identically to an OOD class (mean $s_n^{\max}$: SVHN `0.762`, MNIST `0.721`, FashionMNIST `0.699`).
 * **Link to Lab 2 (`src/stress_test_ood.py`, `tags=["lab2", "ood"]`):**
-  * **Exp 1A (Cross-Domain OOD):** Base Session = CIFAR-100 (`7p556r1c`, 60 object classes); Incremental Sessions = **SVHN** (10 street-digit classes, native $32\times 32$ RGB, 5-shot). Measure `NAcc`, `AvgAcc`, and `HMean` across $\alpha \in \{0.0, 0.1, 0.3, 0.5, 0.7, 0.9\}$ (`[TEMPLATE: LAB2_RUN_ID_1A]`).
-  * **Exp 1B (Controlled Semantic-Distance Split on CIFAR-100):** Partition the 40 incremental CIFAR-100 classes into quartiles by $s_n^{\max} = \max_b \cos(\mathbf{c}_n, \mathbf{c}_b)$ and plot calibration gain $\Delta\text{NAcc}(\alpha) = \text{NAcc}(\alpha) - \text{NAcc}(0)$ vs. semantic similarity (`[TEMPLATE: LAB2_RUN_ID_1B]`).
+  * **Exp 1A (Cross-Domain OOD):** Base Session = CIFAR-100 (`7p556r1c`, 60 object classes); Incremental Sessions = **SVHN** (10 street-digit classes, native $32\times 32$ RGB, 5-shot). Measure `NAcc`, `AvgAcc`, and `HMean` across $\alpha \in \{0.0, 0.1, 0.3, 0.5, 0.7, 0.9\}$ (Run `jr6ytj49`; extreme grayscale OOD FashionMNIST/MNIST in Run `60ni2lq8`).
+    * **Measured result (`summary.md` §2):** SVHN is **not** harmed: `NAcc` `13.01%` ($\alpha=0$) → `14.49%` ($\alpha=0.5$, `+1.49 pp`), peak `+1.71 pp` at $\alpha=0.7$, `BAcc` `70.45% → 69.64%`. Negative calibration appears only on grayscale OOD: FashionMNIST `ΔNAcc` `-2.67 pp` ($\alpha=0.5$) / `-11.71 pp` ($\alpha=0.9$); MNIST `-2.18 pp` / `-14.86 pp`; `ΔAvgAcc` `-1.89`/`-7.90` (Fashion) and `-1.53`/`-9.64` (MNIST). **Verdict: prediction confirmed for extreme OOD, refuted for SVHN** (SVHN stays semantically "close enough", mean $s_n^{\max}=0.762$).
+  * **Exp 1B (Controlled Semantic-Distance Split on CIFAR-100):** Partition the 40 incremental CIFAR-100 classes into quartiles by $s_n^{\max} = \max_b \cos(\mathbf{c}_n, \mathbf{c}_b)$ and plot calibration gain $\Delta\text{NAcc}(\alpha) = \text{NAcc}(\alpha) - \text{NAcc}(0)$ vs. semantic similarity (Run `jr6ytj49`).
+    * **Measured result (`summary.md` §3):** `ΔNAcc` at $\alpha=0.7$: Q1 (`s=0.676`) `+2.6`, Q2 (`s=0.758`) `+0.3`, Q3 (`s=0.810`) `+3.6`, Q4 (`s=0.884`) `+6.6 pp`. Gains grow with similarity (Q4 vs. Q1: `+6.6` vs. `+2.6 pp`) but never turn negative inside CIFAR-100 → no collapse within the same domain; the tipping point only appears under cross-domain grayscale OOD (Exp 1A).
 
 ---
 
@@ -94,9 +98,11 @@
 * **Why Constant $\alpha$ Violates Bias-Variance Optimality:** Under James-Stein shrinkage, optimal shrinkage intensity scales inversely with sample count ($\propto \frac{\sigma^2 / K}{\|\mu_n - \Delta c_n\|^2}$). Fixing $\alpha$ across all $K$ and all base-separability regimes violates this principle.
 * **Complexity & Generality Limits:** While incremental calibration is $\mathcal{O}(1)$ in backpropagation, prototype matching still scales as $\mathcal{O}(B \cdot d)$ per novel class and $\mathcal{O}((B + \sum C_i)\cdot d)$ at inference, and all empirical validation in the paper is restricted to same-domain, fixed $K=5$-shot benchmarks.
 * **Link to Lab 2 (`src/analyze_tradeoff_shots.py` & `src/adaptive_calibration.py`, `tags=["lab2", ...]`):**
-  * **Exp 2A (Confusion & Transition Anatomy):** Compute paper Eq. (2)–(3) (`FNR`, `FPR`, `TBR`, `TNR`) and transition ratios (`UC`, `W→R`, `R→W`) across $\alpha \in [0.0, 0.9]$ on CIFAR-100 (`[TEMPLATE: LAB2_RUN_ID_2A]`).
-  * **Exp 2B ($K$-Shot Sensitivity Sweep):** Evaluate $K \in \{1, 3, 5, 10, 20, 50\}$ comparing $\alpha = 0.0$ vs. $\alpha \in \{0.1, 0.5, 0.7\}$ (`[TEMPLATE: LAB2_RUN_ID_2B]`).
-  * **Exp 2C (Replacement Baseline — Similarity-Gated Adaptive $\alpha_n$):** Test a simple non-parametric fix on both CIFAR-100 and SVHN OOD (`[TEMPLATE: LAB2_RUN_ID_2C]`).
+  * **Exp 2A (Confusion & Transition Anatomy):** Compute paper Eq. (2)–(3) (`FNR`, `FPR`, `TBR`, `TNR`) and transition ratios (`UC`, `W→R`, `R→W`) across $\alpha \in [0.0, 0.9]$ on CIFAR-100 (Run `bl61zi4w`).
+    * **Measured result (`summary.md` §4, Session 8):** from $\alpha=0.1$ to $0.9$ Base `R→W` rises monotonically `0.38% → 6.72%` and `FNR` `10.23% → 21.50%` while Novel `W→R` rises `1.00% → 7.40%`; `BAcc` `67.45% → 61.35%` vs. `NAcc` `11.40% → 14.43%`. At $\alpha=0.5$: net `-164` base images vs. `+115` novel images (`AvgAcc` `-0.49 pp`). **Verdict: Prediction 1 confirmed.**
+  * **Exp 2B ($K$-Shot Sensitivity Sweep):** Evaluate $K \in \{1, 3, 5, 10, 20, 50\}$ comparing $\alpha = 0.0$ vs. $\alpha \in \{0.1, 0.5, 0.7\}$ (Run `bl61zi4w`).
+    * **Measured result (`summary.md` §5, Session 8 `NAcc`):** gain of $\alpha=0.7$ shrinks `+4.03` (K=1) → `+3.28` (K=5) → `+1.83` (K=10) → `+0.75` (K=20) → **`-0.87 pp`** (K=50); $\alpha=0.5$: `+2.97 → +1.18 → -0.25 pp`; $\alpha=0.1$ stays within `+0.03…+0.71 pp`. `NAcc` crossover $K^*\in(20, 50]$ for $\alpha\ge 0.5$; `AvgAcc` of $\alpha=0.5/0.7$ is already below $\alpha=0$ at every $K$ (`-0.49…-0.95` / `-1.31…-1.95 pp`). **Verdict: Prediction 2 confirmed.**
+  * **Exp 2C (Replacement Baseline — Similarity-Gated Adaptive $\alpha_n$):** Test a simple non-parametric fix on both CIFAR-100 and SVHN OOD (Run `t5t1js8m`, $\alpha_0=0.5$, $\gamma=0.78$; `poster/results/exp2_adaptive_gate.json`).
 
 ---
 
@@ -106,9 +112,9 @@
 
 ### Direction 1: Similarity-Gated & Sample-Aware Adaptive Calibration ($\alpha_n$)
 * **Poster Copy (Concise + Formula):**
-  * **Motivation:** Replace TEEN's blind global $\alpha$ with a closed-form, class-specific shrinkage coefficient $\alpha_n$ modulated by (i) **semantic confidence** $s_n^{\max} = \max_b \cos(\mathbf{c}_n, \mathbf{c}_b)$ (or normalized weight entropy $1 - H(\mathbf{w}_n)/\log B$) and (ii) **support sample count** $K_n$ *(proposed template formula — finalize exact gating form/threshold $\gamma$ after Exp 2C)*:
+  * **Motivation:** Replace TEEN's blind global $\alpha$ with a closed-form, class-specific shrinkage coefficient $\alpha_n$ modulated by (i) **semantic confidence** $s_n^{\max} = \max_b \cos(\mathbf{c}_n, \mathbf{c}_b)$ (or normalized weight entropy $1 - H(\mathbf{w}_n)/\log B$) and (ii) **support sample count** $K_n$ *(finalized after Exp 2C: $\alpha_0=0.5$, $\gamma=0.78$ ≈ mean $s_n^{\max}$ of CIFAR-100 novel classes)*:
     $$\alpha_n = \alpha_0 \cdot \text{clip}\!\left(\frac{s_n^{\max} - \gamma}{1 - \gamma},\, 0,\, 1\right) \cdot \min\!\left(1,\, \sqrt{\frac{5}{K_n}}\right)$$
-  * **Expected Effect & Preliminary Validation (Lab 2 Exp 2C):** Automatically gates $\alpha_n \to 0$ on OOD/orthogonal classes (eliminating negative transfer on SVHN) and decays shrinkage as $K_n$ increases, while preserving TEEN's gains on same-domain 5-shot tasks (`[TEMPLATE: LAB2_RUN_ID_2C + measured numbers]`).
+  * **Expected Effect & Preliminary Validation (Lab 2 Exp 2C):** Run `t5t1js8m` (Session 8, `AvgAcc`): the gate removes the `AvgAcc` loss of fixed $\alpha=0.5$ (`-0.49 / -0.80 / -0.95 pp` at K=5/20/50) → adaptive `+0.01 / +0.18 / -0.02 pp` vs. $\alpha=0$ (`45.04 / 47.12 / 47.75%`; best of all methods at K=20), always within `0.03 pp` of the best fixed choice; mean $\alpha_n$ self-shrinks `0.077 → 0.049 → 0.035` (K=5/20/50). On SVHN mean $\alpha_n=0.038$: `AvgAcc` `23.93%` ≈ $\alpha=0$ (`23.77%`) but below fixed $\alpha\ge 0.5$ (`24.89–25.00%`), because SVHN is not harmed by TEEN (Exp 1A). **Honest limits:** the gate is not yet evaluated on MNIST/FashionMNIST (where $\alpha>0$ actually hurts), and it relies on the threshold $\gamma$ and on the cosine-space quality of the Session 0 backbone.
 
 ### Direction 2: Margin-Preserving & Inter-Session Prototype Calibration
 * **Poster Copy (Concise):**
@@ -134,15 +140,15 @@
 │ [PAIR 1 — LEFT: M3 LIMITATION 1]     │ [PAIR 1 — RIGHT: LAB 2 EMPIRICS]     │
 │ Semantic Overlap & Sum-to-One        │ Exp 1A: SVHN Cross-Domain OOD Plot   │
 │ Softmax Forcing (No OOD Rejection)   │ Exp 1B: CIFAR-100 Sim-Quartile Plot  │
-│ + Self-drawn 2D Hypersphere Diagram  │ + W&B Run IDs [TEMPLATE: 1A, 1B]   │
+│ + Self-drawn 2D Hypersphere Diagram  │ + W&B Runs jr6ytj49, 60ni2lq8      │
 ├──────────────────────────────────────┼──────────────────────────────────────┤
 │ [PAIR 2 — LEFT: M3 LIMITATION 2]     │ [PAIR 2 — RIGHT: LAB 2 EMPIRICS]     │
 │ Base-New Paradox (R->W vs W->R) &    │ Exp 2A: FNR/FPR & R->W vs W->R Curve │
 │ Shot-Count Blindness (Fixed alpha)   │ Exp 2B: K-Shot Crossover (K=1..50)   │
-│ + Self-drawn Boundary Encroachment   │ + W&B Run IDs [TEMPLATE: 2A, 2B]   │
+│ + Self-drawn Boundary Encroachment   │ + W&B Run bl61zi4w                │
 ├──────────────────────────────────────┴──────────────────────────────────────┤
 │ [BOTTOM ROW: 2 FUTURE DIRECTIONS + PRELIMINARY REPLACEMENT BASELINE]        │
-│  • Dir 1: Similarity-Gated Adaptive alpha_n  | Exp 2C Table [TEMPLATE: 2C]  │
+│  • Dir 1: Similarity-Gated Adaptive alpha_n  | Exp 2C Run t5t1js8m      │
 │  • Dir 2: Margin-Preserving & Inter-Session  | IEEE Footnote References     │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
