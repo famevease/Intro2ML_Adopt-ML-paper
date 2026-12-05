@@ -23,6 +23,7 @@ from lxml import etree
 from PIL import Image, ImageFont
 from pptx import Presentation
 from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Pt
 
@@ -423,6 +424,21 @@ def place(shape, left, top, width, height) -> None:
     shape.width, shape.height = int(width * CM), int(height * CM)
 
 
+def sync_header_corners(card, header) -> None:
+    """Bo 2 góc trên của thanh tiêu đề trùng khớp tuyệt đối với bán kính bo góc của Card."""
+    radius = card.adjustments[0] * min(card.width, card.height)
+    adj1 = min(0.5, radius / min(header.width, header.height))
+    prst_geom = header._element.spPr.prstGeom
+    prst_geom.set("prst", "round2SameRect")
+    av_lst = prst_geom.find(f"{A}avLst")
+    if av_lst is None:
+        av_lst = etree.SubElement(prst_geom, f"{A}avLst")
+    for ch in list(av_lst):
+        av_lst.remove(ch)
+    etree.SubElement(av_lst, f"{A}gd", name="adj1", fmla=f"val {int(round(adj1 * 100000))}")
+    etree.SubElement(av_lst, f"{A}gd", name="adj2", fmla="val 0")
+
+
 def add_pic_fit(slide, path, box_left, box_top, box_w, box_h):
     iw, ih = Image.open(path).size
     scale = min(box_w / iw, box_h / ih)
@@ -763,6 +779,21 @@ def main(out: str = "poster/poster_Group05_TEEN.pptx") -> None:
     # 6. References
     place(sh["IEEE References Card"], 1.2, 56.6, 39.6, 1.8)
     place(sh["IEEE References Text"], 1.4, 56.65, 39.2, 1.7)
+
+    # Đồng bộ bán kính bo 2 góc trên của toàn bộ 10 thanh Header khớp tuyệt đối với Card
+    for card_name, hdr_name in [
+        ("Method Card", "Method Card Header"),
+        ("Strength 1 Card", "Strength 1 Header"),
+        ("Strength 2 Card", "Strength 2 Header"),
+        ("Strength 3 Card", "Strength 3 Header"),
+        ("Pair 1 Left Card", "Pair 1 Left Header"),
+        ("Pair 1 Right Card", "Pair 1 Right Header"),
+        ("Pair 2 Left Card", "Pair 2 Left Header"),
+        ("Pair 2 Right Card", "Pair 2 Right Header"),
+        ("Future Directions Card", "Future Directions Header"),
+        ("Exp 2C Card", "Exp 2C Header"),
+    ]:
+        sync_header_corners(sh[card_name], sh[hdr_name])
 
     prs.save(out)
     print("Saved", out)

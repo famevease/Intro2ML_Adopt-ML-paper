@@ -197,7 +197,7 @@
 ### Chặng 3: Tinh chỉnh, Cập nhật README, Audit Gate & Nộp Bài (`03/12 – 05/12`)
 
 * **Ngày 03/12 (Thứ Năm) — Tinh chỉnh Poster & Cập nhật `README.md`:**
-  * [ ] *Hiên:* Chỉnh sửa bố cục, khoảng thở, căn gióng trên Poster theo feedback ngày `02/12`; cập nhật `README.md` (mục Lab 2, bảng W&B Mapping Table cho `exp1a`, `exp1b`, `exp2a`, `exp2b`, `exp2c` và lệnh CLI).
+  * [x] *Hiên:* Chỉnh sửa bố cục, khoảng thở, căn gióng trên Poster theo feedback ngày `02/12`; cập nhật `README.md` (mục Lab 2, bảng W&B Mapping Table cho `exp1a`, `exp1b`, `exp2a`, `exp2b`, `exp2c` và lệnh CLI).
     * *Input:* Feedback Checkpoint 2, `poster/results/summary.md`, `poster/poster_Group05_TEEN.pptx`.
     * *Output & Lưu trữ:* `poster/poster_Group05_TEEN.pptx` (bản hoàn thiện) và `README.md` (commit Git).
   * [x] *Long:* Kiểm tra lại toàn bộ docstrings PEP8 cho 3 script mới, cập nhật `requirements.txt` (nếu có), và dọn sạch file tạm khỏi repo.
@@ -221,13 +221,13 @@
 
 ## V. BẢNG KIỂM TRA CHẤT LƯỢNG TRƯỚC KHI NỘP (AUDIT GATE — `04/12/2026`)
 
-* [ ] **Định dạng file Poster:** Đúng **1 file `.pptx`** duy nhất, chứa **đúng 1 slide**.
-* [ ] **Kích thước chuẩn A2 dọc:** Kiểm tra *Slide Size → Custom* đúng Portrait `42.0 cm × 59.4 cm` (`16.54 in × 23.39 in`).
-* [ ] **Đủ tiêu chuẩn M3:** Có ít nhất **3 Điểm mạnh** (dẫn chứng cụ thể), **2 Hạn chế lý thuyết** (lập luận chặt chẽ), và **2 Hướng phát triển tương lai**.
-* [ ] **Liên kết 1-1 M3 ↔ Lab 2:** Mỗi hạn chế lý thuyết nằm ngay cạnh biểu đồ/bảng thực nghiệm chứng minh cho chính điểm yếu đó.
-* [ ] **Truy vết W&B 100%:** Mọi số liệu Lab 1 & Lab 2 trên poster đều có Run ID / Link dẫn trực tiếp về project công khai `Intro2ML-Group05`; các run Lab 2 có tag riêng (`lab2`).
-* [ ] **Tính liêm chính & Thẩm mỹ:** 100% sơ đồ và biểu đồ do nhóm tự vẽ/tự chạy (không cắt dán hình paper), chữ to rõ đọc được ở khoảng cách trình bày poster.
-* [ ] **GitHub Repository Public:** Kiểm tra ở trình duyệt ẩn danh thấy repo public, `README.md` có đầy đủ Mapping Table Lab 1 + Lab 2 và lệnh CLI chạy lại được với `seed=2026`.
+* [x] **Định dạng file Poster:** Đúng **1 file `.pptx`** duy nhất, chứa **đúng 1 slide**.
+* [x] **Kích thước chuẩn A2 dọc:** Kiểm tra *Slide Size → Custom* đúng Portrait `42.0 cm × 59.4 cm` (`16.54 in × 23.39 in`).
+* [x] **Đủ tiêu chuẩn M3:** Có ít nhất **3 Điểm mạnh** (dẫn chứng cụ thể), **2 Hạn chế lý thuyết** (lập luận chặt chẽ), và **2 Hướng phát triển tương lai**.
+* [x] **Liên kết 1-1 M3 ↔ Lab 2:** Mỗi hạn chế lý thuyết nằm ngay cạnh biểu đồ/bảng thực nghiệm chứng minh cho chính điểm yếu đó.
+* [x] **Truy vết W&B 100%:** Mọi số liệu Lab 1 & Lab 2 trên poster đều có Run ID / Link dẫn trực tiếp về project công khai `Intro2ML-Group05`; các run Lab 2 có tag riêng (`lab2`).
+* [x] **Tính liêm chính & Thẩm mỹ:** 100% sơ đồ và biểu đồ do nhóm tự vẽ/tự chạy (không cắt dán hình paper), chữ to rõ đọc được ở khoảng cách trình bày poster.
+* [ ] **GitHub Repository Public:** Kiểm tra ở trình duyệt ẩn danh thấy repo public, `README.md` có đầy đủ Mapping Table Lab 1 + Lab 2 và lệnh CLI chạy lại được với `seed=2026`. *(Đã cập nhật xong `README.md` — cần bạn tự mở trình duyệt ẩn danh kiểm tra sau khi `git push`.)*
 
 ---
 

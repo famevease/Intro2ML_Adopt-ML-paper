@@ -32,6 +32,11 @@ Theo quy định của Lab 1 (*Reproduction*), nhóm lựa chọn phạm vi **Co
 ├── slides/
 │   ├── final_submission.pptx    # Slide Deck chính thức (M2 + Lab 1, 28 slides, < 20 MB)
 │   └── assets/                  # 100% sơ đồ lý thuyết tự vẽ (.png/.svg)
+├── poster/
+│   ├── poster_Group05_TEEN.pptx # Poster A2 dọc (1 slide, 42.0 x 59.4 cm, M3 + Lab 2)
+│   ├── notes.md                 # Bản tổng hợp nội dung phản biện lý thuyết M3 & liên kết Lab 2
+│   ├── results/                 # 6 file JSON kết quả Lab 2 + summary.md
+│   └── assets/                  # 100% sơ đồ hình học 2D & biểu đồ 300 DPI tự vẽ + QR Code
 └── src/
     ├── __init__.py
     ├── utils.py                 # Cố định hạt giống ngẫu nhiên (seed=2026) & bộ 5 thước đo FSCIL
@@ -40,7 +45,14 @@ Theo quy định của Lab 1 (*Reproduction*), nhóm lựa chọn phạm vi **Co
     ├── calibration.py           # Tự cài đặt Equations (1), (5), (6), (7) của TEEN từ đầu
     ├── train_base.py            # Huấn luyện Session 0 (100 epochs, SGD + CosineAnnealingLR) & log W&B
     ├── eval_incremental.py      # Đóng băng backbone, đánh giá Session 0..8 & log W&B
-    └── sweep_alpha.py           # Quét lưới siêu tham số (alpha, tau) tái hiện Figure 5 & log W&B
+    ├── sweep_alpha.py           # Quét lưới siêu tham số (alpha, tau) tái hiện Figure 5 & log W&B
+    ├── stress_test_ood.py       # Lab 2 Exp 1A (SVHN OOD) & Exp 1B (Semantic Quartiles)
+    ├── stress_test_extreme_ood.py # Lab 2 Exp 1A-Ext (FashionMNIST & MNIST Extreme OOD)
+    ├── analyze_tradeoff_shots.py # Lab 2 Exp 2A (FNR/FPR, R->W vs W->R) & Exp 2B (K-Shot Sweep)
+    ├── adaptive_calibration.py  # Lab 2 Exp 2C (Similarity-Gated Adaptive alpha_n)
+    ├── plot_lab2_results.py     # Vẽ 4 biểu đồ 300 DPI (Exp 1A, 1B, 2A, 2B)
+    ├── plot_poster_figures.py   # Vẽ 2 sơ đồ hình học 2D & biểu đồ Exp 2C
+    └── build_poster_pptx.py     # Lắp ráp Poster A2 (.pptx) với Native OMML Math Equations & QR Code
 
 ```
 ## 3. Hướng dẫn Cài đặt & Tái lập Thực nghiệm
@@ -130,6 +142,51 @@ Dù tồn tại khoảng cách nền từ Session 0, bản tái lập *clean-roo
 
 ---
 
-## 6. Cam kết Liêm chính Học thuật (Academic Integrity)
+## 6. Kiểm chứng Thực nghiệm Phản biện (Lab 2 & Poster A2)
+
+Toàn bộ thực nghiệm Lab 2 tái sử dụng chung checkpoint Session 0 (`base_model.pth` từ W&B run [`7p556r1c`](https://wandb.ai/tghien/Intro2ML-Group05/runs/7p556r1c)), cố định `--seed 2026`, $\tau = 16.0$, và được gắn thẻ `tags=["lab2", ...]` trên cùng project W&B công khai `Intro2ML-Group05`.
+
+### 6.1. Lệnh CLI tái lập Lab 2 (`seed=2026`)
+
+```bash
+# Exp 1A (SVHN OOD) & Exp 1B (CIFAR-100 Semantic Quartiles)
+python -m src.stress_test_ood \
+    --data_dir /content/data --ckpt_path ./checkpoints/base_model.pth \
+    --output_dir poster/results --tau 16.0 --seed 2026
+
+# Exp 1A-Ext (Extreme Grayscale OOD: FashionMNIST & MNIST)
+python -m src.stress_test_extreme_ood \
+    --data_dir /content/data --ckpt_path ./checkpoints/base_model.pth \
+    --output_dir poster/results --tau 16.0 --seed 2026
+
+# Exp 2A (FNR/FPR, R->W vs W->R Anatomy) & Exp 2B (K-Shot Sweep K=1..50)
+python -m src.analyze_tradeoff_shots \
+    --data_dir /content/data --ckpt_path ./checkpoints/base_model.pth \
+    --output_dir poster/results --tau 16.0 --seed 2026
+
+# Exp 2C (Replacement Baseline: Similarity-Gated Adaptive alpha_n)
+python -m src.adaptive_calibration \
+    --data_dir /content/data --ckpt_path ./checkpoints/base_model.pth \
+    --output_dir poster/results --alpha0 0.5 --gamma 0.78 --tau 16.0 --seed 2026
+
+# Tái dựng toàn bộ biểu đồ, sơ đồ 2D và Poster A2 (.pptx)
+python -m src.plot_poster_figures --results_dir poster/results --out_dir poster/assets
+python -m src.build_poster_pptx --out poster/poster_Group05_TEEN.pptx
+```
+
+### 6.2. Bảng Ánh xạ Thực nghiệm Lab 2 (W&B Mapping Table)
+
+| Thực nghiệm | Script | JSON Artifact | Liên kết W&B Run (Public, `tag: lab2`) | Tóm tắt phát hiện chính |
+| :--- | :--- | :--- | :--- | :--- |
+| **Exp 1A (SVHN RGB OOD)** | `src/stress_test_ood.py` | `poster/results/exp1_ood_svhn.json` | [jr6ytj49](https://wandb.ai/tghien/Intro2ML-Group05/runs/jr6ytj49) | SVHN (`mean s_max = 0.762`) không bị hại: `NAcc` tăng `+1.49 pp` ($\alpha=0.5$), đỉnh `+1.71 pp` ($\alpha=0.7$). |
+| **Exp 1A-Ext (FashionMNIST & MNIST)** | `src/stress_test_extreme_ood.py` | `poster/results/exp1_ood_extreme.json` | [60ni2lq8](https://wandb.ai/tghien/Intro2ML-Group05/runs/60ni2lq8) | Negative calibration bùng phát ở OOD ảnh xám (`s_max = 0.70–0.72`): `ΔNAcc = -11.71 pp` (FashionMNIST) và `-14.86 pp` (MNIST) tại $\alpha=0.9$. |
+| **Exp 1B (Semantic Quartiles)** | `src/stress_test_ood.py` | `poster/results/exp1_semantic_split.json` | [jr6ytj49](https://wandb.ai/tghien/Intro2ML-Group05/runs/jr6ytj49) | Trong CIFAR-100, lợi ích tăng theo độ tương đồng (`Q4 +6.60 pp` vs. `Q1 +2.60 pp` tại $\alpha=0.7$) và không âm. |
+| **Exp 2A (Trade-off Anatomy)** | `src/analyze_tradeoff_shots.py` | `poster/results/exp2_tradeoff_anatomy.json` | [bl61zi4w](https://wandb.ai/tghien/Intro2ML-Group05/runs/bl61zi4w) | `Base R→W` tăng đơn điệu `0.00% → 6.72%`, `FNR 10.23% → 21.50%` ($\alpha: 0.0 \to 0.9$); tại $\alpha=0.5$ mất ròng `-164` ảnh Base đổi `+115` ảnh New (`AvgAcc -0.49 pp`). |
+| **Exp 2B ($K$-Shot Sweep)** | `src/analyze_tradeoff_shots.py` | `poster/results/exp2_kshot_sweep.json` | [bl61zi4w](https://wandb.ai/tghien/Intro2ML-Group05/runs/bl61zi4w) | Điểm đảo chiều $K^* \in (20, 50]$: tại $K=50$, `ΔNAcc` chuyển âm (`-0.25 pp` với $\alpha=0.5$, `-0.87 pp` với $\alpha=0.7$). |
+| **Exp 2C (Adaptive Gate $\alpha_n$)** | `src/adaptive_calibration.py` | `poster/results/exp2_adaptive_gate.json` | [t5t1js8m](https://wandb.ai/tghien/Intro2ML-Group05/runs/t5t1js8m) | Tự co `mean α_n` (`0.077 → 0.049 → 0.035` khi $K=5/20/50$; `0.038` trên SVHN), đạt `AvgAcc` cao nhất tại $K=20$ (`47.12%`) và luôn trong vòng `0.03 pp` so với mốc tốt nhất. |
+
+---
+
+## 7. Cam kết Liêm chính Học thuật (Academic Integrity)
 
 Toàn bộ mã nguồn trong thư mục `src/` được nhóm tự lập trình từ đầu (*clean-room implementation*) dựa trên mô tả toán học và thiết lập thực nghiệm của bài báo TEEN (NeurIPS 2023) và kiến trúc ResNet-20 (He et al., CVPR 2016). Kho mã nguồn gốc `wangkiw/TEEN` chỉ được thực thi tách biệt nhằm đối chiếu kết quả và định lượng nguyên nhân phân kỳ.
