@@ -413,10 +413,10 @@ def plot_boundary_encroachment(out_path: str, anatomy: Dict) -> None:
 
 
 # ----------------------------------------------------------------------------
-# Biểu đồ Exp 2C (3 panel trực quan, không lặp bảng — bảng chi tiết nằm native trên PPTX)
+# Biểu đồ Exp 2C (2x2: kết quả thực nghiệm (a,b) + đường cong gating & decay (c,d))
 # ----------------------------------------------------------------------------
 def plot_exp2c(out_path: str, data: Dict) -> None:
-    """Vẽ biểu đồ 3 panel với ký hiệu toán học chuẩn cho Exp 2C.
+    """Vẽ biểu đồ 2x2 cho Exp 2C: (a,b) kết quả thực nghiệm & (c,d) đường cong rule.
 
     Args:
         out_path (str): Đường dẫn lưu file ảnh PNG (300 DPI).
@@ -429,6 +429,7 @@ def plot_exp2c(out_path: str, data: Dict) -> None:
     cifar = data["results"]["cifar100"]
     svhn = data["results"]["svhn_ood"]
     ks = sorted(cifar.keys(), key=int)
+    gamma = float(meta["gamma"])
     cmp_methods = ["fixed_0.1", "fixed_0.5", "adaptive_gate"]
     labels = {
         "uncalibrated": r"$\alpha=0$ (NCM)",
@@ -445,8 +446,8 @@ def plot_exp2c(out_path: str, data: Dict) -> None:
         "adaptive_gate": C_GATE,
     }
 
-    fig = plt.figure(figsize=(11.2, 5.9))
-    gs = fig.add_gridspec(2, 2, height_ratios=[1.05, 0.95], hspace=0.48, wspace=0.28)
+    fig = plt.figure(figsize=(11.2, 6.1))
+    gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.0], hspace=0.52, wspace=0.28)
 
     # (a) ΔAvgAcc vs α=0 trên CIFAR-100
     ax = fig.add_subplot(gs[0, 0])
@@ -460,11 +461,11 @@ def plot_exp2c(out_path: str, data: Dict) -> None:
                     f"{v:+.2f}", ha="center", va="bottom" if v >= 0 else "top", fontsize=9)
     ax.axhline(0, color="k", lw=0.8)
     ax.set_xticks(x, [f"$K={k}$" for k in ks], fontsize=10)
-    ax.set_ylabel(r"$\Delta\mathrm{AvgAcc}$ vs. $\alpha=0$ (pp)", fontsize=10)
-    ax.set_title("(a) CIFAR-100 S8: AvgAcc shift", loc="left", fontsize=11.5)
-    ax.legend(fontsize=8.5, frameon=False, loc="lower left")
+    ax.set_ylabel(r"$\Delta\mathrm{AvgAcc}$ vs. $\alpha=0$ (pp)", fontsize=9.5)
+    ax.set_title("(a) CIFAR-100 S8: AvgAcc shift", loc="left", fontsize=11)
+    ax.legend(fontsize=8.3, frameon=False, loc="lower left")
     ax.grid(axis="y", alpha=0.3)
-    ax.set_ylim(-1.24, 0.48)
+    ax.set_ylim(-1.25, 0.48)
 
     # (b) mean α_n tự co lại theo K và theo OOD
     ax = fig.add_subplot(gs[0, 1])
@@ -478,48 +479,84 @@ def plot_exp2c(out_path: str, data: Dict) -> None:
     for b, v, s in zip(bars, alpha_vals, smax_vals):
         ax.text(b.get_x() + b.get_width() / 2, v + 0.008,
                 f"{v:.3f}\n" + r"($\bar{s}$=" + f"{s:.2f})",
-                ha="center", va="bottom", fontsize=8.5)
+                ha="center", va="bottom", fontsize=8.3)
     ax.axhline(meta["alpha0"], color=C_TEEN, ls="--", lw=1.4)
     ax.text(len(groups) - 0.5, meta["alpha0"] - 0.015,
             rf"$\alpha_0 = {meta['alpha0']}$ (cap)",
-            color=C_TEEN, ha="right", va="top", fontsize=9.5)
+            color=C_TEEN, ha="right", va="top", fontsize=9.2)
     ax.axhline(0.1, color="#F0B27A", ls=":", lw=1.5)
-    ax.text(len(groups) - 0.5, 0.17, r"TEEN default $\alpha=0.1$", color="#B9770E",
-            ha="right", va="bottom", fontsize=8.8)
-    ax.set_xticks(np.arange(len(groups)), groups, fontsize=9)
-    ax.set_ylabel(r"mean $\alpha_n$ (per novel class)", fontsize=10)
+    ax.text(len(groups) - 0.5, 0.18, r"TEEN default $\alpha=0.1$", color="#B9770E",
+            ha="right", va="bottom", fontsize=8.6)
+    ax.set_xticks(np.arange(len(groups)), groups, fontsize=8.8)
+    ax.set_ylabel(r"mean $\alpha_n$ (per class)", fontsize=9.5)
     ax.set_ylim(0, 0.58)
-    ax.set_title(r"(b) Gate shrinks $\alpha_n$ automatically", loc="left", fontsize=11.5)
+    ax.set_title(r"(b) Measured $\alpha_n$ shrinks automatically", loc="left", fontsize=11)
     ax.grid(axis="y", alpha=0.3)
 
-    # (c) SVHN OOD
-    ax = fig.add_subplot(gs[1, :])
-    svhn_methods = list(svhn.keys())
-    xs = np.arange(len(svhn_methods))
-    for i, m in enumerate(svhn_methods):
-        ax.bar(i - 0.19, svhn[m]["avg_acc_mean"], 0.36, yerr=svhn[m]["avg_acc_std"],
-               color=colors.get(m, C_GREY), capsize=3, alpha=0.95)
-        ax.bar(i + 0.19, svhn[m]["new_acc_mean"], 0.36, yerr=svhn[m]["new_acc_std"],
-               color=colors.get(m, C_GREY), capsize=3, alpha=0.5, hatch="//", ec="white")
-        ax.text(i - 0.19, svhn[m]["avg_acc_mean"] + svhn[m]["avg_acc_std"] + 0.5,
-                f"{svhn[m]['avg_acc_mean']:.2f}", ha="center", fontsize=9)
-        ax.text(i + 0.19, svhn[m]["new_acc_mean"] + svhn[m]["new_acc_std"] + 0.5,
-                f"{svhn[m]['new_acc_mean']:.2f}", ha="center", fontsize=9)
-    ax.set_xticks(xs, [labels.get(m, m) for m in svhn_methods], fontsize=10)
-    ax.set_ylabel("Accuracy (%) · mean ± std", fontsize=10)
-    ax.set_ylim(0, 32)
-    ax.set_title("(c) CIFAR-100 → SVHN OOD (2 sessions × 5-way 5-shot, 3 seeds)",
-                 loc="left", fontsize=11.5)
-    ax.legend(handles=[
-        plt.Rectangle((0, 0), 1, 1, color=C_GREY),
-        plt.Rectangle((0, 0), 1, 1, color=C_GREY, alpha=0.5, hatch="//")],
-        labels=["AvgAcc (70 classes)", "NAcc (10 SVHN digits)"],
-        fontsize=9, frameon=False, loc="upper left", ncol=2)
-    ax.grid(axis="y", alpha=0.3)
+    # (c) Mini Gating Curve: ngưỡng tương đồng cosine γ = 0.78
+    ax = fig.add_subplot(gs[1, 0])
+    s_grid = np.linspace(0.60, 1.00, 300)
+    gate_y = np.clip((s_grid - gamma) / (1.0 - gamma), 0.0, 1.0)
+    ax.axvspan(0.60, gamma, color="#FADBD8", alpha=0.45, label="Gate = 0 (OOD cut-off)")
+    ax.axvspan(gamma, 1.00, color="#D5F5E3", alpha=0.40, label="Active calibration")
+    ax.plot(s_grid, gate_y, color=C_GATE, lw=2.5, zorder=4)
+    ax.axvline(gamma, color=C_TEEN, ls="--", lw=1.5, zorder=3)
+    ax.text(gamma - 0.008, 0.88, rf"$\gamma = {gamma:.2f}$", color=C_TEEN,
+            ha="right", va="top", fontsize=9.5, fontweight="bold")
+    # Đánh dấu các mốc mean s_max thực đo
+    ax.scatter([0.699, 0.721, 0.762], [0.0, 0.0, 0.0], color=C_TEEN, s=36, zorder=5)
+    ax.annotate("FMNIST\n(0.70)", xy=(0.699, 0.02), xytext=(0.625, 0.30),
+                fontsize=7.8, color="#922B21", ha="center",
+                arrowprops=dict(arrowstyle="->", color="#922B21", lw=0.9))
+    ax.annotate("MNIST\n(0.72)", xy=(0.721, 0.02), xytext=(0.695, 0.55),
+                fontsize=7.8, color="#922B21", ha="center",
+                arrowprops=dict(arrowstyle="->", color="#922B21", lw=0.9))
+    ax.annotate("SVHN\n(0.76)", xy=(0.762, 0.02), xytext=(0.742, 0.28),
+                fontsize=7.8, color="#922B21", ha="center",
+                arrowprops=dict(arrowstyle="->", color="#922B21", lw=0.9))
+    # Đánh dấu vùng CIFAR-100 (Q4 = 0.884)
+    q4_s = 0.884
+    q4_g = (q4_s - gamma) / (1.0 - gamma)
+    ax.scatter([q4_s], [q4_g], color=C_GATE, s=42, zorder=5)
+    ax.annotate("CIFAR Q4\n(0.88)", xy=(q4_s, q4_g), xytext=(0.91, 0.22),
+                fontsize=8, color="#145A32", ha="center",
+                arrowprops=dict(arrowstyle="->", color="#145A32", lw=0.9))
+    ax.set_xlim(0.60, 1.00)
+    ax.set_ylim(-0.08, 1.10)
+    ax.set_xlabel(r"Max cosine similarity $s_n^{\max} = \max_b \cos(\mathbf{c}_n, \mathbf{c}_b)$", fontsize=9)
+    ax.set_ylabel(r"Gate $g(s_n^{\max})$", fontsize=9.5)
+    ax.set_title(r"(c) Cosine-Similarity Gate (threshold $\gamma=0.78$)", loc="left", fontsize=11)
+    ax.grid(alpha=0.25)
+
+    # (d) Mini Decay Curve: suy giảm theo 1 / sqrt(K)
+    ax = fig.add_subplot(gs[1, 1])
+    k_grid = np.linspace(1.0, 52.0, 300)
+    decay_y = np.minimum(1.0, np.sqrt(5.0 / k_grid))
+    ax.plot(k_grid, decay_y, color=C_BASE, lw=2.5, zorder=4)
+    ax.fill_between(k_grid, decay_y, 0, color=C_BASE, alpha=0.10)
+    ax.axvline(5.0, color=C_GREY, ls=":", lw=1.2)
+    k_pts = [5, 20, 50]
+    y_pts = [min(1.0, np.sqrt(5.0 / k)) for k in k_pts]
+    ax.scatter(k_pts, y_pts, color=C_BASE, s=45, zorder=5)
+    offsets = [(4, -0.06), (3, 0.14), (-9, 0.14)]
+    for kp, yp, (dx, dy) in zip(k_pts, y_pts, offsets):
+        ax.annotate(f"$K={kp}$\n({yp:.2f}×)", xy=(kp, yp), xytext=(kp + dx, yp + dy),
+                    fontsize=8.3, color="#1B4F72", fontweight="bold",
+                    arrowprops=dict(arrowstyle="->", color="#1B4F72", lw=0.9))
+    ax.text(39, 0.92, r"$\min\!\left(1,\,\sqrt{5/K}\right)$" + "\n" + r"(variance $\propto 1/K$)",
+            fontsize=8.8, color="#1B4F72", ha="center", va="center",
+            bbox=dict(boxstyle="round,pad=0.25", fc="#EBF5FB", ec=C_BASE, lw=0.8))
+    ax.set_xlim(0, 54)
+    ax.set_ylim(0.0, 1.15)
+    ax.set_xlabel(r"Support shots per novel class $K$", fontsize=9)
+    ax.set_ylabel(r"Shot decay factor", fontsize=9.5)
+    ax.set_title(r"(d) Inverse-$\sqrt{K}$ Shot-Decay Curve", loc="left", fontsize=11)
+    ax.grid(alpha=0.25)
 
     fig.suptitle(
-        r"Exp 2C — Adaptive Gate: $\alpha_n = \alpha_0 \cdot \mathrm{clip}\!\left(\frac{s_n^{\max}-\gamma}{1-\gamma}, 0, 1\right) \cdot \min\!\left(1, \sqrt{\frac{5}{K}}\right)$",
-        fontsize=12.5, fontweight="bold", y=0.99)
+        r"Exp 2C Rule: $\alpha_n = \alpha_0 \cdot \mathrm{clip}\!\left(\frac{s_n^{\max}-\gamma}{1-\gamma}, 0, 1\right)$"
+        r" [Gate (c)]  $\cdot\; \min\!\left(1, \sqrt{\frac{5}{K}}\right)$ [Decay (d)]",
+        fontsize=11.8, fontweight="bold", y=0.995)
     fig.savefig(out_path, dpi=DPI, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
