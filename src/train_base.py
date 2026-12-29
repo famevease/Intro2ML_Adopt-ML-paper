@@ -1,5 +1,6 @@
 import argparse
 import os
+import time
 
 import torch
 import torch.nn as nn
@@ -104,19 +105,24 @@ def train_base_session(args: argparse.Namespace) -> None:
     )
     best_path = os.path.join(args.save_dir, ckpt_name)
 
+    use_amp = device.type == "cuda"
+    scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
+
     for epoch in range(1, args.epochs + 1):
+        t0 = time.time()
         model.train()
         running_loss, correct, total = 0.0, 0, 0
 
         for images, labels in train_loader:
-            images, labels = images.to(device), labels.to(device)
+            images, labels = images.to(device, non_blocking=True), labels.to(device, non_blocking=True)
 
-            # 4 bước chuẩn của vòng lặp huấn luyện PyTorch
-            optimizer.zero_grad()
-            logits = model(images, active_classes=60)
-            loss = criterion(logits, labels)
-            loss.backward()
-            optimizer.step()
+            optimizer.zero_grad(set_to_none=True)
+            with torch.amp.autocast("cuda", enabled=use_amp):
+                logits = model(images, active_classes=60)
+                loss = criterion(logits, labels)
+            scaler.scale(loss).backward()
+            scaler.step(optimizer)
+            scaler.update()
 
             running_loss += loss.item() * labels.size(0)
             correct += (logits.argmax(dim=1) == labels).sum().item()
@@ -139,15 +145,17 @@ def train_base_session(args: argparse.Namespace) -> None:
             "lr": scheduler.get_last_lr()[0],
         })
 
-        if epoch % 10 == 0 or epoch == 1:
+        if epoch % 5 == 0 or epoch == 1 or epoch == args.epochs:
+            dt = time.time() - t0
             print(
-                f"Epoch [{epoch:03d}/{args.epochs}] "
-                f"Loss: {train_loss:.4f} | Train Acc: {train_acc:.2f}% | Test Acc: {test_acc:.2f}%"
+                f"Epoch [{epoch:03d}/{args.epochs}] ({dt:.1f}s) "
+                f"Loss: {train_loss:.4f} | Train Acc: {train_acc:.2f}% | Test Acc: {test_acc:.2f}%",
+                flush=True,
             )
 
     wandb.summary["best_base_acc"] = round(best_acc, 4)
     wandb.finish()
-    print(f"Hoàn tất Session 0! Best Base Acc: {best_acc:.2f}% | Lưu tại: {best_path}")
+    print(f"Hoàn tất Session 0! Best Base Acc: {best_acc:.2f}% | Lưu tại: {best_path}", flush=True)
 
 
 if __name__ == "__main__":
