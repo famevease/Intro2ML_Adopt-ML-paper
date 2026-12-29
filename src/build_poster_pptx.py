@@ -732,6 +732,7 @@ def main(out: str = "poster/poster_Group05_TEEN.pptx") -> None:
         ([B("Adaptive "), ALPHA_N], "adaptive_gate"),
     ]
     best_avg = {k: max(cif[k][key]["session_8"]["avg_acc"] for _, key in row_specs) for k in ("5", "20", "50")}
+    best_svhn_avg = max(svh[key]["avg_acc_mean"] for _, key in row_specs)
     for i, (label_segs, key) in enumerate(row_specs, start=1):
         tbl.rows[i].height = int(0.6 * CM)
         is_ours = (key == "adaptive_gate")
@@ -743,19 +744,26 @@ def main(out: str = "poster/poster_Group05_TEEN.pptx") -> None:
             segs = [B(f"{s8['avg_acc']:.2f}") if is_best else N(f"{s8['avg_acc']:.2f}"), N(f" / {s8['new_acc']:.2f}")]
             set_cell(tbl.cell(i, j), segs, 9.0, PP_ALIGN.CENTER, bg, TEXT, TEXT_HEX)
         sv = svh[key]
-        set_cell(tbl.cell(i, 4), [N(f"{sv['avg_acc_mean']:.2f} / {sv['new_acc_mean']:.2f}")],
-                 9.0, PP_ALIGN.CENTER, bg, TEXT, TEXT_HEX, bold_default=is_ours)
+        is_best_svhn = abs(sv["avg_acc_mean"] - best_svhn_avg) < 1e-9
+        sv_segs = [
+            B(f"{sv['avg_acc_mean']:.2f}") if is_best_svhn else N(f"{sv['avg_acc_mean']:.2f}"),
+            N(f" / {sv['new_acc_mean']:.2f}"),
+        ]
+        set_cell(tbl.cell(i, 4), sv_segs, 9.0, PP_ALIGN.CENTER, bg, TEXT, TEXT_HEX)
         a_k5 = cif["5"][key]["session_8"]["mean_alpha_n"]
         a_sv = sv["mean_alpha_n"]
         set_cell(tbl.cell(i, 5), [N(f"{a_k5:.3f} / {a_sv:.3f}")],
-                 9.0, PP_ALIGN.CENTER, bg, TEXT, TEXT_HEX, bold_default=is_ours)
+                 9.0, PP_ALIGN.CENTER, bg, TEXT, TEXT_HEX)
 
-    cap = slide.shapes.add_textbox(int(tx * CM), int((BT + 4.3) * CM), int(tw * CM), int(0.45 * CM))
-    set_text(cap, [[N("Session 8 AvgAcc / NAcc (%); bold = best AvgAcc per "), mi("K"),
-                    N(". SVHN = 3-seed mean.")]],
-             8.5, color=MUTED, color_hex="475569", space_after=0)
+    cap = slide.shapes.add_textbox(int(tx * CM), int((BT + 4.28) * CM), int(tw * CM), int(0.72 * CM))
+    set_text(
+        cap,
+        [[B("Note: "), N("Cells show AvgAcc / NAcc (%) at S8 (CIFAR-100) & 3-seed mean (SVHN). "),
+          B("Bold"), N(" = highest AvgAcc per column; green row = our Adaptive "), ALPHA_N, N(".")]],
+        8.5, color=RGBColor(0x33, 0x41, 0x55), color_hex="334155", space_after=0,
+    )
 
-    bullets = slide.shapes.add_textbox(int(tx * CM), int((BT + 4.78) * CM), int(tw * CM), int(2.35 * CM))
+    bullets = slide.shapes.add_textbox(int(tx * CM), int((BT + 5.02) * CM), int(tw * CM), int(2.18 * CM))
     a5 = cif["5"]["adaptive_gate"]["session_8"]["mean_alpha_n"]
     a20 = cif["20"]["adaptive_gate"]["session_8"]["mean_alpha_n"]
     a50 = cif["50"]["adaptive_gate"]["session_8"]["mean_alpha_n"]

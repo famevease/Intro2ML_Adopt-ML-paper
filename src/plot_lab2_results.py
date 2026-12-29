@@ -15,7 +15,7 @@ This module reads the verified JSON artifacts in ``poster/results/`` produced by
 import argparse
 import json
 import os
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 import matplotlib
 matplotlib.use("Agg")
@@ -322,25 +322,100 @@ def plot_exp1b_semantic_quartiles(semantic_data: Dict[str, Any], out_path: str) 
     plt.close(fig)
 
 
-def plot_exp2a_tradeoff_rw_wr(tradeoff_data: Dict[str, Any], out_path: str) -> None:
+def _plot_exp2a_anatomy_panel(ax: plt.Axes, tradeoff_data: Dict[str, Any], title: str) -> None:
+    """Plot a single Exp 2A transition-anatomy panel (Novel W->R, Base R->W, FNR)."""
+    alphas = sorted(tradeoff_data["results"].keys(), key=float)
+    x_vals = [float(a) for a in alphas]
+    fnr = [tradeoff_data["results"][a]["session_8"]["fnr"] for a in alphas]
+    base_rw = [tradeoff_data["results"][a]["session_8"]["base_rw_pct"] for a in alphas]
+    new_wr = [tradeoff_data["results"][a]["session_8"]["new_wr_pct"] for a in alphas]
+
+    ax.plot(
+        x_vals,
+        new_wr,
+        marker="s",
+        linewidth=2.4,
+        color="#1b7837",
+        label="Novel W→R (Wrong → Right Gain, %)",
+    )
+    ax.plot(
+        x_vals,
+        base_rw,
+        marker="o",
+        linewidth=2.4,
+        color="#b2182b",
+        label="Base R→W (Right → Wrong Forgetting, %)",
+    )
+    ax.plot(
+        x_vals,
+        fnr,
+        marker="^",
+        linewidth=2.2,
+        linestyle="--",
+        color="#7570b3",
+        label="False Novel Rate FNR (Eq. 2, %)",
+    )
+
+    ax.annotate(
+        f"W→R: {new_wr[-1]:.2f}%",
+        xy=(x_vals[-1], new_wr[-1]),
+        xytext=(-86, 18),
+        textcoords="offset points",
+        fontsize=10.0,
+        fontweight="bold",
+        color="#1b7837",
+        arrowprops=dict(arrowstyle="-", color="#1b7837", lw=0.9),
+    )
+    ax.annotate(
+        f"R→W: {base_rw[-1]:.2f}%",
+        xy=(x_vals[-1], base_rw[-1]),
+        xytext=(-78, -26),
+        textcoords="offset points",
+        fontsize=10.0,
+        fontweight="bold",
+        color="#b2182b",
+        arrowprops=dict(arrowstyle="-", color="#b2182b", lw=0.9),
+    )
+    ax.set_ylim(-1.2, max(max(fnr), max(new_wr), max(base_rw)) + 2.5)
+    ax.set_title(title, fontsize=12.5, pad=10)
+    ax.set_xlabel("Calibration Weight α")
+    ax.set_ylabel("Sample Rate (%)")
+    ax.set_xticks(x_vals)
+    ax.legend(loc="upper left", fontsize=9.6, frameon=True, framealpha=0.94)
+
+
+def plot_exp2a_tradeoff_rw_wr(
+    tradeoff_data: Dict[str, Any],
+    out_path: str,
+    mini_tradeoff_data: Optional[Dict[str, Any]] = None,
+) -> None:
     """Plot Exp 2A Session 8 Base-New accuracy trade-off and R->W vs W->R shifts.
 
-    Args:
-        tradeoff_data: Parsed dictionary from ``exp2_tradeoff_anatomy.json``.
-        out_path: Output PNG file path (saved at 300 DPI).
-
-    Returns:
-        None
+    When ``mini_tradeoff_data`` is provided, renders side-by-side transition anatomy
+    for CIFAR-100 (left) and miniImageNet (right) to verify cross-dataset consistency.
     """
     run_id = tradeoff_data["metadata"]["wandb_run_id"]
+    if mini_tradeoff_data is not None:
+        mini_id = mini_tradeoff_data["metadata"]["wandb_run_id"]
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.3), dpi=300)
+        _plot_exp2a_anatomy_panel(ax1, tradeoff_data, "(a) CIFAR-100 S8 (ResNet-20)")
+        _plot_exp2a_anatomy_panel(ax2, mini_tradeoff_data, "(b) miniImageNet S8 (ResNet-18)")
+        fig.suptitle(
+            f"Exp 2A: Base–New Encroachment Anatomy Across Two Benchmarks "
+            f"[W&B: {run_id}, {mini_id}]",
+            fontsize=14.2,
+            y=0.99,
+        )
+        plt.tight_layout(rect=[0, 0, 1, 0.93], w_pad=2.4)
+        plt.savefig(out_path, dpi=300, bbox_inches="tight", pad_inches=0.18)
+        plt.close(fig)
+        return
+
     alphas = sorted(tradeoff_data["results"].keys(), key=float)
     x_vals = [float(a) for a in alphas]
 
     bacc = [tradeoff_data["results"][a]["session_8"]["base_acc"] for a in alphas]
     nacc = [tradeoff_data["results"][a]["session_8"]["new_acc"] for a in alphas]
-    fnr = [tradeoff_data["results"][a]["session_8"]["fnr"] for a in alphas]
-    base_rw = [tradeoff_data["results"][a]["session_8"]["base_rw_pct"] for a in alphas]
-    new_wr = [tradeoff_data["results"][a]["session_8"]["new_wr_pct"] for a in alphas]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.3), dpi=300)
 
@@ -372,59 +447,7 @@ def plot_exp2a_tradeoff_rw_wr(tradeoff_data: Dict[str, Any], out_path: str) -> N
     ax1.set_title("(a) Monotonic Base Erosion vs. Novel Gain (Session 8)", fontsize=12.5, pad=10)
 
     # Panel B: R->W (Base forgetting), W->R (Novel recovery), and FNR
-    ax2.plot(
-        x_vals,
-        new_wr,
-        marker="s",
-        linewidth=2.4,
-        color="#1b7837",
-        label="Novel W→R (Wrong → Right Gain, %)",
-    )
-    ax2.plot(
-        x_vals,
-        base_rw,
-        marker="o",
-        linewidth=2.4,
-        color="#b2182b",
-        label="Base R→W (Right → Wrong Forgetting, %)",
-    )
-    ax2.plot(
-        x_vals,
-        fnr,
-        marker="^",
-        linewidth=2.2,
-        linestyle="--",
-        color="#7570b3",
-        label="False Novel Rate FNR (Eq. 2, %)",
-    )
-
-    ax2.annotate(
-        f"W→R: {new_wr[-1]:.2f}%",
-        xy=(x_vals[-1], new_wr[-1]),
-        xytext=(-86, 20),
-        textcoords="offset points",
-        fontsize=10.5,
-        fontweight="bold",
-        color="#1b7837",
-        arrowprops=dict(arrowstyle="-", color="#1b7837", lw=0.9),
-    )
-    ax2.annotate(
-        f"R→W: {base_rw[-1]:.2f}%",
-        xy=(x_vals[-1], base_rw[-1]),
-        xytext=(-78, -30),
-        textcoords="offset points",
-        fontsize=10.5,
-        fontweight="bold",
-        color="#b2182b",
-        arrowprops=dict(arrowstyle="-", color="#b2182b", lw=0.9),
-    )
-
-    ax2.set_ylim(-1.2, max(fnr) + 2.0)
-    ax2.set_title("(b) Prediction Transition Anatomy (Sec. 5.2 & Eq. 2)", fontsize=12.5, pad=10)
-    ax2.set_xlabel("Calibration Weight α")
-    ax2.set_ylabel("Sample Rate (%)")
-    ax2.set_xticks(x_vals)
-    ax2.legend(loc="upper left", fontsize=10, frameon=True, framealpha=0.94)
+    _plot_exp2a_anatomy_panel(ax2, tradeoff_data, "(b) Prediction Transition Anatomy (Sec. 5.2 & Eq. 2)")
 
     fig.suptitle(
         f"Exp 2A: Base–New Boundary Encroachment Trade-off on CIFAR-100 Session 8 "
@@ -437,30 +460,86 @@ def plot_exp2a_tradeoff_rw_wr(tradeoff_data: Dict[str, Any], out_path: str) -> N
     plt.close(fig)
 
 
-def plot_exp2b_kshot_crossover(kshot_data: Dict[str, Any], out_path: str) -> None:
+def _plot_exp2b_delta_panel(
+    ax: plt.Axes,
+    kshot_data: Dict[str, Any],
+    style_map: Dict[str, Any],
+    title: str,
+) -> None:
+    """Plot a single Exp 2B Delta-NAcc vs K panel highlighting crossover at large K."""
+    k_keys = sorted(kshot_data["results"].keys(), key=int)
+    k_vals = [int(k) for k in k_keys]
+    x_idx = np.arange(len(k_vals))
+    available_alphas = sorted(kshot_data["results"][k_keys[0]].keys(), key=float)
+    target_alphas = [a for a in ["0.1", "0.5", "0.7"] if a in available_alphas]
+
+    ax.axhline(0.0, color="#222222", linewidth=1.2, linestyle="--", label="Uncalibrated Reference (α = 0.0)")
+    all_deltas = []
+    for a in target_alphas:
+        label, color, marker, _ = style_map[a]
+        delta_series = [
+            kshot_data["results"][k][a]["session_8"]["delta_nacc_vs_alpha0"] for k in k_keys
+        ]
+        all_deltas.extend(delta_series)
+        ax.plot(
+            x_idx,
+            delta_series,
+            marker=marker,
+            linewidth=2.4,
+            color=color,
+            label=label,
+        )
+
+    ax.axvspan(len(k_vals) - 1.45, len(k_vals) - 0.55, color="#fddbc7", alpha=0.45, label="Crossover Regime (K = 50)")
+    ax.set_ylim(min(min(all_deltas), 0.0) - 0.45, max(all_deltas) + 0.55)
+    ax.set_title(title, fontsize=12.5, pad=10)
+    ax.set_xlabel("Support Shots per Novel Class (K)")
+    ax.set_ylabel("ΔNAcc vs. α = 0.0 (percentage points)")
+    ax.set_xticks(x_idx)
+    ax.set_xticklabels([f"{k}-shot" for k in k_vals])
+    ax.legend(loc="upper right", fontsize=9.4, frameon=True, framealpha=0.94)
+
+
+def plot_exp2b_kshot_crossover(
+    kshot_data: Dict[str, Any],
+    out_path: str,
+    mini_kshot_data: Optional[Dict[str, Any]] = None,
+) -> None:
     """Plot Exp 2B K-shot sweep showing crossover where calibration turns harmful.
 
-    Args:
-        kshot_data: Parsed dictionary from ``exp2_kshot_sweep.json``.
-        out_path: Output PNG file path (saved at 300 DPI).
-
-    Returns:
-        None
+    When ``mini_kshot_data`` is provided, renders side-by-side Delta-NAcc(K) curves
+    for CIFAR-100 (left) and miniImageNet (right).
     """
     run_id = kshot_data["metadata"]["wandb_run_id"]
+    style_map = {
+        "0.0": ("Uncalibrated (α = 0.0)", "#222222", "o", "--"),
+        "0.1": ("Low Shrinkage (α = 0.1)", "#2166ac", "^", "-"),
+        "0.5": ("Moderate Shrinkage (α = 0.5)", "#d95f02", "s", "-"),
+        "0.7": ("Strong Shrinkage (α = 0.7)", "#b2182b", "D", "-"),
+    }
+
+    if mini_kshot_data is not None:
+        mini_id = mini_kshot_data["metadata"]["wandb_run_id"]
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.3), dpi=300)
+        _plot_exp2b_delta_panel(ax1, kshot_data, style_map, "(a) CIFAR-100 S8: ΔNAcc(α) vs. K")
+        _plot_exp2b_delta_panel(ax2, mini_kshot_data, style_map, "(b) miniImageNet S8: ΔNAcc(α) vs. K")
+        fig.suptitle(
+            f"Exp 2B: K-Shot Variance Shrinkage Induces Crossover Across Both Datasets "
+            f"[W&B: {run_id}, {mini_id}]",
+            fontsize=14.2,
+            y=0.99,
+        )
+        plt.tight_layout(rect=[0, 0, 1, 0.93], w_pad=2.4)
+        plt.savefig(out_path, dpi=300, bbox_inches="tight", pad_inches=0.18)
+        plt.close(fig)
+        return
+
     k_keys = sorted(kshot_data["results"].keys(), key=int)
     k_vals = [int(k) for k in k_keys]
     x_idx = np.arange(len(k_vals))
 
     available_alphas = sorted(kshot_data["results"][k_keys[0]].keys(), key=float)
     target_alphas = [a for a in ["0.0", "0.1", "0.5", "0.7"] if a in available_alphas]
-
-    style_map = {
-        "0.0": ("Uncalibrated (α = 0.0)", "#222222", "o", "--"),
-        "0.1": ("Paper Default CIFAR-100 (α = 0.1)", "#2166ac", "^", "-"),
-        "0.5": ("Moderate Shrinkage (α = 0.5)", "#d95f02", "s", "-"),
-        "0.7": ("Strong Shrinkage (α = 0.7)", "#b2182b", "D", "-"),
-    }
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.3), dpi=300)
 
@@ -486,31 +565,7 @@ def plot_exp2b_kshot_crossover(kshot_data: Dict[str, Any], out_path: str) -> Non
     ax1.legend(loc="upper left", fontsize=9.8, frameon=True, framealpha=0.94)
 
     # Panel B: Delta NAcc vs alpha=0.0 highlighting crossover at K=50
-    ax2.axhline(0.0, color="#222222", linewidth=1.2, linestyle="--", label="Uncalibrated Reference (α = 0.0)")
-    all_deltas = []
-    for a in [a for a in target_alphas if a != "0.0"]:
-        label, color, marker, _ = style_map[a]
-        delta_series = [
-            kshot_data["results"][k][a]["session_8"]["delta_nacc_vs_alpha0"] for k in k_keys
-        ]
-        all_deltas.extend(delta_series)
-        ax2.plot(
-            x_idx,
-            delta_series,
-            marker=marker,
-            linewidth=2.4,
-            color=color,
-            label=label,
-        )
-
-    ax2.axvspan(len(k_vals) - 1.45, len(k_vals) - 0.55, color="#fddbc7", alpha=0.45, label="Crossover Regime (K = 50)")
-    ax2.set_ylim(min(all_deltas) - 0.45, max(all_deltas) + 0.55)
-    ax2.set_title("(b) Gain ΔNAcc(α) Vanishes & Inverts at Large K", fontsize=12.5, pad=10)
-    ax2.set_xlabel("Support Shots per Novel Class (K)")
-    ax2.set_ylabel("ΔNAcc vs. α = 0.0 (percentage points)")
-    ax2.set_xticks(x_idx)
-    ax2.set_xticklabels([f"{k}-shot" for k in k_vals])
-    ax2.legend(loc="upper right", fontsize=9.8, frameon=True, framealpha=0.94)
+    _plot_exp2b_delta_panel(ax2, kshot_data, style_map, "(b) Gain ΔNAcc(α) Vanishes & Inverts at Large K")
 
     fig.suptitle(
         f"Exp 2B: K-Shot Variance Shrinkage Cov(c_n) = Σ_n / K Induces Crossover "
@@ -707,6 +762,11 @@ def main() -> None:
     tradeoff_data = load_json(os.path.join(args.results_dir, "exp2_tradeoff_anatomy.json"))
     kshot_data = load_json(os.path.join(args.results_dir, "exp2_kshot_sweep.json"))
 
+    mini_tradeoff_path = os.path.join(args.results_dir, "exp2_tradeoff_anatomy_miniimagenet.json")
+    mini_kshot_path = os.path.join(args.results_dir, "exp2_kshot_sweep_miniimagenet.json")
+    mini_tradeoff_data = load_json(mini_tradeoff_path) if os.path.exists(mini_tradeoff_path) else None
+    mini_kshot_data = load_json(mini_kshot_path) if os.path.exists(mini_kshot_path) else None
+
     plot_exp1a_ood_spectrum(
         svhn_data=svhn_data,
         extreme_data=extreme_data,
@@ -720,10 +780,12 @@ def main() -> None:
     plot_exp2a_tradeoff_rw_wr(
         tradeoff_data=tradeoff_data,
         out_path=os.path.join(args.assets_dir, "exp2a_tradeoff_rw_wr.png"),
+        mini_tradeoff_data=mini_tradeoff_data,
     )
     plot_exp2b_kshot_crossover(
         kshot_data=kshot_data,
         out_path=os.path.join(args.assets_dir, "exp2b_kshot_crossover.png"),
+        mini_kshot_data=mini_kshot_data,
     )
 
     summary_path = os.path.join(args.results_dir, "summary.md")

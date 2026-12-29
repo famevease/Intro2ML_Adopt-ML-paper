@@ -10,9 +10,9 @@ from torch.utils.data import DataLoader, Subset
 import wandb
 
 from src.calibration import calibrate_new_prototypes, compute_raw_prototypes
-from src.dataset import CIFARDatasetFSCIL
+from src.dataset import build_dataset
 from src.eval_incremental import predict_all
-from src.models import ResNet20CIFAR
+from src.models import build_model
 from src.utils import compute_fscil_metrics, seed_everything
 
 
@@ -160,8 +160,8 @@ def compute_prediction_transitions(
 
 
 def run_exp2a_tradeoff_anatomy(
-    model: ResNet20CIFAR,
-    dataset: CIFARDatasetFSCIL,
+    model: torch.nn.Module,
+    dataset,
     base_prototypes: torch.Tensor,
     alphas: List[float],
     tau: float,
@@ -257,8 +257,8 @@ def run_exp2a_tradeoff_anatomy(
 
 
 def run_exp2b_kshot_sweep(
-    model: ResNet20CIFAR,
-    dataset: CIFARDatasetFSCIL,
+    model: torch.nn.Module,
+    dataset,
     base_prototypes: torch.Tensor,
     shots_grid: List[int],
     alphas: List[float],
@@ -391,24 +391,29 @@ def main(args: argparse.Namespace) -> None:
     shots_grid = [1, 3, 5, 10, 20, 50]
     alphas_2b = [0.0, 0.1, 0.5, 0.7]
 
+    ds_key = args.dataset.lower().replace("-", "").replace("_", "")
+    run_suffix = "" if ds_key == "cifar100" else f"-{ds_key}"
+    file_suffix = "" if ds_key == "cifar100" else f"_{ds_key}"
+
     run = wandb.init(
         entity=args.wandb_entity,
         project=args.wandb_project,
-        name=f"lab2-exp2-tradeoff-kshot-seed{args.seed}",
-        tags=["lab2", "tradeoff-kshot"],
+        name=f"lab2-exp2-tradeoff-kshot{run_suffix}-seed{args.seed}",
+        tags=["lab2", "tradeoff-kshot", ds_key],
         config={
             **vars(args),
+            "dataset": ds_key,
             "alphas_2a": alphas_2a,
             "shots_grid": shots_grid,
             "alphas_2b": alphas_2b,
         },
     )
 
-    model = ResNet20CIFAR(num_classes=100, tau=args.tau).to(device)
+    model = build_model(ds_key, num_classes=100, tau=args.tau).to(device)
     model.load_state_dict(torch.load(args.ckpt_path, map_location=device))
     model.eval()
 
-    dataset = CIFARDatasetFSCIL(root=args.data_dir, seed=args.seed)
+    dataset = build_dataset(ds_key, root=args.data_dir, seed=args.seed)
     base_clean_idx = np.where(dataset.train_targets < 60)[0]
     base_clean_loader = DataLoader(
         Subset(dataset.train_clean_set, base_clean_idx),
@@ -466,13 +471,14 @@ def main(args: argparse.Namespace) -> None:
         })
 
     meta = {
+        "dataset": ds_key,
         "wandb_run_id": run.id,
         "wandb_run_url": run.url,
         "seed": args.seed,
         "tau": args.tau,
     }
 
-    exp2a_path = os.path.join(args.output_dir, "exp2_tradeoff_anatomy.json")
+    exp2a_path = os.path.join(args.output_dir, f"exp2_tradeoff_anatomy{file_suffix}.json")
     with open(exp2a_path, "w", encoding="utf-8") as f:
         json.dump(
             {"metadata": {**meta, "alphas": alphas_2a}, "results": exp2a_data},
@@ -480,7 +486,7 @@ def main(args: argparse.Namespace) -> None:
             indent=2,
         )
 
-    exp2b_path = os.path.join(args.output_dir, "exp2_kshot_sweep.json")
+    exp2b_path = os.path.join(args.output_dir, f"exp2_kshot_sweep{file_suffix}.json")
     with open(exp2b_path, "w", encoding="utf-8") as f:
         json.dump(
             {
@@ -498,6 +504,13 @@ def main(args: argparse.Namespace) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description="Lab 2 Exp 2A & 2B: Base-New Tradeoff & K-Shot Sweep for TEEN"
+    )
+    parser.add_argument(
+        "--dataset",
+        type=str,
+        default="cifar100",
+        choices=["cifar100", "miniimagenet"],
+        help="FSCIL dataset to evaluate (cifar100 or miniimagenet).",
     )
     parser.add_argument("--data_dir", type=str, default="/content/data")
     parser.add_argument(

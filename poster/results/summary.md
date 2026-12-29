@@ -108,6 +108,8 @@ Configuration: $\alpha_0 = 0.5$, $\gamma = 0.78$, $\tau = 16.0$, `seed = 2026` (
 | TEEN $\alpha = 0.5$ | `44.54` / `14.27` | `46.14` / `19.00` | `46.82` / `20.62` | `0.500 / 0.500 / 0.500` |
 | **Adaptive $\alpha_n$** | `45.04` / `12.35` | **`47.12`** / `18.57` | `47.75` / `20.93` | `0.077 / 0.049 / 0.035` |
 
+> **Note:** **Bold** numeric values indicate the highest `AvgAcc` in each column ($K = 5, 20, 50$); **Adaptive $\alpha_n$** is our proposed baseline.
+
 ### 6.2. Cross-Domain SVHN OOD (2 Sessions 5-Way 5-Shot, 3 Seeds)
 
 | Method | Mean $s_n^{\max}$ | Mean $\alpha_n$ | `BAcc` (%) | `NAcc` (%) | `AvgAcc` (%) |
@@ -115,5 +117,7 @@ Configuration: $\alpha_0 = 0.5$, $\gamma = 0.78$, $\tau = 16.0$, `seed = 2026` (
 | $\alpha = 0$ (NCM) | `0.7620` | `0.000` | `70.45 ± 0.04` | `13.01 ± 1.56` | `23.77 ± 1.27` |
 | TEEN $\alpha = 0.1$ | `0.7620` | `0.100` | `70.41 ± 0.05` | `13.36 ± 1.49` | `24.05 ± 1.20` |
 | TEEN $\alpha = 0.5$ | `0.7620` | `0.500` | `70.01 ± 0.04` | `14.49 ± 1.41` | `24.89 ± 1.15` |
-| TEEN $\alpha = 0.7$ | `0.7620` | `0.700` | `69.64 ± 0.07` | `14.71 ± 1.65` | `25.00 ± 1.35` |
+| TEEN $\alpha = 0.7$ | `0.7620` | `0.700` | `69.64 ± 0.07` | `14.71 ± 1.65` | **`25.00 ± 1.35`** |
 | **Adaptive $\alpha_n$** | `0.7620` | `0.038` | `70.41 ± 0.05` | `13.21 ± 1.38` | `23.93 ± 1.12` |
+
+> **Note:** **Bold** numeric value indicates the highest `AvgAcc` across evaluated methods (3-seed mean); **Adaptive $\alpha_n$** is our proposed baseline.

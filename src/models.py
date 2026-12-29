@@ -3,6 +3,7 @@ from typing import Optional
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from torchvision.models import resnet18
 
 
 class BasicBlock(nn.Module):
@@ -166,3 +167,87 @@ class ResNet20CIFAR(nn.Module):
         # Phép nhân hai vector đã chuẩn hóa L2 chính là Cosine Similarity, sau đó nhân tau
         logits = F.linear(features, norm_weights) * self.tau
         return logits
+
+
+class ResNet18MiniImageNet(nn.Module):
+    """Mạng ResNet-18 cho ảnh 84x84 của miniImageNet kết hợp Cosine Classifier.
+
+    Hiện thực hóa thiết lập kiến trúc tại Section 6.1.1 & Appendix C.1 (Wang et al., NeurIPS 2023):
+    - Backbone ResNet-18 (train from scratch, conv1 3x3 stride=1 không MaxPool để giữ độ phân giải
+      không gian cho ảnh 84x84) xuất vector đặc trưng d = 512 chiều.
+    - Lớp fc không dùng bias đóng vai trò bảng lưu 100 vector prototype (60 base + 40 new).
+    - Logits = CosineSimilarity(feature, prototype) * tau (với tau = 16.0).
+    """
+
+    def __init__(self, num_classes: int = 100, tau: float = 16.0) -> None:
+        """Khởi tạo mạng ResNet-18 (d=512) kèm Cosine Classifier cho miniImageNet.
+
+        Args:
+            num_classes (int): Tổng số lớp tối đa của bộ phân loại (mặc định: 100).
+            tau (float): Hệ số nhiệt độ phóng đại độ tương đồng Cosine (mặc định: 16.0).
+        """
+        super().__init__()
+        self.tau = tau
+        self.feature_dim = 512
+
+        backbone = resnet18(weights=None)
+        backbone.conv1 = nn.Conv2d(3, 64, kernel_size=3, stride=1, padding=1, bias=False)
+        backbone.maxpool = nn.Identity()
+
+        self.conv1 = backbone.conv1
+        self.bn1 = backbone.bn1
+        self.relu = backbone.relu
+        self.maxpool = backbone.maxpool
+        self.layer1 = backbone.layer1
+        self.layer2 = backbone.layer2
+        self.layer3 = backbone.layer3
+        self.layer4 = backbone.layer4
+        self.avgpool = nn.AdaptiveAvgPool2d((1, 1))
+
+        # Bảng lưu trữ prototypes: shape (100, 512), không dùng bias
+        self.fc = nn.Linear(self.feature_dim, num_classes, bias=False)
+
+    def extract_features(self, x: torch.Tensor) -> torch.Tensor:
+        """Trích xuất vector đặc trưng thô 512 chiều phi_theta(x) từ ảnh đầu vào (B, 3, 84, 84)."""
+        out = self.relu(self.bn1(self.conv1(x)))
+        out = self.maxpool(out)
+        out = self.layer1(out)
+        out = self.layer2(out)
+        out = self.layer3(out)
+        out = self.layer4(out)
+        out = self.avgpool(out)
+        return torch.flatten(out, 1)
+
+    def forward(
+        self, x: torch.Tensor, active_classes: Optional[int] = None
+    ) -> torch.Tensor:
+        """Tính logits phân loại dựa trên Cosine Similarity nhân hệ số nhiệt độ tau."""
+        features = F.normalize(self.extract_features(x), p=2, dim=1)
+        weights = (
+            self.fc.weight
+            if active_classes is None
+            else self.fc.weight[:active_classes]
+        )
+        norm_weights = F.normalize(weights, p=2, dim=1)
+        return F.linear(features, norm_weights) * self.tau
+
+
+def build_model(
+    dataset_name: str, num_classes: int = 100, tau: float = 16.0
+) -> nn.Module:
+    """Khởi tạo backbone + Cosine Classifier tương ứng với bộ dữ liệu FSCIL.
+
+    Args:
+        dataset_name (str): Tên bộ dữ liệu (``"cifar100"`` hoặc ``"miniimagenet"``).
+        num_classes (int): Tổng số lớp tối đa (mặc định: 100).
+        tau (float): Hệ số nhiệt độ Cosine Classifier (mặc định: 16.0).
+
+    Returns:
+        nn.Module: Mô hình ``ResNet20CIFAR`` hoặc ``ResNet18MiniImageNet``.
+    """
+    name = dataset_name.lower().replace("-", "").replace("_", "")
+    if name == "cifar100":
+        return ResNet20CIFAR(num_classes=num_classes, tau=tau)
+    if name == "miniimagenet":
+        return ResNet18MiniImageNet(num_classes=num_classes, tau=tau)
+    raise ValueError(f"Unsupported dataset '{dataset_name}'. Expected 'cifar100' or 'miniimagenet'.")

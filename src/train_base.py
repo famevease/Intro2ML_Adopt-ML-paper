@@ -6,8 +6,8 @@ import torch.nn as nn
 from torch.utils.data import DataLoader
 import wandb
 
-from src.dataset import CIFARDatasetFSCIL
-from src.models import ResNet20CIFAR
+from src.dataset import build_dataset
+from src.models import build_model
 from src.utils import seed_everything
 
 
@@ -57,15 +57,18 @@ def train_base_session(args: argparse.Namespace) -> None:
     seed_everything(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
+    ds_key = args.dataset.lower().replace("-", "").replace("_", "")
+    arch_tag = "resnet20" if ds_key == "cifar100" else "resnet18"
+
     wandb.init(
         entity=args.wandb_entity,
         project=args.wandb_project,
-        name=f"base-session-resnet20-seed{args.seed}",
-        tags=["lab1", "base-session"],
+        name=f"base-session-{ds_key}-{arch_tag}-seed{args.seed}",
+        tags=["lab1" if ds_key == "cifar100" else "lab2", "base-session", ds_key],
         config=vars(args),
     )
 
-    dataset = CIFARDatasetFSCIL(root=args.data_dir, seed=args.seed)
+    dataset = build_dataset(ds_key, root=args.data_dir, seed=args.seed)
     train_set, test_set = dataset.get_session_data(session=0)
 
     train_loader = DataLoader(
@@ -83,7 +86,7 @@ def train_base_session(args: argparse.Namespace) -> None:
         pin_memory=True,
     )
 
-    model = ResNet20CIFAR(num_classes=100, tau=args.tau).to(device)
+    model = build_model(ds_key, num_classes=100, tau=args.tau).to(device)
     criterion = nn.CrossEntropyLoss()
     optimizer = torch.optim.SGD(
         model.parameters(), lr=args.lr, momentum=0.9, weight_decay=5e-4
@@ -94,7 +97,12 @@ def train_base_session(args: argparse.Namespace) -> None:
 
     os.makedirs(args.save_dir, exist_ok=True)
     best_acc = 0.0
-    best_path = os.path.join(args.save_dir, "base_model.pth")
+    ckpt_name = (
+        args.ckpt_name
+        if args.ckpt_name
+        else ("base_model.pth" if ds_key == "cifar100" else f"base_model_{ds_key}.pth")
+    )
+    best_path = os.path.join(args.save_dir, ckpt_name)
 
     for epoch in range(1, args.epochs + 1):
         model.train()
@@ -144,13 +152,26 @@ def train_base_session(args: argparse.Namespace) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        description="Train Base Session (Session 0) for TEEN on CIFAR-100"
+        description="Train Base Session (Session 0) for TEEN on CIFAR-100 or miniImageNet"
+    )
+    parser.add_argument(
+        "--dataset",
+        type=str,
+        default="cifar100",
+        choices=["cifar100", "miniimagenet"],
+        help="FSCIL dataset to train Session 0 on.",
     )
     parser.add_argument("--data_dir", type=str, default="/content/data")
     parser.add_argument(
         "--save_dir",
         type=str,
         default="/content/drive/MyDrive/IntroML_TEEN/checkpoints",
+    )
+    parser.add_argument(
+        "--ckpt_name",
+        type=str,
+        default=None,
+        help="Optional checkpoint filename (default: base_model.pth or base_model_<dataset>.pth).",
     )
     parser.add_argument("--epochs", type=int, default=100)
     parser.add_argument("--batch_size", type=int, default=256)
